@@ -74,6 +74,19 @@ async def test_productcenter_product_cards_request_producer_ids_only() -> None:
     )
 
 
+async def test_productcenter_search_query_with_yo_sends_ye() -> None:
+    search_queries: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        search_queries.append(request.url.params["q"])
+        return httpx.Response(200, content=b"<html></html>")
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        await ProductCenterSource(client).find("Говядина охлаждённая", "Орёл")
+
+    assert search_queries == ["Говядина охлажденная Орел"]
+
+
 async def test_productcenter_parsing_runs_off_event_loop(monkeypatch: pytest.MonkeyPatch) -> None:
 
     parse_threads: list[int] = []

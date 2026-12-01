@@ -66,7 +66,9 @@ class ProductCenterSource:
 
     async def find(self, category: str, region: str) -> list[list[Candidate]]:
         """Ищет категорию в регионе и возвращает один упорядоченный список сайтов производителей."""
-        html = await self._fetch(f"{PRODUCTCENTER_URL}/search/", params={"q": f"{category} {region}"})
+        # Поиск ProductCenter не приравнивает «ё» к «е»: «охлаждённая» не находит ни одного производителя.
+        query = f"{category} {region}".replace("ё", "е").replace("Ё", "Е")
+        html = await self._fetch(f"{PRODUCTCENTER_URL}/search/", params={"q": query})
         producer_cards = await asyncio.to_thread(_parse_search_page, html)
         candidates: list[Candidate] = []
         for card_url, title in producer_cards.items():
