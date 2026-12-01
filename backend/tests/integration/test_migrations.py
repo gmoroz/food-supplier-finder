@@ -40,11 +40,7 @@ async def test_alembic_with_percent_encoded_password_creates_tables(transaction_
         async with transaction_engine.connect() as connection:
             revision = await connection.scalar(text("SELECT version_num FROM migration_percent.alembic_version"))
 
-            table = await connection.scalar(text("SELECT to_regclass('migration_percent.items')"))
-
         assert revision == "0001"
-
-        assert table == "migration_percent.items"
 
     finally:
         async with transaction_engine.begin() as connection:

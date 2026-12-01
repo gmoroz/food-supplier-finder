@@ -27,11 +27,9 @@ FastAPI-бэкенд проекта: HTTP API на Postgres с OpenAPI-конт�
 - В файлах routes.py запрещены response_model= и голый Depends(, иначе схема ответа задаётся второй раз рядом с аннотацией возврата и расходится с ней, а зависимость в обход Annotated-алиаса из dependencies.py не подменяется в тестах через dependency_overrides.
 - Файл роутов — только routes.py, не router.py, иначе правило про response_model= и Depends( для routes.py не покрывает новый файл, и поиск роутов по имени его пропускает.
 - Ошибки — подклассы ServiceError из `backend/src/app/services/exceptions.py`; тело ответа {error_code, message} собирает `backend/src/app/api/error_handlers.py`.
-- ItemService и ItemRepository — явные операции, без generic CRUD и хуков. Ошибка целостности классифицируется в конкретной операции, не общим перехватом всех IntegrityError: иначе общий код не знает, какая операция упала, и клиент получает неверный код ошибки.
-- ItemService, ItemRepository и маршруты items — демонстрационный код; порядок отключения демо — в `docs/development.md`, вручную его не удалять.
 - Константы — в `backend/src/app/const/`, enum — в `backend/src/app/enums.py`.
 - Тесты: `backend/tests/unit/` без Postgres, `backend/tests/integration/` с тестовой БД.
-- client из `backend/tests/fixtures/database.py` изолирует тест savepoint-транзакцией. Для гонок используй transaction_client из `backend/tests/fixtures/transactions.py`: каждый запрос проходит настоящую транзакцию, данные очищаются между тестами. В демо Item нет уникального бизнес-ограничения; не добавляй его ради теста гонки.
+- client из `backend/tests/fixtures/database.py` изолирует тест savepoint-транзакцией. Для гонок используй transaction_client из `backend/tests/fixtures/transactions.py`: каждый запрос проходит настоящую транзакцию, данные очищаются между тестами.
 - После смены пинов обнови lock: uv lock в `backend/`, закоммить `backend/uv.lock` — иначе uv lock --check в lint падает.
 
 ## Команды

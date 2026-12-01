@@ -1,19 +1,14 @@
 """Контракт HTTP: validation/405/messages/security-заголовки."""
 
 from collections.abc import AsyncIterator
-from typing import cast
-from unittest.mock import AsyncMock
 
 import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient, Response
+from pydantic import BaseModel
 
-from app.api.dependencies import get_item_service
 from app.config import settings
 from app.main import create_app
-from app.schemas.common import ListResponse
-from app.services.exceptions import NotFoundError
-from app.services.items import ItemService
 
 SECURITY_HEADERS = {
     "x-content-type-options": "nosniff",
@@ -28,14 +23,12 @@ async def contract_client() -> AsyncIterator[AsyncClient]:
     settings.static_dir = None
     application = create_app()
 
-    service = AsyncMock(spec=ItemService)
-    service.get.side_effect = NotFoundError
-    service.list_items.return_value = ListResponse(items=[], total=0)
+    class Probe(BaseModel):
+        value: int
 
-    def override_service() -> ItemService:
-        return cast(ItemService, service)
-
-    application.dependency_overrides[get_item_service] = override_service
+    @application.post("/test/validation")
+    async def validation(probe: Probe) -> Probe:
+        return probe
 
     async with AsyncClient(transport=ASGITransport(app=application), base_url="http://test") as http:
         yield http
@@ -50,7 +43,7 @@ def _assert_security_headers(response: Response) -> None:
 async def test_non_json_body_returns_422_validation_error(contract_client: AsyncClient) -> None:
     """Не-JSON при Content-Type application/json -> 422 validation_error."""
     response = await contract_client.post(
-        "/api/v1/items",
+        "/test/validation",
         content=b"not-json",
         headers={"Content-Type": "application/json"},
     )
@@ -66,8 +59,6 @@ async def test_non_json_body_returns_422_validation_error(contract_client: Async
 @pytest.mark.parametrize(
     ("method", "path"),
     [
-        ("PUT", "/api/v1/items"),
-        ("OPTIONS", "/api/v1/items"),
         ("PUT", "/health"),
     ],
 )
@@ -90,21 +81,10 @@ async def test_unsupported_method_returns_405_error_read(
     _assert_security_headers(response)
 
 
-async def test_put_items_allow_lists_get_head_and_post(contract_client: AsyncClient) -> None:
-    """Allow для PUT /api/v1/items перечисляет GET, HEAD и POST."""
-    response = await contract_client.request("PUT", "/api/v1/items")
-
-    assert response.status_code == 405
-    allow_methods = {part.strip().upper() for part in response.headers["allow"].split(",")}
-    assert {"GET", "HEAD", "POST"}.issubset(allow_methods)
-
-
 @pytest.mark.parametrize(
     ("path",),
     [
         ("/health",),
-        ("/api/v1/items",),
-        ("/api/v1/items/1",),
     ],
 )
 async def test_head_matches_get_status_without_body(
@@ -129,31 +109,6 @@ async def test_unknown_api_route_returns_english_not_found(contract_client: Asyn
     assert response.status_code == 404
     assert response.json() == {"error_code": "not_found", "message": "Route not found"}
     _assert_security_headers(response)
-
-
-async def test_missing_item_returns_english_item_not_found(contract_client: AsyncClient) -> None:
-    """Отсутствующий item -> 404 not_found с английским Item not found."""
-    response = await contract_client.get("/api/v1/items/999999")
-
-    assert response.status_code == 404
-    assert response.json() == {"error_code": "not_found", "message": "Item not found"}
-    _assert_security_headers(response)
-
-
-@pytest.mark.parametrize("item_id", ["word", "1.5", str(2**63), str(-(2**63) - 1)])
-async def test_invalid_item_id_returns_validation_error(contract_client: AsyncClient, item_id: str) -> None:
-    response = await contract_client.get(f"/api/v1/items/{item_id}")
-
-    assert response.status_code == 422
-    assert response.json() == {"error_code": "validation_error", "message": "Request validation failed"}
-
-
-@pytest.mark.parametrize("query", ["limit=0", "limit=101", "limit=no", "offset=-1", "offset=no"])
-async def test_invalid_pagination_returns_validation_error(contract_client: AsyncClient, query: str) -> None:
-    response = await contract_client.get(f"/api/v1/items?{query}")
-
-    assert response.status_code == 422
-    assert response.json() == {"error_code": "validation_error", "message": "Request validation failed"}
 
 
 async def test_unhandled_exception_returns_internal_error_with_security_headers() -> None:

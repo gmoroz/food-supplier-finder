@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { apiResult, ApiError } from "./http";
-import { createItem, getItem, listItems } from "./items";
+import { getHealth } from "./health";
 import { pendingResponse } from "../test/pending-response";
 
 describe("apiRequest", () => {
@@ -15,7 +15,7 @@ describe("apiRequest", () => {
       "fetch",
       vi.fn((request: Request) => pendingResponse(request.signal)),
     );
-    const pending = listItems().catch((error: unknown) => error);
+    const pending = getHealth().catch((error: unknown) => error);
     await vi.advanceTimersByTimeAsync(10_000);
     expect(await pending).toMatchObject({
       name: "TimeoutError",
@@ -31,7 +31,7 @@ describe("apiRequest", () => {
       "fetch",
       vi.fn((request: Request) => pendingResponse(request.signal)),
     );
-    const pending = listItems(20, 0, controller.signal).catch((error: unknown) => error);
+    const pending = getHealth(controller.signal).catch((error: unknown) => error);
     controller.abort();
     expect(await pending).toMatchObject({ name: "AbortError" });
     expect(vi.getTimerCount()).toBe(0);
@@ -50,7 +50,7 @@ describe("apiRequest", () => {
         }),
       ),
     );
-    const pending = listItems().catch((error: unknown) => error);
+    const pending = getHealth().catch((error: unknown) => error);
     await vi.advanceTimersByTimeAsync(10_000);
     expect(await pending).toMatchObject({ name: "TimeoutError" });
   });
@@ -71,20 +71,17 @@ describe("apiRequest", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
-        new Response(JSON.stringify({ id: 1, title: "A" }), {
+        new Response(JSON.stringify({ status: "ok" }), {
           status: 200,
           headers: { "Content-Type": "application/json" },
         }),
       ),
     );
 
-    await expect(getItem(1)).resolves.toMatchObject({
-      id: 1,
-      title: "A",
-    });
+    await expect(getHealth()).resolves.toEqual({ status: "ok" });
     expect(vi.mocked(fetch).mock.calls[0]?.[0]).toMatchObject({
       method: "GET",
-      url: "http://localhost:3000/api/v1/items/1",
+      url: "http://localhost:3000/health",
     });
   });
 
@@ -99,12 +96,12 @@ describe("apiRequest", () => {
       ),
     );
 
-    const error = await getItem(1).catch((caught: unknown) => caught);
+    const error = await getHealth().catch((caught: unknown) => caught);
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({ status: 404, errorCode: "not_found", message: "Нет записи" });
     expect(vi.mocked(fetch).mock.calls[0]?.[0]).toMatchObject({
       method: "GET",
-      url: "http://localhost:3000/api/v1/items/1",
+      url: "http://localhost:3000/health",
     });
   });
 
@@ -114,26 +111,12 @@ describe("apiRequest", () => {
       vi.fn().mockResolvedValue(new Response("broken", { status: 502, statusText: "Bad Gateway" })),
     );
 
-    const error = await listItems().catch((caught: unknown) => caught);
+    const error = await getHealth().catch((caught: unknown) => caught);
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({
       status: 502,
       errorCode: "request_failed",
       message: "Ошибка запроса (502)",
     });
-  });
-
-  it("ставит Content-Type при теле запроса", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ ok: true }), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      }),
-    );
-    vi.stubGlobal("fetch", fetchMock);
-
-    await createItem({ title: "A" });
-    const request = fetchMock.mock.calls[0]?.[0] as Request;
-    expect(request.headers.get("Content-Type")).toBe("application/json");
   });
 });

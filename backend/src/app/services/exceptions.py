@@ -1,6 +1,6 @@
 """Иерархия ошибок. Внешние исключения заворачивать в подкласс ServiceError."""
 
-from app.const.http import CONFLICT_MESSAGE, ITEM_NOT_FOUND_MESSAGE
+from app.const.http import CONFLICT_MESSAGE
 from app.enums import ErrorCode
 
 
@@ -17,7 +17,7 @@ class ServiceError(Exception):
 class NotFoundError(ServiceError):
     """Ошибка отсутствующей сущности."""
 
-    def __init__(self, message: str = ITEM_NOT_FOUND_MESSAGE) -> None:
+    def __init__(self, message: str = "Not found") -> None:
         super().__init__(404, ErrorCode.NOT_FOUND, message)
 
 

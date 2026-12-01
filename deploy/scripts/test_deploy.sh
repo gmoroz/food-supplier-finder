@@ -73,13 +73,6 @@ case "${0##*/}" in
                 printf '{"error_code":"not_found"}' > "$outfile"
                 printf '404'
                 ;;
-            */api/v1/items)
-                printf '{"id":1,"title":"deploy-smoke"}' > "$outfile"
-                case "$outfile" in
-                    */create.json) printf '201' ;;
-                    *) printf '200' ;;
-                esac
-                ;;
             *)
                 printf '<title>app</title><div id="root"></div>' > "$outfile"
                 printf '200'
