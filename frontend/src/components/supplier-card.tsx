@@ -1,44 +1,24 @@
 import type { Fact, Supplier } from "../services/search";
 import { ShortlistToggle, SupplierNote } from "./supplier-actions";
+import {
+  FactValue,
+  ScoreBreakdown,
+  SupplierRegionLabel,
+  SupplierTypeLabel,
+} from "./supplier-display";
 
-const types = {
-  manufacturer: "Производитель",
-  distributor: "Дистрибьютор",
-  wholesaler: "Оптовая компания",
-  unknown: "Тип не указан",
-};
-const regions = {
-  in_region: "В регионе",
-  delivers: "Доставляет в регион",
-  other_region: "Другой регион",
-  unknown: "Регион не указан",
-};
 const matches = {
   yes: "Соответствует категории",
   partial: "Частично соответствует категории",
   no: "Не соответствует категории",
 };
-const scoreLabels = [
-  ["relevance", "Релевантность"],
-  ["region", "Регион"],
-  ["contacts", "Контакты"],
-  ["terms", "Условия"],
-  ["legal", "Юрлицо"],
-  ["documents", "Документы"],
-] as const;
 
 function FactRow({ label, fact }: { label: string; fact: Fact | null }) {
   return (
     <div>
       <dt className="font-medium">{label}</dt>
       <dd className="break-words">
-        {fact ? (
-          <a className="underline" href={fact.source_url} target="_blank" rel="noreferrer">
-            {fact.value}
-          </a>
-        ) : (
-          "не нашли на сайте — уточните у поставщика"
-        )}
+        <FactValue fact={fact} />
       </dd>
     </div>
   );
@@ -84,7 +64,8 @@ export function SupplierCard({ supplier }: { supplier: Supplier }) {
         <div className="min-w-0">
           <h3 className="break-words text-xl font-semibold">{supplier.name}</h3>
           <p>
-            {types[supplier.supplier_type]} · {regions[supplier.region_match]} ·{" "}
+            <SupplierTypeLabel supplierType={supplier.supplier_type} /> ·{" "}
+            <SupplierRegionLabel regionMatch={supplier.region_match} /> ·{" "}
             {matches[supplier.category_match]}
           </p>
         </div>
@@ -94,11 +75,7 @@ export function SupplierCard({ supplier }: { supplier: Supplier }) {
       <details className="mb-4">
         <summary className="cursor-pointer">Разбивка рейтинга</summary>
         <dl>
-          {scoreLabels.map(([key, label]) => (
-            <div key={key}>
-              {label}: {supplier.score[key]}
-            </div>
-          ))}
+          <ScoreBreakdown score={supplier.score} />
         </dl>
       </details>
       <dl className="grid gap-3 sm:grid-cols-2">

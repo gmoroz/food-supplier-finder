@@ -1,15 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button, Dialog } from "glisse";
 import { getScoring } from "../services/search";
-
-const labels = [
-  ["relevance", "Релевантность"],
-  ["region", "Регион"],
-  ["contacts", "Контакты"],
-  ["terms", "Условия"],
-  ["legal", "Юрлицо"],
-  ["documents", "Документы"],
-] as const;
+import { ScoreWeights } from "./supplier-display";
 /** Объясняет источники и действующие веса рейтинга. */
 export function ScoringDialog({
   open,
@@ -56,12 +48,7 @@ export function ScoringDialog({
             </tr>
           </thead>
           <tbody>
-            {labels.map(([key, label]) => (
-              <tr key={key}>
-                <td>{label}</td>
-                <td>{scoring.data.weights[key]}</td>
-              </tr>
-            ))}
+            <ScoreWeights weights={scoring.data.weights} />
           </tbody>
         </table>
       ) : null}

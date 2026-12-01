@@ -1,29 +1,8 @@
 import { Glass } from "glisse";
-import type { Fact, Supplier } from "../services/search";
+import type { Supplier } from "../services/search";
 import { ShortlistToggle, SupplierNote } from "./supplier-actions";
+import { FactValue, SupplierRegionLabel, SupplierTypeLabel } from "./supplier-display";
 import { Table } from "./ui/table";
-
-const types = {
-  manufacturer: "Производитель",
-  distributor: "Дистрибьютор",
-  wholesaler: "Оптовая компания",
-  unknown: "Тип не указан",
-};
-const regions = {
-  in_region: "В регионе",
-  delivers: "Доставляет в регион",
-  other_region: "Другой регион",
-  unknown: "Регион не указан",
-};
-function FactValue({ fact }: { fact: Fact | null }) {
-  return fact ? (
-    <a className="underline" href={fact.source_url} target="_blank" rel="noreferrer">
-      {fact.value}
-    </a>
-  ) : (
-    "не нашли на сайте — уточните у поставщика"
-  );
-}
 
 function SupplierRow({ supplier, notes }: { supplier: Supplier; notes: boolean }) {
   const facts = [
@@ -40,8 +19,12 @@ function SupplierRow({ supplier, notes }: { supplier: Supplier; notes: boolean }
         </a>
       </td>
       <td className="p-2">{supplier.score.total}</td>
-      <td className="p-2">{types[supplier.supplier_type]}</td>
-      <td className="p-2">{regions[supplier.region_match]}</td>
+      <td className="p-2">
+        <SupplierTypeLabel supplierType={supplier.supplier_type} />
+      </td>
+      <td className="p-2">
+        <SupplierRegionLabel regionMatch={supplier.region_match} />
+      </td>
       {facts.map(([key, fact]) => (
         <td className="p-2" key={key}>
           <FactValue fact={fact} />
