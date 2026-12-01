@@ -26,19 +26,17 @@ class YandexSource:
         self,
         client: httpx.AsyncClient,
         api_key: str,
-        folder_id: str,
         *,
         retry_delay: float = SOURCE_RETRY_DELAY_SECONDS,
     ) -> None:
         self.client = client
         self.api_key = api_key
-        self.folder_id = folder_id
         self.retry_delay = retry_delay
 
     async def find(self, category: str, region: str) -> list[list[Candidate]]:
         """Возвращает отдельный упорядоченный список для каждой формулировки."""
-        if not self.api_key.strip() or not self.folder_id.strip():
-            raise SourceRejectedError("Не заданы ключ или каталог Yandex")
+        if not self.api_key.strip():
+            raise SourceRejectedError("Не задан ключ Yandex")
         queries = (
             f"{category} оптом производитель {region}",
             f"{category} поставщик для ресторанов {region}",
@@ -54,7 +52,7 @@ class YandexSource:
                     "POST",
                     YANDEX_SEARCH_URL,
                     headers={"Authorization": f"Api-Key {self.api_key}"},
-                    json={"query": {"searchType": "SEARCH_TYPE_RU", "queryText": query}, "folderId": self.folder_id},
+                    json={"query": {"searchType": "SEARCH_TYPE_RU", "queryText": query}},
                     timeout=SOURCE_TIMEOUT_SECONDS,
                 ) as response:
                     if response.status_code in (401, 403):

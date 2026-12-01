@@ -13,7 +13,6 @@ DEBUG_SETTINGS_VALUES: dict[str, object] = {
     "db_url": "postgresql://app:localdev@127.0.0.1:45432/app",
     "secret_key": "dev-secret-change-me-not-for-prod!!",
     "yandex_search_api_key": "",
-    "yandex_folder_id": "",
     "llm_base_url": "",
     "llm_api_key": "",
     "llm_model": "",
@@ -27,7 +26,6 @@ PRODUCTION_SETTINGS_VALUES: dict[str, object] = {
     "db_url": "postgresql://app:localdev@127.0.0.1:45432/app",
     "secret_key": "production-secret-key-that-is-long-enough",
     "yandex_search_api_key": "search-key",
-    "yandex_folder_id": "folder",
     "llm_base_url": "https://example.test",
     "llm_api_key": "llm-key",
     "llm_model": "model",
@@ -76,7 +74,6 @@ def test_settings_static_dir_keeps_nonempty_path(monkeypatch: pytest.MonkeyPatch
     "field_name",
     [
         "yandex_search_api_key",
-        "yandex_folder_id",
         "llm_base_url",
         "llm_api_key",
         "llm_model",
@@ -87,7 +84,6 @@ def test_settings_static_dir_keeps_nonempty_path(monkeypatch: pytest.MonkeyPatch
 def test_settings_new_fields_are_required(field_name: str, monkeypatch: pytest.MonkeyPatch) -> None:
     environment_names = {
         "yandex_search_api_key": "YANDEX_SEARCH_API_KEY",
-        "yandex_folder_id": "YANDEX_FOLDER_ID",
         "llm_base_url": "LLM_BASE_URL",
         "llm_api_key": "LLM_API_KEY",
         "llm_model": "LLM_MODEL",
@@ -105,7 +101,6 @@ def test_settings_new_fields_are_required(field_name: str, monkeypatch: pytest.M
     ("field_name", "invalid_value", "environment_name"),
     [
         ("yandex_search_api_key", "", "YANDEX_SEARCH_API_KEY"),
-        ("yandex_folder_id", "", "YANDEX_FOLDER_ID"),
         ("llm_base_url", "", "LLM_BASE_URL"),
         ("llm_api_key", "", "LLM_API_KEY"),
         ("llm_model", "", "LLM_MODEL"),
@@ -138,7 +133,6 @@ def test_settings_parses_access_keys_as_json_environment_value(monkeypatch: pyte
         db_url=TypeAdapter(PostgresDsn).validate_python("postgresql://app:localdev@127.0.0.1:45432/app"),
         secret_key=SecretStr("dev-secret-change-me-not-for-prod!!"),
         yandex_search_api_key=SecretStr(""),
-        yandex_folder_id="",
         llm_base_url="",
         llm_api_key=SecretStr(""),
         llm_model="",

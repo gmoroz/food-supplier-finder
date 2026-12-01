@@ -41,7 +41,6 @@ async def pipeline_client(
     monkeypatch.setattr(settings, "access_keys", frozenset({"valid"}))
     monkeypatch.setattr(settings, "max_searches_per_day", 10)
     monkeypatch.setattr(settings, "yandex_search_api_key", SecretStr("key"))
-    monkeypatch.setattr(settings, "yandex_folder_id", "folder")
     monkeypatch.setattr(settings, "llm_api_key", SecretStr("key"))
     monkeypatch.setattr(settings, "llm_model", "model")
     monkeypatch.setattr(settings, "llm_base_url", "https://llm.example/v1")

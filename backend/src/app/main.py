@@ -118,7 +118,7 @@ def create_app() -> FastAPI:
         async with httpx.AsyncClient() as client:
             _application.state.supplier_collector = CollectionPipeline(
                 [
-                    YandexSource(client, settings.yandex_search_api_key.get_secret_value(), settings.yandex_folder_id),
+                    YandexSource(client, settings.yandex_search_api_key.get_secret_value()),
                     ProductCenterSource(client),
                 ],
                 HttpSiteLoader(client),

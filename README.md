@@ -49,7 +49,7 @@ make install
 `make install` создаёт `backend/.env` из `backend/.env.example`, ставит зависимости и поднимает Postgres в Docker. Впишите в `backend/.env`:
 
 - `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` — любой OpenAI-совместимый провайдер;
-- `YANDEX_SEARCH_API_KEY` и `YANDEX_FOLDER_ID` — ключ сервисного аккаунта Yandex Cloud с ролью `search-api.webSearch.user` и каталог. Без них кандидатов даёт только ProductCenter;
+- `YANDEX_SEARCH_API_KEY` — ключ сервисного аккаунта Yandex Cloud с ролью `search-api.webSearch.user`. Без него кандидатов даёт только ProductCenter;
 - `ACCESS_KEYS` — JSON-список ключей доступа, например `["local-key"]`;
 - `STATIC_DIR=../frontend/dist` — чтобы backend раздавал собранный интерфейс.
 

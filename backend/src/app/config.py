@@ -21,7 +21,6 @@ class Settings(BaseSettings):
     db_url: PostgresDsn
     secret_key: SecretStr
     yandex_search_api_key: SecretStr
-    yandex_folder_id: str
     llm_base_url: str
     llm_api_key: SecretStr
     llm_model: str
@@ -52,7 +51,6 @@ class Settings(BaseSettings):
                 raise ValueError(f"При DEBUG=false SECRET_KEY должен быть не короче {MIN_SECRET_KEY_LENGTH} символов.")
             required_values = {
                 "YANDEX_SEARCH_API_KEY": self.yandex_search_api_key.get_secret_value(),
-                "YANDEX_FOLDER_ID": self.yandex_folder_id,
                 "LLM_BASE_URL": self.llm_base_url,
                 "LLM_API_KEY": self.llm_api_key.get_secret_value(),
                 "LLM_MODEL": self.llm_model,
