@@ -57,8 +57,12 @@ printf 'Новая версия не прошла проверку здоров�
 DEPLOY_IMAGE="$image" "${compose[@]}" logs --tail 100 app >&2 || printf 'Не удалось прочитать логи приложения\n' >&2
 if [ -n "$previous" ]; then
     printf 'Восстановление предыдущего образа %s\n' "$previous" >&2
-    if ! DEPLOY_IMAGE="$previous" "${compose[@]}" up -d --wait --wait-timeout 420; then
-        printf 'Не удалось восстановить предыдущий образ\n' >&2
+    if DEPLOY_IMAGE="$previous" "${compose[@]}" up -d --wait --wait-timeout 420; then
+        exit 1
     fi
+    printf 'Не удалось восстановить предыдущий образ\n' >&2
 fi
+# Остановка без рабочей версии: restart: unless-stopped иначе перезапускает упавшее приложение по кругу.
+printf 'Рабочей версии нет, приложение остановлено\n' >&2
+DEPLOY_IMAGE="$image" "${compose[@]}" stop app >&2 || printf 'Не удалось остановить приложение\n' >&2
 exit 1

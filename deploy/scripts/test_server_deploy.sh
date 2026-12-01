@@ -30,7 +30,7 @@ if [ "$1" = compose ]; then
     operation=''
     for argument in "$@"; do
         case "$argument" in
-            up|ps|logs) operation="$argument"; break ;;
+            up|ps|logs|stop) operation="$argument"; break ;;
         esac
     done
     case "$operation" in
@@ -44,6 +44,8 @@ if [ "$1" = compose ]; then
             ;;
         logs)
             printf 'application log tail\n'
+            ;;
+        stop)
             ;;
         *)
             exit 90
@@ -149,6 +151,7 @@ FAKE_CURL
             [ "$(< "$work/deploy/.current-image")" = 'food-supplier-finder-deploy:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' ] || fail 'состояние изменилось при откате'
             grep -Fq 'food-supplier-finder-deploy:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' "$DEPLOY_TEST_LOG" || fail 'предыдущий образ не поднят'
             grep -Fq 'application log tail' "$work/output" || fail 'хвост логов не напечатан'
+            ! grep -Fq ' stop app ' "$DEPLOY_TEST_LOG" || fail 'приложение остановлено после успешного отката'
             ;;
         first_failure)
             export DEPLOY_TEST_FAIL_IMAGE="$DEPLOY_TEST_IMAGE"
@@ -157,6 +160,7 @@ FAKE_CURL
             fi
             ! grep -Fq 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' "$DEPLOY_TEST_LOG" || fail 'отсутствующий предыдущий образ поднят'
             [ ! -e "$work/deploy/.current-image" ] || fail 'состояние создано после первой неудачи'
+            grep -Fq ' stop app ' "$DEPLOY_TEST_LOG" || fail 'приложение без рабочей версии не остановлено'
             ;;
         health_rollback)
             printf '%s\n' 'food-supplier-finder-deploy:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' > "$work/deploy/.current-image"
