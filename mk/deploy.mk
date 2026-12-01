@@ -15,6 +15,7 @@ DEPLOY_BACKEND_KEY := python_api_dir
 # Эфемерные секреты только для deploy-smoke / deploy-lint; в .env.example не лежат.
 SMOKE_POSTGRES_PASSWORD := smoke-pg-pass-ephemeral
 SMOKE_SECRET_KEY := smoke-secret-key-ephemeral-32chars
+SMOKE_ACCESS_KEY := smoke-access-key-ephemeral-32chars
 DEPLOY_COMPOSE := docker compose -f "$(DEPLOY_DIR)/compose.yml" --project-directory "$(DEPLOY_DIR)"
 
 # project_name и каталоги — из answers при make, не через Jinja
@@ -55,11 +56,12 @@ deploy-lint: ## Проверить Dockerfile, shell-скрипты и схем�
 		--shell=bash "/work/$(DEPLOY_DIR)/scripts/smoke.sh" "/work/$(DEPLOY_DIR)/scripts/test_deploy.sh" "/work/$(DEPLOY_DIR)/scripts/init_env.sh"; \
 	lint_env=$$(mktemp); \
 	trap 'rm -f "$$lint_env"' EXIT; \
-	grep -vE '^(APP_HOST_PORT|POSTGRES_HOST_PORT|POSTGRES_PASSWORD|SECRET_KEY|DB_URL|DATABASE_URL)=' \
+	grep -vE '^(APP_HOST_PORT|POSTGRES_HOST_PORT|POSTGRES_PASSWORD|SECRET_KEY|DB_URL|DATABASE_URL|YANDEX_SEARCH_API_KEY|YANDEX_FOLDER_ID|LLM_BASE_URL|LLM_API_KEY|LLM_MODEL|ACCESS_KEYS|MAX_SEARCHES_PER_DAY)=' \
 		"$(DEPLOY_DIR)/.env.example" > "$$lint_env"; \
 	printf 'POSTGRES_PASSWORD=%s\n' "$(SMOKE_POSTGRES_PASSWORD)" >> "$$lint_env"; \
 	printf 'SECRET_KEY=%s\n' "$(SMOKE_SECRET_KEY)" >> "$$lint_env"; \
 	printf 'DB_URL=postgresql://app:%s@postgres:5432/app\n' "$(SMOKE_POSTGRES_PASSWORD)" >> "$$lint_env"; \
+	printf 'YANDEX_SEARCH_API_KEY=smoke-yandex-key\nYANDEX_FOLDER_ID=smoke-folder\nLLM_BASE_URL=https://openrouter.ai/api/v1\nLLM_API_KEY=smoke-llm-key\nLLM_MODEL=smoke-model\nACCESS_KEYS=["%s"]\nMAX_SEARCHES_PER_DAY=50\n' "$(SMOKE_ACCESS_KEY)" >> "$$lint_env"; \
 	printf 'APP_HOST_PORT=20000\nPOSTGRES_HOST_PORT=20001\n' >> "$$lint_env"; \
 	DEPLOY_IMAGE="$(DEPLOY_IMAGE)" COMPOSE_ENV_FILE="$$lint_env" \
 		$(DEPLOY_COMPOSE) -p "$(DEPLOY_PROJECT)-lint" --env-file "$$lint_env" config -q
@@ -154,11 +156,12 @@ deploy-smoke: $(DEPLOY_BACKEND)-test e2e-test-complete ## Собрать обр�
 	trap cleanup EXIT; \
 	$(MAKE) --no-print-directory deploy-build "DEPLOY_IMAGE=$(DEPLOY_IMAGE)" "DEPLOY_BACKEND_IMAGE=$(DEPLOY_BACKEND_IMAGE)"; \
 	build_complete=1; \
-	grep -vE '^(APP_HOST_PORT|POSTGRES_HOST_PORT|POSTGRES_PASSWORD|SECRET_KEY|DB_URL|DATABASE_URL)=' \
+	grep -vE '^(APP_HOST_PORT|POSTGRES_HOST_PORT|POSTGRES_PASSWORD|SECRET_KEY|DB_URL|DATABASE_URL|YANDEX_SEARCH_API_KEY|YANDEX_FOLDER_ID|LLM_BASE_URL|LLM_API_KEY|LLM_MODEL|ACCESS_KEYS|MAX_SEARCHES_PER_DAY)=' \
 		"$(DEPLOY_DIR)/.env.example" > "$$smoke_env"; \
 	printf 'POSTGRES_PASSWORD=%s\n' "$(SMOKE_POSTGRES_PASSWORD)" >> "$$smoke_env"; \
 	printf 'SECRET_KEY=%s\n' "$(SMOKE_SECRET_KEY)" >> "$$smoke_env"; \
 	printf 'DB_URL=postgresql://app:%s@postgres:5432/app\n' "$(SMOKE_POSTGRES_PASSWORD)" >> "$$smoke_env"; \
+	printf 'YANDEX_SEARCH_API_KEY=smoke-yandex-key\nYANDEX_FOLDER_ID=smoke-folder\nLLM_BASE_URL=https://openrouter.ai/api/v1\nLLM_API_KEY=smoke-llm-key\nLLM_MODEL=smoke-model\nACCESS_KEYS=["%s"]\nMAX_SEARCHES_PER_DAY=50\n' "$(SMOKE_ACCESS_KEY)" >> "$$smoke_env"; \
 	printf 'APP_HOST_PORT=0\nPOSTGRES_HOST_PORT=0\n' >> "$$smoke_env"; \
 	smoke_started=1; \
 	DEPLOY_IMAGE="$(DEPLOY_IMAGE)" COMPOSE_ENV_FILE="$$smoke_env" $(DEPLOY_COMPOSE) -p "$(SMOKE_PROJECT)" --env-file "$$smoke_env" up --wait --wait-timeout 420; \

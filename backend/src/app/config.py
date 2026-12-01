@@ -20,6 +20,13 @@ class Settings(BaseSettings):
     debug: bool
     db_url: PostgresDsn
     secret_key: SecretStr
+    yandex_search_api_key: SecretStr
+    yandex_folder_id: str
+    llm_base_url: str
+    llm_api_key: SecretStr
+    llm_model: str
+    access_keys: frozenset[str]
+    max_searches_per_day: int
     static_dir: Path | None = None
 
     @field_validator("static_dir", mode="before")
@@ -43,6 +50,24 @@ class Settings(BaseSettings):
                 raise ValueError("При DEBUG=false SECRET_KEY не может содержать тестовое значение.")
             if len(secret) < MIN_SECRET_KEY_LENGTH:
                 raise ValueError(f"При DEBUG=false SECRET_KEY должен быть не короче {MIN_SECRET_KEY_LENGTH} символов.")
+            required_values = {
+                "YANDEX_SEARCH_API_KEY": self.yandex_search_api_key.get_secret_value(),
+                "YANDEX_FOLDER_ID": self.yandex_folder_id,
+                "LLM_BASE_URL": self.llm_base_url,
+                "LLM_API_KEY": self.llm_api_key.get_secret_value(),
+                "LLM_MODEL": self.llm_model,
+            }
+            for variable_name, value in required_values.items():
+                if not value.strip():
+                    raise ValueError(f"При DEBUG=false {variable_name} не может быть пустой.")
+            if not self.access_keys:
+                raise ValueError("При DEBUG=false ACCESS_KEYS не может быть пустым.")
+            if any(len(access_key) < MIN_SECRET_KEY_LENGTH for access_key in self.access_keys):
+                raise ValueError(
+                    f"При DEBUG=false каждый ключ ACCESS_KEYS должен быть не короче {MIN_SECRET_KEY_LENGTH} символов."
+                )
+            if self.max_searches_per_day < 1:
+                raise ValueError("При DEBUG=false MAX_SEARCHES_PER_DAY должен быть не меньше 1.")
         return self
 
 

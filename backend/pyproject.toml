@@ -94,6 +94,8 @@ warn_required_dynamic_aliases = true
 [tool.vulture]
 min_confidence = 70
 paths = ["src"]
+# Объявления Protocol: параметры методов без тела vulture считает неиспользуемыми переменными.
+exclude = ["services/collection/protocols.py"]
 
 [tool.deptry]
 extend_exclude = ["migrations"]

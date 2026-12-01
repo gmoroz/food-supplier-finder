@@ -1,0 +1,42 @@
+"""Интерфейсы этапов конвейера поставщиков."""
+
+from collections.abc import AsyncIterator
+from typing import Protocol
+
+from app.schemas.collection import (
+    Candidate,
+    CollectionEvent,
+    LegalEntity,
+    SiteContent,
+    SupplierFacts,
+)
+
+
+class CandidateSource(Protocol):
+    async def find(self, category: str, region: str) -> list[Candidate]:
+        """Найти кандидатов по категории и региону."""
+        ...
+
+
+class SiteLoader(Protocol):
+    async def load(self, candidate: Candidate) -> SiteContent:
+        """Загрузить содержимое сайта кандидата."""
+        ...
+
+
+class FactExtractor(Protocol):
+    async def extract(self, site: SiteContent, category: str, region: str) -> SupplierFacts:
+        """Извлечь факты о поставщике из содержимого сайта."""
+        ...
+
+
+class LegalRegistry(Protocol):
+    async def check(self, inn: str) -> LegalEntity:
+        """Проверить юридическое лицо по ИНН."""
+        ...
+
+
+class SupplierCollector(Protocol):
+    def collect(self, category: str, region: str) -> AsyncIterator[CollectionEvent]:
+        """Собирать события конвейера по категории и региону."""
+        ...
