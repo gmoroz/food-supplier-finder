@@ -10,7 +10,7 @@ from app.schemas.collection import Fragment, SiteContent
 from app.services.collection.errors import SiteFailedError, SourceRejectedError
 from app.services.collection.extraction import LlmFactExtractor
 from app.services.collection.extraction.evidence import check_answer, fact_from_answer
-from app.services.collection.extraction.models import Answer
+from app.services.collection.extraction.models import Answer, ExtractionReply
 
 
 def site() -> SiteContent:
@@ -74,6 +74,10 @@ async def test_extract_valid_request_and_source() -> None:
     assert "мясо" in json.dumps(calls[0], ensure_ascii=False)
     assert "Москва" in json.dumps(calls[0], ensure_ascii=False)
     assert '"fragments": [номера подтверждающих фрагментов]}.' in str(calls[0])
+    assert calls[0]["response_format"] == {
+        "type": "json_schema",
+        "json_schema": {"name": "extraction_reply", "strict": True, "schema": ExtractionReply.model_json_schema()},
+    }
     assert facts.category_match == CategoryMatch.YES
     assert facts.price is not None
     assert facts.price.evidence_text == "Мясо оптом от 50 кг, цена 1 000 руб."

@@ -51,7 +51,15 @@ class LlmFactExtractor:
                     headers={"Authorization": f"Bearer {self.api_key.get_secret_value()}"},
                     json={
                         "model": self.model,
-                        "response_format": {"type": "json_object"},
+                        # Строгая схема не даёт модели вернуть, например, список вместо строки и уронить весь сайт.
+                        "response_format": {
+                            "type": "json_schema",
+                            "json_schema": {
+                                "name": "extraction_reply",
+                                "strict": True,
+                                "schema": ExtractionReply.model_json_schema(),
+                            },
+                        },
                         "messages": [{"role": "user", "content": prompt}],
                     },
                     timeout=LLM_TIMEOUT_SECONDS,
