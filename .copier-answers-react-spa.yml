@@ -1,0 +1,8 @@
+# Changes here will be overwritten by Copier
+_commit: 0.10.0-71-g732c726
+_src_path: git+file:///home/user/Documents/projects/scaffold-cubes
+demo: true
+layer: react-spa
+react_spa_dir: frontend
+react_spa_project_name: food-supplier-finder
+use_api_client: false
