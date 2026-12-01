@@ -1,0 +1,81 @@
+name: deploy
+
+on: # zizmor: ignore[dangerous-triggers] — только проверенный push в master своего репозитория.
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy production
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'master' &&
+      github.event.workflow_run.head_repository.id == github.repository_id
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out checked commit
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Build production image
+        env:
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$COMMIT_SHA" =~ ^[0-9a-f]{40}$ ]]
+          make deploy-build "DEPLOY_IMAGE=food-supplier-finder-deploy:$COMMIT_SHA" "DEPLOY_BACKEND_IMAGE=food-supplier-finder-deploy-backend:$COMMIT_SHA"
+
+      - name: Deploy image over SSH
+        env:
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_HOST: ${{ vars.DEPLOY_SSH_HOST }}
+          SSH_PORT: ${{ vars.DEPLOY_SSH_PORT }}
+          SSH_USER: ${{ vars.DEPLOY_SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ vars.DEPLOY_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/deploy-key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$RUNNER_TEMP/deploy-known-hosts"
+          compose_sha=$(sha256sum deploy/compose.yml)
+          docker save "food-supplier-finder-deploy:$COMMIT_SHA" | gzip | \
+            ssh -i "$RUNNER_TEMP/deploy-key" -p "$SSH_PORT" \
+              -o BatchMode=yes -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$RUNNER_TEMP/deploy-known-hosts" \
+              -- "$SSH_USER@$SSH_HOST" "deploy $COMMIT_SHA ${compose_sha%% *}"
+
+      - name: Check public health
+        env:
+          BASE_URL: ${{ vars.DEPLOY_BASE_URL }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            if response=$(curl --silent --show-error --connect-timeout 5 --max-time 10 --write-out '\n%{http_code}' "$BASE_URL/health"); then
+              status=${response##*$'\n'}
+              body=${response%$'\n'*}
+              if [ "$status" = 200 ] && jq -e '.status == "ok"' <<< "$body" >/dev/null; then
+                exit 0
+              fi
+            fi
+            if [ "$attempt" -lt 12 ]; then sleep 5; fi
+          done
+          printf 'Публичный /health не вернул 200 и status=ok\n' >&2
+          exit 1
+
+      - name: Remove SSH credentials
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/deploy-key" "$RUNNER_TEMP/deploy-known-hosts"
