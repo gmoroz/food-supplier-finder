@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderScreen } from "../test/render-screen";
 import { supplier } from "../test/supplier-fixture";
-import { SearchScreen } from "./search-screen";
+import { App } from "../app";
 
 const completed: Search = {
   id: "search-1",
@@ -54,7 +54,7 @@ describe("поиск поставщиков", () => {
         }),
       ),
     );
-    renderScreen(<SearchScreen />);
+    renderScreen(<App />);
     await user.type(screen.getByLabelText("Ключ доступа"), "wrong");
     await user.click(screen.getByRole("button", { name: "Войти" }));
     expect(await screen.findByText("Ключ не подошёл")).toBeInTheDocument();
@@ -63,7 +63,7 @@ describe("поиск поставщиков", () => {
   it("сохраняет подтверждённый ключ и позволяет выйти", async () => {
     const user = userEvent.setup();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 204 })));
-    renderScreen(<SearchScreen />);
+    renderScreen(<App />);
     await user.type(screen.getByLabelText("Ключ доступа"), "valid");
     await user.click(screen.getByRole("button", { name: "Войти" }));
     expect(await screen.findByRole("button", { name: "Выйти" })).toBeInTheDocument();
@@ -76,7 +76,7 @@ describe("поиск поставщиков", () => {
     localStorage.setItem("access-key", "key");
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    renderScreen(<SearchScreen />);
+    renderScreen(<App />);
     const category = screen.getByLabelText("Категория");
     const region = screen.getByLabelText("Город или регион");
     fireEvent.change(category, { target: { value: "а" } });
@@ -97,7 +97,7 @@ describe("поиск поставщиков", () => {
     localStorage.setItem("access-key", "key");
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(completed));
     vi.stubGlobal("fetch", fetchMock);
-    renderScreen(<SearchScreen />);
+    renderScreen(<App />);
     fireEvent.click(screen.getByRole("button", { name: `${category} / ${region}` }));
     expect(screen.getByLabelText("Категория")).toHaveValue(category);
     expect(screen.getByLabelText("Город или регион")).toHaveValue(region);
@@ -113,7 +113,7 @@ describe("поиск поставщиков", () => {
     vi.stubGlobal("fetch", fetchMock);
     renderScreen(
       <>
-        <SearchScreen />
+        <App />
         <Location />
       </>,
     );
@@ -145,7 +145,7 @@ describe("поиск поставщиков", () => {
         ),
       );
     vi.stubGlobal("fetch", fetchMock);
-    renderScreen(<SearchScreen />, "/?search=search-1");
+    renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByText(/Найдено 0 поставщиков/)).toBeInTheDocument();
     const request = fetchMock.mock.calls[0]?.[0] as Request;
     expect(new URL(request.url).pathname).toBe("/api/v1/searches/search-1");
@@ -162,7 +162,7 @@ describe("поиск поставщиков", () => {
           jsonResponse({ error_code: "unauthorized", message: "Нет доступа" }, 401),
         ),
     );
-    renderScreen(<SearchScreen />, "/?search=search-1");
+    renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByLabelText("Ключ доступа")).toBeInTheDocument();
     expect(localStorage.getItem("access-key")).toBeNull();
   });
@@ -184,7 +184,7 @@ describe("поиск поставщиков", () => {
           Promise.resolve(jsonResponse(request.url.endsWith("/failed") ? failed : completed)),
         ),
     );
-    renderScreen(<SearchScreen />, "/?search=failed");
+    renderScreen(<App />, "/?search=failed");
     expect(await screen.findByText("Прошлый результат")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Повторить через/ })).toBeDisabled();
     expect(screen.getAllByText(/Дата результата/)).toHaveLength(2);
@@ -204,7 +204,7 @@ describe("поиск поставщиков", () => {
       .mockResolvedValueOnce(jsonResponse(running))
       .mockResolvedValue(jsonResponse(completed));
     vi.stubGlobal("fetch", fetchMock);
-    renderScreen(<SearchScreen />, "/?search=search-1");
+    renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByText("Обработано 1 из 4 сайтов")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Поставщик" })).toBeInTheDocument();
     expect(
@@ -226,7 +226,7 @@ describe("поиск поставщиков", () => {
       .mockResolvedValueOnce(jsonResponse(failed))
       .mockResolvedValueOnce(jsonResponse(completed));
     vi.stubGlobal("fetch", fetchMock);
-    renderScreen(<SearchScreen />, "/?search=search-1");
+    renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByRole("button", { name: /Повторить через/ })).toBeDisabled();
     const retry = await screen.findByRole("button", { name: "Повторить" }, { timeout: 10000 });
     fireEvent.click(retry);
@@ -241,6 +241,136 @@ describe("поиск поставщиков", () => {
     });
     expect(await screen.findByRole("button", { name: "Обновить" })).toBeInTheDocument();
   });
+  it("фильтрует поставщиков одновременно и сбрасывает фильтры", async () => {
+    localStorage.setItem("access-key", "key");
+    const withPrice = {
+      ...supplier,
+      price: { value: "100", source_url: "https://supplier.example/price", evidence_text: "100" },
+    };
+    const other = {
+      ...supplier,
+      domain: "other.example",
+      name: "Другой поставщик",
+      region_match: "other_region" as const,
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(jsonResponse({ ...completed, suppliers: [withPrice, other] })),
+    );
+    renderScreen(<App />, "/?search=search-1");
+    expect(await screen.findByText("Показано 2 из 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("switch", { name: "В моём регионе" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Есть цена" }));
+    expect(screen.getByText("Показано 1 из 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("switch", { name: "Есть документы" }));
+    expect(screen.getByText("Под фильтры никто не подошёл.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Сбросить фильтры" }));
+    expect(screen.getByText("Показано 2 из 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("switch", { name: "Есть мин. заказ" }));
+    expect(screen.getByText("Показано 0 из 2")).toBeInTheDocument();
+  });
+  it("переключает таблицу, сохраняет вид при фильтрации и показывает источники", async () => {
+    localStorage.setItem("access-key", "key");
+    const withPrice = {
+      ...supplier,
+      price: { value: "100", source_url: "https://supplier.example/price", evidence_text: "100" },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(jsonResponse({ ...completed, suppliers: [withPrice] })),
+    );
+    renderScreen(<App />, "/?search=search-1");
+    expect(await screen.findByRole("heading", { name: "Поставщик" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Таблица" }));
+    expect(screen.getByRole("link", { name: "100" })).toHaveAttribute(
+      "href",
+      "https://supplier.example/price",
+    );
+    expect(screen.getByText("100")).toHaveAttribute("target", "_blank");
+    expect(screen.getAllByText("не нашли на сайте — уточните у поставщика")).toHaveLength(3);
+    fireEvent.click(screen.getByRole("switch", { name: "Есть цена" }));
+    expect(screen.getByRole("table")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Поставщик" })).not.toBeInTheDocument();
+  });
+  it("отправляет отметку и сохраняет состояние при ошибке", async () => {
+    localStorage.setItem("access-key", "key");
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse({ ...completed, suppliers: [supplier] }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
+      .mockResolvedValueOnce(
+        jsonResponse({ error_code: "bad", message: "Не удалось удалить" }, 500),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+    renderScreen(<App />, "/?search=search-1");
+    const toggle = await screen.findByRole("switch", { name: /В шорт-лист: Поставщик/ });
+    fireEvent.click(toggle);
+    await waitFor(() => {
+      expect(toggle).toHaveAttribute("aria-checked", "true");
+    });
+    expect((fetchMock.mock.calls[1]?.[0] as Request).method).toBe("PUT");
+    fireEvent.click(toggle);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Не удалось удалить");
+    expect(toggle).toHaveAttribute("aria-checked", "true");
+    expect((fetchMock.mock.calls[2]?.[0] as Request).method).toBe("DELETE");
+  });
+  it.each(["В моём регионе", "Есть цена", "Есть мин. заказ", "Есть документы"])(
+    "фильтр %s сохраняет подходящего поставщика",
+    async (label) => {
+      localStorage.setItem("access-key", "key");
+      const fact = {
+        value: "Условие",
+        source_url: "https://supplier.example/terms",
+        evidence_text: "Условие",
+      };
+      const suitable = {
+        ...supplier,
+        region_match: "delivers" as const,
+        price: fact,
+        min_order: fact,
+        documents: fact,
+      };
+      const unsuitable = {
+        ...supplier,
+        domain: "other.example",
+        name: "Другой поставщик",
+        region_match: "other_region" as const,
+      };
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValue(jsonResponse({ ...completed, suppliers: [suitable, unsuitable] })),
+      );
+      renderScreen(<App />, "/?search=search-1");
+      expect(await screen.findByText("Показано 2 из 2")).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("switch", { name: label }));
+      expect(screen.getByText("Показано 1 из 2")).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Поставщик" })).toBeInTheDocument();
+    },
+  );
+  it("сохраняет таблицу при обновлении опросом", async () => {
+    localStorage.setItem("access-key", "key");
+    const running: Search = {
+      ...completed,
+      status: "running",
+      suppliers: [supplier],
+      finished_at: null,
+    };
+    const updated: Search = { ...completed, suppliers: [supplier] };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValueOnce(jsonResponse(running)).mockResolvedValue(jsonResponse(updated)),
+    );
+    renderScreen(<App />, "/?search=search-1");
+    expect(await screen.findByRole("heading", { name: "Поставщик" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Таблица" }));
+    expect(
+      await screen.findByRole("button", { name: "Обновить" }, { timeout: 10000 }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("table")).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "Таблица" })).toHaveAttribute("aria-checked", "true");
+  });
   it("не предлагает повтор при постоянном сбое", async () => {
     localStorage.setItem("access-key", "key");
     const failed: Search = {
@@ -250,7 +380,7 @@ describe("поиск поставщиков", () => {
       failure: { reason: "source_rejected", retryable: false, retry_after_seconds: 0 },
     };
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(failed)));
-    renderScreen(<SearchScreen />, "/?search=search-1");
+    renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByText("Сервис временно недоступен.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Повторить/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Обновить" })).not.toBeInTheDocument();

@@ -1,4 +1,5 @@
 import type { Fact, Supplier } from "../services/search";
+import { ShortlistToggle, SupplierNote } from "./supplier-actions";
 
 const types = {
   manufacturer: "Производитель",
@@ -40,6 +41,28 @@ function FactRow({ label, fact }: { label: string; fact: Fact | null }) {
         )}
       </dd>
     </div>
+  );
+}
+
+function LegalDetails({ supplier }: { supplier: Supplier }) {
+  const legal = supplier.legal;
+  return (
+    <p className="mt-4">
+      {legal ? (
+        <>
+          ИНН {legal.inn} ·{" "}
+          {legal.status === "check_failed"
+            ? "не удалось проверить"
+            : legal.status === "active"
+              ? "действует"
+              : "не действует"}
+          {legal.legal_name ? ` · ${legal.legal_name}` : ""}
+          {legal.registered_on ? ` · с ${legal.registered_on.slice(0, 4)} года` : ""}
+        </>
+      ) : (
+        "ИНН на сайте не указан"
+      )}
+    </p>
   );
 }
 
@@ -101,24 +124,11 @@ export function SupplierCard({ supplier }: { supplier: Supplier }) {
           Источник
         </a>
       </div>
-      <p className="mt-4">
-        {supplier.legal ? (
-          <>
-            ИНН {supplier.legal.inn} ·{" "}
-            {supplier.legal.status === "check_failed"
-              ? "не удалось проверить"
-              : supplier.legal.status === "active"
-                ? "действует"
-                : "не действует"}
-            {supplier.legal.legal_name ? ` · ${supplier.legal.legal_name}` : ""}
-            {supplier.legal.registered_on
-              ? ` · с ${supplier.legal.registered_on.slice(0, 4)} года`
-              : ""}
-          </>
-        ) : (
-          "ИНН на сайте не указан"
-        )}
-      </p>
+      <div className="mt-4 grid gap-4">
+        <ShortlistToggle supplier={supplier} />
+        <SupplierNote supplier={supplier} />
+      </div>
+      <LegalDetails supplier={supplier} />
     </article>
   );
 }

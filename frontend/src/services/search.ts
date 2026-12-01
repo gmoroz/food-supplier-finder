@@ -74,6 +74,19 @@ export interface SearchCreate {
 type Json<T> = { content: { "application/json": T } };
 type Paths = {
   "/api/v1/access": { get: { responses: { 204: never } } };
+  "/api/v1/shortlist": { get: { responses: { 200: Json<Supplier[]> } } };
+  "/api/v1/shortlist/{domain}": {
+    put: { parameters: { path: { domain: string } }; responses: { 204: never } };
+    delete: { parameters: { path: { domain: string } }; responses: { 204: never } };
+  };
+  "/api/v1/notes/{domain}": {
+    put: {
+      parameters: { path: { domain: string } };
+      requestBody: Json<{ text: string }>;
+      responses: { 204: never };
+    };
+  };
+  "/api/v1/scoring": { get: { responses: { 200: Json<{ weights: Record<string, number> }> } } };
   "/api/v1/searches": {
     post: { requestBody: Json<SearchCreate>; responses: { 200: Json<Search> } };
   };
@@ -92,6 +105,49 @@ client.use({
   },
 });
 const headers = (key = localStorage.getItem("access-key") ?? "") => ({ "X-Access-Key": key });
+
+/** Загружает сохранённых поставщиков. */
+export function getShortlist(signal?: AbortSignal): Promise<Supplier[]> {
+  return apiResult(
+    (requestSignal) =>
+      client.GET("/api/v1/shortlist", { headers: headers(), signal: requestSignal }),
+    signal,
+  );
+}
+/** Меняет отметку поставщика. */
+export function setShortlist(domain: string, selected: boolean): Promise<undefined> {
+  return apiResult((signal) =>
+    selected
+      ? client.PUT("/api/v1/shortlist/{domain}", {
+          params: { path: { domain } },
+          headers: headers(),
+          signal,
+        })
+      : client.DELETE("/api/v1/shortlist/{domain}", {
+          params: { path: { domain } },
+          headers: headers(),
+          signal,
+        }),
+  );
+}
+/** Сохраняет заметку поставщика. */
+export function saveNote(domain: string, text: string): Promise<undefined> {
+  return apiResult((signal) =>
+    client.PUT("/api/v1/notes/{domain}", {
+      params: { path: { domain } },
+      body: { text },
+      headers: headers(),
+      signal,
+    }),
+  );
+}
+/** Загружает действующие веса рейтинга. */
+export function getScoring(signal?: AbortSignal): Promise<{ weights: Record<string, number> }> {
+  return apiResult(
+    (requestSignal) => client.GET("/api/v1/scoring", { headers: headers(), signal: requestSignal }),
+    signal,
+  );
+}
 
 /** Проверяет ключ доступа; возвращает управление при ответе 204. */
 export function checkAccess(key: string): Promise<undefined> {

@@ -1,11 +1,12 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import { renderScreen } from "../test/render-screen";
 import { describe, expect, it } from "vitest";
 import { supplier } from "../test/supplier-fixture";
 import { SupplierCard } from "./supplier-card";
 
 describe("карточка поставщика", () => {
   it("показывает доказательства, контакты, рейтинг и отсутствующие сведения", () => {
-    render(<SupplierCard supplier={supplier} />);
+    renderScreen(<SupplierCard supplier={supplier} />);
     expect(screen.getByRole("link", { name: "Говядина" })).toHaveAttribute(
       "href",
       supplier.offering?.source_url,
@@ -26,7 +27,7 @@ describe("карточка поставщика", () => {
     expect(screen.getByText("Релевантность: 20")).toBeInTheDocument();
   });
   it("показывает действующее юрлицо и год регистрации", () => {
-    render(
+    renderScreen(
       <SupplierCard
         supplier={{
           ...supplier,
@@ -42,7 +43,7 @@ describe("карточка поставщика", () => {
     expect(screen.getByText(/действует.*ООО Пример.*2012 года/)).toBeInTheDocument();
   });
   it("показывает неактивное юрлицо", () => {
-    render(
+    renderScreen(
       <SupplierCard
         supplier={{
           ...supplier,
@@ -53,7 +54,7 @@ describe("карточка поставщика", () => {
     expect(screen.getByText(/не действует/)).toBeInTheDocument();
   });
   it("показывает неудачную проверку юрлица", () => {
-    render(
+    renderScreen(
       <SupplierCard
         supplier={{
           ...supplier,

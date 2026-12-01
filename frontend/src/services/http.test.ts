@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { apiResult, ApiError } from "./http";
-import { getHealth } from "./health";
+import { getScoring } from "./search";
 import { pendingResponse } from "../test/pending-response";
 
 describe("apiRequest", () => {
@@ -15,7 +15,7 @@ describe("apiRequest", () => {
       "fetch",
       vi.fn((request: Request) => pendingResponse(request.signal)),
     );
-    const pending = getHealth().catch((error: unknown) => error);
+    const pending = getScoring().catch((error: unknown) => error);
     await vi.advanceTimersByTimeAsync(10_000);
     expect(await pending).toMatchObject({
       name: "TimeoutError",
@@ -31,7 +31,7 @@ describe("apiRequest", () => {
       "fetch",
       vi.fn((request: Request) => pendingResponse(request.signal)),
     );
-    const pending = getHealth(controller.signal).catch((error: unknown) => error);
+    const pending = getScoring(controller.signal).catch((error: unknown) => error);
     controller.abort();
     expect(await pending).toMatchObject({ name: "AbortError" });
     expect(vi.getTimerCount()).toBe(0);
@@ -42,15 +42,14 @@ describe("apiRequest", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn((request: Request) =>
-        Promise.resolve({
-          ok: true,
-          status: 200,
-          headers: new Headers(),
-          text: () => pendingResponse(request.signal),
-        }),
+        Promise.resolve(
+          Object.assign(new Response("", { status: 200 }), {
+            text: () => pendingResponse(request.signal),
+          }),
+        ),
       ),
     );
-    const pending = getHealth().catch((error: unknown) => error);
+    const pending = getScoring().catch((error: unknown) => error);
     await vi.advanceTimersByTimeAsync(10_000);
     expect(await pending).toMatchObject({ name: "TimeoutError" });
   });
@@ -78,10 +77,10 @@ describe("apiRequest", () => {
       ),
     );
 
-    await expect(getHealth()).resolves.toEqual({ status: "ok" });
+    await expect(getScoring()).resolves.toEqual({ status: "ok" });
     expect(vi.mocked(fetch).mock.calls[0]?.[0]).toMatchObject({
       method: "GET",
-      url: "http://localhost:3000/health",
+      url: "http://localhost:3000/api/v1/scoring",
     });
   });
 
@@ -96,12 +95,12 @@ describe("apiRequest", () => {
       ),
     );
 
-    const error = await getHealth().catch((caught: unknown) => caught);
+    const error = await getScoring().catch((caught: unknown) => caught);
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({ status: 404, errorCode: "not_found", message: "Нет записи" });
     expect(vi.mocked(fetch).mock.calls[0]?.[0]).toMatchObject({
       method: "GET",
-      url: "http://localhost:3000/health",
+      url: "http://localhost:3000/api/v1/scoring",
     });
   });
 
@@ -111,7 +110,7 @@ describe("apiRequest", () => {
       vi.fn().mockResolvedValue(new Response("broken", { status: 502, statusText: "Bad Gateway" })),
     );
 
-    const error = await getHealth().catch((caught: unknown) => caught);
+    const error = await getScoring().catch((caught: unknown) => caught);
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({
       status: 502,
