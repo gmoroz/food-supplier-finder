@@ -18,6 +18,23 @@ from app.schemas.collection import Candidate
 from app.services.collection.errors import SourceUnavailableError
 
 
+def _producer_cards(soup: BeautifulSoup) -> dict[str, str]:
+    cards: dict[str, str] = {}
+    for item in soup.select(".card_item"):
+        # В карточке товара ссылка на производителя несёт номер товара; номер производителя есть только
+        # у кнопки прайс-листа.
+        button = item.select_one("[data-producer-id]")
+        for link in item.select('a[href^="/producers/"]'):
+            parts = str(link.get("href", "")).split("/")
+            if len(parts) < 4 or not parts[2].isdigit():
+                continue
+            producer_id = str(button.get("data-producer-id", "")) if button else parts[2]
+            if producer_id.isdigit():
+                card_url = urljoin(PRODUCTCENTER_URL, f"/producers/{producer_id}/{parts[3]}")
+                cards.setdefault(card_url, link.get_text(" ", strip=True))
+    return cards
+
+
 class ProductCenterSource:
     """Получает сайты производителей из каталога ProductCenter."""
 
@@ -27,15 +44,8 @@ class ProductCenterSource:
     async def find(self, category: str, region: str) -> list[Candidate]:
         """Ищет категорию в регионе и возвращает сайты производителей."""
         html = await self._fetch(f"{PRODUCTCENTER_URL}/search/", params={"q": f"{category} {region}"})
-        soup = BeautifulSoup(html, "lxml")
-        cards: dict[str, str] = {}
-        for link in soup.select('.card_item a[href^="/producers/"]'):
-            path = str(link.get("href", ""))
-            parts = path.split("/")
-            if len(parts) >= 4 and parts[2].isdigit():
-                cards.setdefault(urljoin(PRODUCTCENTER_URL, path), link.get_text(" ", strip=True))
         candidates: list[Candidate] = []
-        for card_url, title in cards.items():
+        for card_url, title in _producer_cards(BeautifulSoup(html, "lxml")).items():
             try:
                 card = BeautifulSoup(await self._fetch(card_url), "lxml")
             except SourceUnavailableError:
