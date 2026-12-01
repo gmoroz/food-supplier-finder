@@ -211,6 +211,19 @@ async def test_collect_site_failure_emits_failed(failure: str, caplog: pytest.Lo
     assert "site0.example" in caplog.text
 
 
+class RejectingExtractor:
+    async def extract(self, site: SiteContent, category: str, region: str) -> SupplierFacts:
+        facts = await Extractor().extract(site, category, region)
+        return facts.model_copy(update={"rejected_answers": 2})
+
+
+async def test_collect_rejected_answers_are_logged(caplog: pytest.LogCaptureFixture) -> None:
+    caplog.set_level("INFO", logger="app.services.collection.collector")
+    pipeline = CollectionPipeline([Source()], Loader(), RejectingExtractor(), Registry())
+    [event async for event in pipeline.collect("мясо", "Москва")]
+    assert any("example.com" in record.message and "2" in record.message for record in caplog.records)
+
+
 async def test_collect_extraction_failure_emits_failed() -> None:
     pipeline = CollectionPipeline([ManySources(1)], Loader(), FactsFake(failure="failed"), Registry())
     events = [event async for event in pipeline.collect("мясо", "Москва")]

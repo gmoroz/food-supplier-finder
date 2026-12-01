@@ -42,7 +42,7 @@ async def test_routes_without_valid_key_are_unauthorized(
     headers = {"X-Access-Key": key} if key else {}
     response = await client.request(method, "/api/v1" + path, headers=headers)
     assert response.status_code == 401
-    assert response.json()["error_code"] == "unauthorized"
+    assert response.json() == {"error_code": "unauthorized", "message": "Ключ доступа не подошёл"}
 
 
 async def test_search_without_key_does_not_call_collector(client: AsyncClient, monkeypatch: pytest.MonkeyPatch) -> None:

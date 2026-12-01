@@ -9,20 +9,6 @@ from app.config import settings
 from app.const.scoring import SCORE_WEIGHTS
 
 
-@pytest.mark.parametrize("path", ["/api/v1/access", "/api/v1/scoring"])
-@pytest.mark.parametrize("key", [None, "wrong-key"])
-async def test_protected_endpoint_invalid_key_returns_unauthorized(
-    client: AsyncClient, monkeypatch: pytest.MonkeyPatch, path: str, key: str | None
-) -> None:
-    monkeypatch.setattr(settings, "access_keys", frozenset({"valid-key"}))
-    headers = {"X-Access-Key": key} if key is not None else {}
-
-    response = await client.get(path, headers=headers)
-
-    assert response.status_code == 401
-    assert response.json() == {"error_code": "unauthorized", "message": "Ключ доступа не подошёл"}
-
-
 def test_router_authentication_applies_to_new_routes() -> None:
     assert any(dependency.dependency is access_key for dependency in router.dependencies)
 

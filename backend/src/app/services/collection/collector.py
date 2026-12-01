@@ -81,6 +81,12 @@ class CollectionPipeline:
             async with asyncio.timeout(SITE_TIMEOUT_SECONDS):
                 site = await self.loader.load(candidate)
                 facts = await self.extractor.extract(site, category, region)
+                if facts.rejected_answers:
+                    logger.info(
+                        "Сайт %s: проверка фрагментов отбросила %s ответов модели",
+                        candidate.domain,
+                        facts.rejected_answers,
+                    )
                 if facts.category_match == CategoryMatch.NO:
                     logger.info("Сайт %s не поставляет категорию «%s»", candidate.domain, category)
                     return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.NOT_SUPPLIER, card=None)
