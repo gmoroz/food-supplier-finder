@@ -1,0 +1,190 @@
+"""Проверки правил кэширования и ограничения поиска."""
+
+import asyncio
+from collections.abc import AsyncIterator
+from datetime import UTC, datetime, timedelta
+from uuid import uuid4
+
+import pytest
+from httpx import AsyncClient
+from sqlalchemy import delete
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
+
+from app.config import settings
+from app.database.models.searches import Search
+from app.enums import FailureReason, SearchStatus
+from app.schemas.collection import CandidatesFound, CollectionEvent
+from app.services.searches.collection import stop_collections
+from tests.fixtures.searches import configure_search
+
+
+class WaitingCollector:
+    def __init__(self) -> None:
+        self.calls = 0
+        self.started = asyncio.Event()
+        self.release = asyncio.Event()
+
+    async def collect(self, category: str, region: str) -> AsyncIterator[CollectionEvent]:
+        self.calls += 1
+        self.started.set()
+        yield CandidatesFound(total=1)
+        await self.release.wait()
+
+
+async def _seed(
+    session: AsyncSession, status: SearchStatus, age: timedelta, reason: FailureReason | None = None
+) -> Search:
+    now = datetime.now(UTC)
+    search = Search(
+        id=uuid4(),
+        category="Молоко",
+        region="Москва",
+        normalized_category="молоко",
+        normalized_region="москва",
+        status=status,
+        failure_reason=reason,
+        created_at=now - age,
+        updated_at=now - age,
+        finished_at=now - age if status != SearchStatus.RUNNING else None,
+    )
+    session.add(search)
+    await session.flush()
+    return search
+
+
+@pytest.mark.parametrize("status", [SearchStatus.RUNNING, SearchStatus.DONE])
+async def test_existing_running_or_fresh_done_returns_same_search(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch, status: SearchStatus
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    search = await _seed(db_session, status, timedelta(minutes=10))
+    response = await client.post(
+        "/api/v1/searches", headers={"X-Access-Key": "valid"}, json={"category": " МОЛОКО ", "region": " москва "}
+    )
+    assert response.status_code == 200
+    assert response.json()["id"] == str(search.id)
+    assert collector.calls == 0
+
+
+async def test_cached_done_precedes_recent_failure_without_collector(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "access_keys", frozenset({"valid"}))
+    cached = await _seed(db_session, SearchStatus.DONE, timedelta(minutes=10))
+    await _seed(db_session, SearchStatus.FAILED, timedelta(seconds=2), FailureReason.NO_CANDIDATES)
+    response = await client.post(
+        "/api/v1/searches",
+        headers={"X-Access-Key": "valid"},
+        json={"category": "молоко", "region": "Москва"},
+    )
+    assert response.status_code == 200
+    assert response.json()["id"] == str(cached.id)
+
+
+async def test_refresh_recent_done_is_rejected(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    await _seed(db_session, SearchStatus.DONE, timedelta(minutes=10))
+    response = await client.post(
+        "/api/v1/searches",
+        headers={"X-Access-Key": "valid"},
+        json={"category": "молоко", "region": "Москва", "refresh": True},
+    )
+    assert response.status_code == 429
+    assert response.json() == {
+        "error_code": "refresh_too_early",
+        "message": "Обновление пока недоступно. Попробуйте позже.",
+    }
+    assert collector.calls == 0
+
+
+async def test_recent_failed_retry_has_retry_after(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    await _seed(db_session, SearchStatus.FAILED, timedelta(seconds=2), FailureReason.NO_CANDIDATES)
+    response = await client.post(
+        "/api/v1/searches", headers={"X-Access-Key": "valid"}, json={"category": "молоко", "region": "Москва"}
+    )
+    assert response.status_code == 429
+    assert response.json() == {"error_code": "retry_too_early", "message": "Повтор пока недоступен. Попробуйте позже."}
+    assert int(response.headers["Retry-After"]) > 0
+    assert collector.calls == 0
+
+
+async def test_daily_limit_prevents_collection(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    await _seed(db_session, SearchStatus.DONE, timedelta(minutes=2))
+    monkeypatch.setattr(settings, "max_searches_per_day", 1)
+    response = await client.post(
+        "/api/v1/searches", headers={"X-Access-Key": "valid"}, json={"category": "рыба", "region": "Москва"}
+    )
+    assert response.status_code == 429
+    assert response.json() == {
+        "error_code": "daily_limit_exceeded",
+        "message": "Дневной лимит поисков исчерпан. Попробуйте завтра.",
+    }
+    assert collector.calls == 0
+
+
+async def test_daily_limit_ignores_searches_from_next_utc_day(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    search = await _seed(db_session, SearchStatus.DONE, timedelta())
+    search.created_at = datetime.now(UTC) + timedelta(days=1)
+    await db_session.flush()
+    monkeypatch.setattr(settings, "max_searches_per_day", 1)
+    response = await client.post(
+        "/api/v1/searches",
+        headers={"X-Access-Key": "valid"},
+        json={"category": "рыба", "region": "Москва"},
+    )
+    assert response.status_code == 200
+
+
+async def test_casefold_expands_max_length_category_without_storage_error(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    response = await client.post(
+        "/api/v1/searches",
+        headers={"X-Access-Key": "valid"},
+        json={"category": "ß" * 120, "region": "Москва"},
+    )
+    assert response.status_code == 200
+
+
+async def test_concurrent_matching_searches_create_one(
+    transaction_client: AsyncClient, transaction_engine: AsyncEngine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = WaitingCollector()
+    configure_search(transaction_client, monkeypatch, collector)
+    try:
+        responses = await asyncio.gather(
+            *(
+                transaction_client.post(
+                    "/api/v1/searches",
+                    headers={"X-Access-Key": "valid"},
+                    json={"category": "Молоко", "region": "Москва"},
+                )
+                for _ in range(2)
+            )
+        )
+        assert [response.status_code for response in responses] == [200, 200]
+        assert responses[0].json()["id"] == responses[1].json()["id"]
+        await asyncio.wait_for(collector.started.wait(), timeout=10)
+        assert collector.calls == 1
+    finally:
+        await stop_collections()
+        async with transaction_engine.begin() as connection:
+            await connection.execute(delete(Search))

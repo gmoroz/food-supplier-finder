@@ -5,6 +5,653 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/v1/access": {
+      "get": {
+        "summary": "Access",
+        "description": "Подтвердить действительность ключа доступа.",
+        "operationId": "access_api_v1_access_get",
+        "parameters": [
+          {
+            "name": "x-access-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Access-Key"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/scoring": {
+      "get": {
+        "summary": "Scoring",
+        "description": "Вернуть веса компонентов рейтинга.",
+        "operationId": "scoring_api_v1_scoring_get",
+        "parameters": [
+          {
+            "name": "x-access-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Access-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoringRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/searches": {
+      "post": {
+        "summary": "Create Search",
+        "description": "Создать поиск или вернуть результат по payload и ключу.",
+        "operationId": "create_search_api_v1_searches_post",
+        "parameters": [
+          {
+            "name": "x-access-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Access-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/searches/{search_id}": {
+      "get": {
+        "summary": "Read Search",
+        "description": "Вернуть состояние поиска по search_id и ключу.",
+        "operationId": "read_search_api_v1_searches__search_id__get",
+        "parameters": [
+          {
+            "name": "search_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Search Id"
+            }
+          },
+          {
+            "name": "x-access-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Access-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/shortlist": {
+      "get": {
+        "summary": "Read Shortlist",
+        "description": "Вернуть шорт-лист владельца ключа.",
+        "operationId": "read_shortlist_api_v1_shortlist_get",
+        "parameters": [
+          {
+            "name": "x-access-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Access-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SupplierRead"
+                  },
+                  "title": "Response Read Shortlist Api V1 Shortlist Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/shortlist/{domain}": {
+      "put": {
+        "summary": "Add To Shortlist",
+        "description": "Отметить поставщика domain для ключа.",
+        "operationId": "add_to_shortlist_api_v1_shortlist__domain__put",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Domain"
+            }
+          },
+          {
+            "name": "x-access-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Access-Key"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove From Shortlist",
+        "description": "Удалить отметку поставщика domain для ключа.",
+        "operationId": "remove_from_shortlist_api_v1_shortlist__domain__delete",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Domain"
+            }
+          },
+          {
+            "name": "x-access-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Access-Key"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/notes/{domain}": {
+      "put": {
+        "summary": "Write Note",
+        "description": "Сохранить заметку payload для domain и ключа.",
+        "operationId": "write_note_api_v1_notes__domain__put",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Domain"
+            }
+          },
+          {
+            "name": "x-access-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Access-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteWrite"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -26,6 +673,597 @@
             }
           }
         }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CategoryMatch": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "partial",
+          "no"
+        ],
+        "title": "CategoryMatch"
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "not_found",
+          "validation_error",
+          "method_not_allowed",
+          "conflict",
+          "internal_error",
+          "unauthorized",
+          "daily_limit_exceeded",
+          "retry_too_early",
+          "refresh_too_early"
+        ],
+        "title": "ErrorCode",
+        "description": "Машинный код ошибки API."
+      },
+      "ErrorRead": {
+        "properties": {
+          "error_code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error_code",
+          "message"
+        ],
+        "title": "ErrorRead",
+        "description": "Единый формат ошибки API."
+      },
+      "Fact": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "evidence_text": {
+            "type": "string",
+            "title": "Evidence Text"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "evidence_text",
+          "source_url"
+        ],
+        "title": "Fact"
+      },
+      "FailureReason": {
+        "type": "string",
+        "enum": [
+          "no_candidates",
+          "source_rejected",
+          "stalled",
+          "internal_error"
+        ],
+        "title": "FailureReason"
+      },
+      "LegalEntity": {
+        "properties": {
+          "inn": {
+            "type": "string",
+            "title": "Inn"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LegalStatus"
+          },
+          "legal_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legal Name"
+          },
+          "registered_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registered On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "inn",
+          "status",
+          "legal_name",
+          "registered_on"
+        ],
+        "title": "LegalEntity"
+      },
+      "LegalStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "inactive",
+          "check_failed"
+        ],
+        "title": "LegalStatus"
+      },
+      "NoteWrite": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "NoteWrite",
+        "description": "Текст заметки о поставщике."
+      },
+      "RegionMatch": {
+        "type": "string",
+        "enum": [
+          "in_region",
+          "delivers",
+          "other_region",
+          "unknown"
+        ],
+        "title": "RegionMatch"
+      },
+      "Score": {
+        "properties": {
+          "relevance": {
+            "type": "integer",
+            "title": "Relevance"
+          },
+          "region": {
+            "type": "integer",
+            "title": "Region"
+          },
+          "contacts": {
+            "type": "integer",
+            "title": "Contacts"
+          },
+          "terms": {
+            "type": "integer",
+            "title": "Terms"
+          },
+          "legal": {
+            "type": "integer",
+            "title": "Legal"
+          },
+          "documents": {
+            "type": "integer",
+            "title": "Documents"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          }
+        },
+        "type": "object",
+        "required": [
+          "relevance",
+          "region",
+          "contacts",
+          "terms",
+          "legal",
+          "documents",
+          "total",
+          "why"
+        ],
+        "title": "Score"
+      },
+      "ScoringRead": {
+        "properties": {
+          "weights": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Weights"
+          }
+        },
+        "type": "object",
+        "required": [
+          "weights"
+        ],
+        "title": "ScoringRead",
+        "description": "Веса компонентов рейтинга."
+      },
+      "SearchCreate": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Category"
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Region"
+          },
+          "refresh": {
+            "type": "boolean",
+            "title": "Refresh",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "region"
+        ],
+        "title": "SearchCreate",
+        "description": "Категория и регион нового поиска."
+      },
+      "SearchFailure": {
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/FailureReason"
+          },
+          "retryable": {
+            "type": "boolean",
+            "title": "Retryable"
+          },
+          "retry_after_seconds": {
+            "type": "integer",
+            "title": "Retry After Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "retryable",
+          "retry_after_seconds"
+        ],
+        "title": "SearchFailure",
+        "description": "Причина отказа и доступность повтора."
+      },
+      "SearchProgress": {
+        "properties": {
+          "sites_total": {
+            "type": "integer",
+            "title": "Sites Total"
+          },
+          "sites_processed": {
+            "type": "integer",
+            "title": "Sites Processed"
+          },
+          "suppliers_found": {
+            "type": "integer",
+            "title": "Suppliers Found"
+          },
+          "not_suppliers": {
+            "type": "integer",
+            "title": "Not Suppliers"
+          },
+          "failed_sites": {
+            "type": "integer",
+            "title": "Failed Sites"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sites_total",
+          "sites_processed",
+          "suppliers_found",
+          "not_suppliers",
+          "failed_sites"
+        ],
+        "title": "SearchProgress",
+        "description": "Счётчики обработки сайтов."
+      },
+      "SearchRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SearchStatus"
+          },
+          "failure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SearchFailure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "can_refresh": {
+            "type": "boolean",
+            "title": "Can Refresh"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/SearchProgress"
+          },
+          "suppliers": {
+            "items": {
+              "$ref": "#/components/schemas/SupplierRead"
+            },
+            "type": "array",
+            "title": "Suppliers"
+          },
+          "previous_search_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Search Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "region",
+          "status",
+          "failure",
+          "created_at",
+          "finished_at",
+          "can_refresh",
+          "progress",
+          "suppliers",
+          "previous_search_id"
+        ],
+        "title": "SearchRead",
+        "description": "Состояние и результат поиска."
+      },
+      "SearchStatus": {
+        "type": "string",
+        "enum": [
+          "running",
+          "done",
+          "failed"
+        ],
+        "title": "SearchStatus"
+      },
+      "SupplierRead": {
+        "properties": {
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "site_url": {
+            "type": "string",
+            "title": "Site Url"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "supplier_type": {
+            "$ref": "#/components/schemas/SupplierType"
+          },
+          "category_match": {
+            "$ref": "#/components/schemas/CategoryMatch"
+          },
+          "region_match": {
+            "$ref": "#/components/schemas/RegionMatch"
+          },
+          "offering": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "city": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "address": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "work_region": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "min_order": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delivery": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "documents": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "phones": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Phones"
+          },
+          "emails": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Emails"
+          },
+          "legal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LegalEntity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "score": {
+            "$ref": "#/components/schemas/Score"
+          },
+          "in_shortlist": {
+            "type": "boolean",
+            "title": "In Shortlist"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "domain",
+          "name",
+          "site_url",
+          "source_url",
+          "supplier_type",
+          "category_match",
+          "region_match",
+          "offering",
+          "city",
+          "address",
+          "work_region",
+          "min_order",
+          "price",
+          "delivery",
+          "documents",
+          "phones",
+          "emails",
+          "legal",
+          "score",
+          "in_shortlist",
+          "note"
+        ],
+        "title": "SupplierRead",
+        "description": "Карточка поставщика с отметкой и заметкой."
+      },
+      "SupplierType": {
+        "type": "string",
+        "enum": [
+          "manufacturer",
+          "distributor",
+          "wholesaler",
+          "unknown"
+        ],
+        "title": "SupplierType"
       }
     }
   }

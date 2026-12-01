@@ -48,6 +48,7 @@ async def service_error_handler(_request: Request, error: Exception) -> JSONResp
     return JSONResponse(
         status_code=error.status_code,
         content={"error_code": error.error_code, "message": error.message_key},
+        headers=error.headers,
     )
 
 

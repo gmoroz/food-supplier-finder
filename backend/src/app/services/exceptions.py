@@ -7,7 +7,10 @@ from app.enums import ErrorCode
 class ServiceError(Exception):
     """Базовая доменная ошибка: несёт код статуса, машинный код и ключ сообщения."""
 
-    def __init__(self, status_code: int, error_code: str, message_key: str) -> None:
+    def __init__(
+        self, status_code: int, error_code: str, message_key: str, headers: dict[str, str] | None = None
+    ) -> None:
+        self.headers = headers
         self.status_code = status_code
         self.error_code = error_code
         self.message_key = message_key

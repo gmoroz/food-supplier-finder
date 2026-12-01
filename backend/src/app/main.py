@@ -25,6 +25,7 @@ from app.config import settings
 from app.const.http import API_PREFIX, SECURITY_HEADERS
 from app.schemas.common import ErrorRead
 from app.services.exceptions import ServiceError
+from app.services.searches.collection import stop_collections
 
 
 class ConvertHeadToGetMiddleware:
@@ -100,7 +101,10 @@ def create_app() -> FastAPI:
         """Отказать в старте, если задан STATIC_DIR без index.html."""
         if static_dir is not None and not await run_in_threadpool((static_dir / "index.html").is_file):
             raise RuntimeError(f"STATIC_DIR '{static_dir}' не содержит index.html")
-        yield
+        try:
+            yield
+        finally:
+            await stop_collections()
 
     async def handle_http_exception(request: Request, error: Exception) -> Response:
         """Отдать статику на 404 либо единый JSON-ответ HTTP-ошибки."""
