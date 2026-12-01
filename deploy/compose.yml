@@ -1,0 +1,47 @@
+# Имя проекта и тег образа задаёт make (DEPLOY_PROJECT / DEPLOY_IMAGE):
+# `_external_data.core_answers` пустеет при copier update (рендер в temp без
+# .copier-answers-core.yml), поэтому сюда не подставляем Jinja-имя и не пишем name:
+# без -p два проекта на одном хосте делили бы один compose-проект.
+
+services:
+  app:
+    # Дефолт только чтобы ручной `docker compose -f ... config` без make парсился;
+    # реальный тег всегда задаёт make через DEPLOY_IMAGE=$(PROJECT_NAME)-deploy-$(PROJECT_TREE_ID):local.
+    image: ${DEPLOY_IMAGE:-local-deploy:local}
+    # Сервис владельца должен подниматься после перезагрузки, как systemd unit.
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:?задайте APP_HOST_PORT в deploy/.env через make deploy-init-env}:${PORT:-8000}"
+    env_file:
+      - ${COMPOSE_ENV_FILE:-.env}
+    environment:
+      # Обязательные секреты: пустой .env/example не поднимает production.
+
+      SECRET_KEY: ${SECRET_KEY:?задайте SECRET_KEY в deploy/.env через make deploy-init-env}
+      DB_URL: ${DB_URL:?задайте DB_URL в deploy/.env через make deploy-init-env}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:17.11-alpine3.24
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:?задайте POSTGRES_HOST_PORT в deploy/.env через make deploy-init-env}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?задайте POSTGRES_USER в deploy/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в deploy/.env через make deploy-init-env}
+      POSTGRES_DB: ${POSTGRES_DB:?задайте POSTGRES_DB в deploy/.env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 5s
+      retries: 5
+      # Инициализация под нагрузкой не расходует попытки; готовая БД видна сразу.
+      start_period: 300s
+      start_interval: 1s
+
+volumes:
+  postgres_data:
