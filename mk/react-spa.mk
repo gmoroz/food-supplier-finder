@@ -1,5 +1,4 @@
 INSTALL_TARGETS += react-spa-install
-TREE_ENV_KEYS += frontend/.env:PORT
 FORMAT_TARGETS += react-spa-format
 LINT_TARGETS += react-spa-lint
 TEST_TARGETS += react-spa-test
@@ -16,7 +15,7 @@ endif
 .PHONY: react-spa-install react-spa-init-env react-spa-format react-spa-lint react-spa-test react-spa-build
 
 react-spa-init-env: | copy-main-env ##Создать .env со случайным свободным портом Vite
-	@node "$(REACT_SPA_DIR)/scripts/init-env.mjs" "$(CURDIR)" "$(REACT_SPA_DIR)/.env" "$(REACT_SPA_DIR)/.env.example"
+	@flock -x "$(ENV_ROOT)" node "$(REACT_SPA_DIR)/scripts/init-env.mjs" "$(ENV_ROOT)" "$(ENV_ROOT)/.env" "$(ENV_ROOT)/.env.example"
 
 react-spa-install: react-spa-init-env ## Установить зависимости frontend
 	@cd $(REACT_SPA_DIR) && pnpm install --frozen-lockfile

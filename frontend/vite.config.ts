@@ -8,30 +8,28 @@ import { defineConfig } from "vite";
 const spaDir = import.meta.dirname;
 
 /** Значение PORT из dotenv-файла; пустое или отсутствие — ошибка. */
-function portFromEnvFile(envPath: string, hint: string, environmentVariable?: string): string {
-  if (environmentVariable !== undefined) {
-    const environmentValue = process.env[environmentVariable];
-    if (environmentValue !== undefined) {
-      if (environmentValue.trim() === "") {
-        throw new Error(`vite: пустой ${environmentVariable} в окружении — ${hint}`);
-      }
-      return environmentValue.trim();
+function portFromEnvFile(envPath: string, hint: string, environmentVariable: string): string {
+  const environmentValue = process.env[environmentVariable];
+  if (environmentValue !== undefined) {
+    if (environmentValue.trim() === "") {
+      throw new Error(`vite: пустой ${environmentVariable} в окружении — ${hint}`);
     }
+    return environmentValue.trim();
   }
   if (!existsSync(envPath)) {
     throw new Error(`vite: нет ${envPath} — ${hint}`);
   }
   for (const raw of readFileSync(envPath, "utf8").split("\n")) {
-    if (!raw.startsWith("PORT=")) {
+    if (!raw.startsWith(`${environmentVariable}=`)) {
       continue;
     }
-    const port = raw.slice("PORT=".length).trim();
+    const port = raw.slice(environmentVariable.length + 1).trim();
     if (port === "") {
-      throw new Error(`vite: пустой PORT в ${envPath} — ${hint}`);
+      throw new Error(`vite: пустой ${environmentVariable} в ${envPath} — ${hint}`);
     }
     return port;
   }
-  throw new Error(`vite: нет PORT в ${envPath} — ${hint}`);
+  throw new Error(`vite: нет ${environmentVariable} в ${envPath} — ${hint}`);
 }
 
 export default defineConfig(({ command }) => {
@@ -45,14 +43,15 @@ export default defineConfig(({ command }) => {
   }
 
   const vitePort = Number(
-    portFromEnvFile(path.join(spaDir, ".env"), "make react-spa-init-env", "PORT"),
+    portFromEnvFile(path.resolve(spaDir, "../.env"), "make react-spa-init-env", "SPA_PORT"),
   );
   if (!Number.isInteger(vitePort) || vitePort <= 0) {
-    throw new Error(`vite: некорректный PORT в ${spaDir}/.env`);
+    throw new Error(`vite: некорректный SPA_PORT в корневом .env`);
   }
   const apiPort = portFromEnvFile(
-    path.resolve(spaDir, "../backend/.env"),
+    path.resolve(spaDir, "../.env"),
     "make python-api-init-env",
+    "PORT",
   );
   const apiProxyTarget = `http://127.0.0.1:${apiPort}`;
 

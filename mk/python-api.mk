@@ -7,7 +7,7 @@ PYTHON_API_COMPOSE := docker compose -p "$(PROJECT_NAME)-python-api-$(PROJECT_TR
 PYTHON_API_HADOLINT_IMAGE := hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
 
 INSTALL_TARGETS += python-api-install
-TREE_ENV_KEYS += $(PYTHON_API_DIR)/.env:POSTGRES_PORT,POSTGRES_TEST_PORT,PORT,DB_URL,TEST_DB_URL
+TREE_ENV_KEYS += .env:POSTGRES_PORT,POSTGRES_TEST_PORT,DB_URL,TEST_DB_URL,PORT,SPA_PORT,APP_HOST_PORT,POSTGRES_HOST_PORT,DEPLOY_DB_URL
 FORMAT_TARGETS += python-api-format
 LINT_TARGETS += python-api-lint python-api-check-openapi
 TEST_TARGETS += python-api-test
@@ -25,35 +25,35 @@ python-api-lint: python-api-format
 endif
 
 python-api-init-env: | copy-main-env ##Дополнить .env отсутствующими ключами и свободными портами
-	$(PYTHON_API_UV) python scripts/init_env.py --project-root "$(CURDIR)" --directory "$(PYTHON_API_ROOT)"
+	flock -x "$(ENV_ROOT)" $(PYTHON_API_UV) python scripts/init_env.py --project-root "$(ENV_ROOT)" --directory "$(ENV_ROOT)"
 
 python-api-free-ports: ## Напечатать свободные порты проекта
-	@$(PYTHON_API_UV) --quiet python scripts/init_env.py --project-root "$(CURDIR)" --free-ports "$(COUNT)"
+	@$(PYTHON_API_UV) --quiet python scripts/init_env.py --project-root "$(ENV_ROOT)" --free-ports "$(COUNT)"
 
 python-api-install: python-api-init-env ## Установить backend-зависимости и поднять Postgres
 	uv --directory $(PYTHON_API_DIR) sync --locked --group dev
 	@$(MAKE) --no-print-directory python-api-db-up
 
 python-api-db-up: ## Поднять только dev-Postgres
-	@test -f "$(PYTHON_API_DIR)/.env" || { \
-		printf 'python-api-db-up: нет %s — make python-api-init-env\n' "$(PYTHON_API_DIR)/.env" >&2; \
+	@test -f ".env" || { \
+		printf 'python-api-db-up: нет %s — make python-api-init-env\n' ".env" >&2; \
 		exit 1; \
 	}
-	$(PYTHON_API_COMPOSE) --env-file "$(PYTHON_API_ROOT)/.env" up -d --wait --wait-timeout 360 db
+	$(PYTHON_API_COMPOSE) --env-file "$(CURDIR)/.env" up -d --wait --wait-timeout 360 db
 
 python-api-db-down: ## Остановить только dev-Postgres; том сохраняется
-	$(PYTHON_API_COMPOSE) --env-file "$(PYTHON_API_ROOT)/.env" rm --stop --force db
+	$(PYTHON_API_COMPOSE) --env-file "$(CURDIR)/.env" rm --stop --force db
 
 python-api-test-db-up: ## Пересоздать пустой тестовый Postgres и применить миграции
 	@$(MAKE) --no-print-directory python-api-test-db-down
 	@$(MAKE) --no-print-directory python-api-test-db-ensure
 
 python-api-test-db-ensure:
-	$(PYTHON_API_COMPOSE) --env-file "$(PYTHON_API_ROOT)/.env" up -d --wait --wait-timeout 360 postgres-test
+	$(PYTHON_API_COMPOSE) --env-file "$(CURDIR)/.env" up -d --wait --wait-timeout 360 postgres-test
 	$(PYTHON_API_TEST) -m alembic upgrade head
 
 python-api-test-db-down: ## Удалить тестовый Postgres вместе с временными данными
-	$(PYTHON_API_COMPOSE) --env-file "$(PYTHON_API_ROOT)/.env" rm --stop --force postgres-test
+	$(PYTHON_API_COMPOSE) --env-file "$(CURDIR)/.env" rm --stop --force postgres-test
 	bash "$(CURDIR)/scripts/remove_empty_compose_network.sh" "$(PROJECT_NAME)-python-api-$(PROJECT_TREE_ID)"
 
 python-api-format: ## Отформатировать backend

@@ -47,4 +47,4 @@ FastAPI-бэкенд проекта: HTTP API на Postgres с OpenAPI-конт�
 - make python-api-run-test — подготовка и сервер на тестовой БД; PORT и STATIC_DIR берутся из окружения
 - make python-api-prepare-test — БД и миграции до Playwright; make python-api-start-test — готовое .venv без uv sync внутри webServer
 
-Хост-порты только из `backend/.env` (шаблон — `backend/.env.example` без реальных портов). Compose и make python-api-run без .env падают с подсказкой вызвать init-env. Имя compose-проекта — <project_name>-python-api-<hash пути корня>: у каждого git worktree свой контейнер и том Postgres.
+Хост-порты только из корневого `.env` (шаблон — корневой `.env.example` без реальных портов). Compose и make python-api-run без .env падают с подсказкой вызвать init-env. Имя compose-проекта — <project_name>-python-api-<hash пути корня>: у каждого git worktree свой контейнер и том Postgres.

@@ -9,7 +9,7 @@ from env import load_env_file
 
 def main() -> None:
     """Подставить TEST_DB_URL и передать аргументы текущему Python-процессу."""
-    load_env_file(Path(__file__).resolve().parents[1] / ".env")
+    load_env_file(Path(__file__).resolve().parents[2] / ".env")
     test_url = os.environ.get("TEST_DB_URL")
     if not test_url:
         raise SystemExit("нет TEST_DB_URL — выполните make python-api-init-env")

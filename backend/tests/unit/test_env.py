@@ -55,7 +55,7 @@ async def test_init_env_appends_missing_keys_without_changing_existing_values(tm
     original = "DEBUG=false\nPORT=21001\nPOSTGRES_PORT=21002\nDB_URL=postgresql://existing/db\nSECRET_KEY=keep\n"
     env_file = tmp_path / ".env"
     env_file.write_text(original, encoding="utf-8")
-    (tmp_path / ".env.example").write_text((root / ".env.example").read_text(encoding="utf-8"), encoding="utf-8")
+    (tmp_path / ".env.example").write_text((root.parent / ".env.example").read_text(encoding="utf-8"), encoding="utf-8")
 
     process = await asyncio.create_subprocess_exec(
         sys.executable,
@@ -77,3 +77,51 @@ async def test_init_env_appends_missing_keys_without_changing_existing_values(tm
     assert PORT_MIN <= test_port <= PORT_MAX
     assert test_port not in {21001, 21002}
     assert values["TEST_DB_URL"] == f"postgresql://app:localdev@127.0.0.1:{test_port}/app_test"
+
+
+@pytest.mark.parametrize("parallel", [False, True])
+async def test_init_targets_preserve_values_and_fill_template(tmp_path: Path, parallel: bool) -> None:
+    project_root = Path(__file__).resolve().parents[3]
+    template = (project_root / ".env.example").read_text(encoding="utf-8")
+    (tmp_path / ".env.example").write_text(template, encoding="utf-8")
+    env_file = tmp_path / ".env"
+    env_file.write_text("LLM_API_KEY=preserved\n", encoding="utf-8")
+    targets = ["python-api-init-env", "react-spa-init-env", "deploy-init-env"]
+    commands = [["make", "-j3", *targets]] if parallel else [["make", target] for target in targets]
+
+    for command in commands:
+        process = await asyncio.create_subprocess_exec(
+            *command,
+            f"ENV_ROOT={tmp_path}",
+            cwd=project_root,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        stdout, stderr = await process.communicate()
+        assert process.returncode == 0, (stdout + stderr).decode()
+
+    assignments = [line.split("=", 1) for line in env_file.read_text(encoding="utf-8").splitlines() if "=" in line]
+    values = dict(assignments)
+    expected = {line.split("=", 1)[0] for line in template.splitlines() if line and not line.startswith("#")}
+    assert expected <= values.keys()
+    assert len(assignments) == len(values)
+    assert values["LLM_API_KEY"] == "preserved"
+    assert values["DEPLOY_DB_URL"] == (
+        f"postgresql://{values['POSTGRES_USER']}:{values['POSTGRES_PASSWORD']}@postgres:5432/{values['POSTGRES_DB']}"
+    )
+    assert values["DB_URL"] != values["DEPLOY_DB_URL"]
+    for key in ("PORT", "SPA_PORT", "POSTGRES_PORT", "POSTGRES_TEST_PORT", "APP_HOST_PORT", "POSTGRES_HOST_PORT"):
+        assert PORT_MIN <= int(values[key]) <= PORT_MAX
+    previous = env_file.read_text(encoding="utf-8")
+    process = await asyncio.create_subprocess_exec(
+        "make",
+        "-j3",
+        *targets,
+        f"ENV_ROOT={tmp_path}",
+        cwd=project_root,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    stdout, stderr = await process.communicate()
+    assert process.returncode == 0, (stdout + stderr).decode()
+    assert env_file.read_text(encoding="utf-8") == previous

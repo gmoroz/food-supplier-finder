@@ -89,7 +89,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 export DEPLOY_TEST_ENV="$work"
 mkdir "$work/bin"
-ln -s "$(realpath "$deploy_dir/.env.example")" "$work/.env.example"
+ln -s "$(realpath .env.example)" "$work/.env.example"
 ln -s "$(realpath "$deploy_dir/scripts")" "$work/scripts"
 for command in awk docker curl deploy-test-build; do
     ln -s "$script" "$work/bin/$command"
@@ -101,7 +101,7 @@ fail() {
 }
 
 init_env() {
-    make --no-print-directory deploy-init-env "DEPLOY_DIR=$work"
+    make --no-print-directory deploy-init-env "DEPLOY_DIR=$work" "ENV_ROOT=$work"
 }
 
 smoke() {
@@ -111,6 +111,18 @@ smoke() {
 }
 
 case "${3:-all}" in
+    compose_config)
+        env_file="$work/compose.env"
+        printf 'POSTGRES_USER=app\nPOSTGRES_PASSWORD=testpass\nPOSTGRES_DB=app\nAPP_HOST_PORT=20000\nPOSTGRES_HOST_PORT=20001\nSECRET_KEY=testsecret\nDB_URL=postgresql://dev@localhost/dev\nDEPLOY_DB_URL=postgresql://app:testpass@postgres:5432/app\nDEBUG=true\nPORT=23456\n' > "$env_file"
+        COMPOSE_ENV_FILE="$env_file" docker compose -f "$deploy_dir/compose.yml" --env-file "$env_file" config --format json > "$work/config.json"
+        jq -e '.services.app.environment.DEBUG == "false" and .services.app.environment.DB_URL == "postgresql://app:testpass@postgres:5432/app" and .services.app.environment.PORT == "8000" and .services.app.ports[0].target == 8000' "$work/config.json" > /dev/null || fail 'compose не изолирует настройки контейнера от dev'
+        ;;
+    compose_encoded_password)
+        env_file="$work/compose.env"
+        printf 'POSTGRES_USER=app\nPOSTGRES_PASSWORD=foo@bar\nPOSTGRES_DB=app\nAPP_HOST_PORT=20000\nPOSTGRES_HOST_PORT=20001\nSECRET_KEY=testsecret\nDEPLOY_DB_URL=postgresql://app:foo%%40bar@postgres:5432/app\n' > "$env_file"
+        COMPOSE_ENV_FILE="$env_file" docker compose -f "$deploy_dir/compose.yml" --env-file "$env_file" config --format json > "$work/config.json"
+        jq -e '.services.app.environment.DB_URL == "postgresql://app:foo%40bar@postgres:5432/app"' "$work/config.json" > /dev/null || fail 'compose не кодирует пароль в DB_URL'
+        ;;
     permissions)
         umask 022
         init_env
@@ -149,7 +161,11 @@ case "${3:-all}" in
     missing_url)
         init_env
         password="$(sed -n 's/^POSTGRES_PASSWORD=//p' "$work/.env")"
-        sed -i '/^DB_URL=/d; /^DATABASE_URL=/d; s/^POSTGRES_USER=.*/POSTGRES_USER=interview/; s/^POSTGRES_DB=.*/POSTGRES_DB=interview_db/' "$work/.env"
+        sed -i '/^DEPLOY_DB_URL=/d;s/^POSTGRES_USER=.*/POSTGRES_USER=interview/; s/^POSTGRES_DB=.*/POSTGRES_DB=interview_db/' "$work/.env"
+        if COMPOSE_ENV_FILE="$work/.env" docker compose -f "$deploy_dir/compose.yml" --env-file "$work/.env" config -q > "$work/compose-error" 2>&1; then
+            fail 'compose принял отсутствующий DEPLOY_DB_URL'
+        fi
+        grep -Fq 'DEPLOY_DB_URL' "$work/compose-error" || fail 'нет сообщения об отсутствующем DEPLOY_DB_URL'
         init_env
         grep -Fq "//interview:$password@postgres:5432/interview_db" "$work/.env" || fail 'новый URL не использует существующие реквизиты'
         grep -Fxq 'POSTGRES_USER=interview' "$work/.env" || fail 'init изменил пользователя'
@@ -158,7 +174,7 @@ case "${3:-all}" in
     missing_credentials)
         init_env
         password="$(sed -n 's/^POSTGRES_PASSWORD=//p' "$work/.env")"
-        sed -i '/^DB_URL=/d; /^DATABASE_URL=/d; /^POSTGRES_USER=/d; /^POSTGRES_DB=/d' "$work/.env"
+        sed -i '/^DEPLOY_DB_URL=/d;/^POSTGRES_USER=/d; /^POSTGRES_DB=/d' "$work/.env"
         init_env
         grep -Fq "//app:$password@postgres:5432/app" "$work/.env" || fail 'новый URL не использует реквизиты из примера'
         grep -Fxq 'POSTGRES_USER=app' "$work/.env" || fail 'init не восстановил пользователя из примера'
@@ -173,15 +189,13 @@ case "${3:-all}" in
             password_colon) password='ab:cd'; encoded_password='ab%3Acd' ;;
         esac
         init_env
-        sed -i '/^DB_URL=/d; /^DATABASE_URL=/d; /^POSTGRES_PASSWORD=/d' "$work/.env"
+        sed -i '/^DEPLOY_DB_URL=/d;/^POSTGRES_PASSWORD=/d' "$work/.env"
         printf 'POSTGRES_PASSWORD=%s\n' "$password" >> "$work/.env"
         init_env
-        if [ "$backend" = python-api ]; then
-            expected_url="DB_URL=postgresql://app:$encoded_password@postgres:5432/app"
-        else
-            expected_url="DATABASE_URL=postgres://app:$encoded_password@postgres:5432/app"
-        fi
+        expected_url="DEPLOY_DB_URL=postgresql://app:$encoded_password@postgres:5432/app"
         grep -Fxq "$expected_url" "$work/.env" || fail 'пароль в URL не закодирован'
+        COMPOSE_ENV_FILE="$work/.env" docker compose -f "$deploy_dir/compose.yml" --env-file "$work/.env" config --format json > "$work/config.json"
+        jq -e --arg url "${expected_url#*=}" '.services.app.environment.DB_URL == $url' "$work/config.json" > /dev/null || fail 'compose изменил закодированный пароль'
         grep -Fxq "POSTGRES_PASSWORD=$password" "$work/.env" || fail 'init изменил существующий пароль'
         sed -i '/^POSTGRES_HOST_PORT=/d' "$work/.env"
         init_env
@@ -244,7 +258,7 @@ case "${3:-all}" in
         ;;
     all)
         failed=0
-        for scenario in permissions existing missing_keys missing_url missing_credentials password_slash password_ampersand password_backslash password_at password_colon existing_atomic_failure atomic_failure concurrent_existing request_deadlines readiness_deadline image_cleanup build_failure cleanup_failure original_failure; do
+        for scenario in compose_config compose_encoded_password permissions existing missing_keys missing_url missing_credentials password_slash password_ampersand password_backslash password_at password_colon existing_atomic_failure atomic_failure concurrent_existing request_deadlines readiness_deadline image_cleanup build_failure cleanup_failure original_failure; do
             if bash "$script" "$deploy_dir" "$backend" "$scenario"; then
                 printf 'deploy-test: %s OK\n' "$scenario"
             else

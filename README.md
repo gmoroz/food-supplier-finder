@@ -46,7 +46,7 @@ cd food-supplier-finder
 make install
 ```
 
-`make install` создаёт `backend/.env` из `backend/.env.example`, ставит зависимости и поднимает Postgres в Docker. Впишите в `backend/.env`:
+`make install` дополняет корневой `.env` по шаблону `.env.example`, ставит зависимости и поднимает Postgres в Docker. Впишите в `.env`:
 
 - `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` — любой OpenAI-совместимый провайдер;
 - `YANDEX_SEARCH_API_KEY` — ключ сервисного аккаунта Yandex Cloud с ролью `search-api.webSearch.user`. Без него кандидатов даёт только ProductCenter;
@@ -60,7 +60,7 @@ make react-spa-build
 make python-api-run
 ```
 
-Сервис откроется на `http://127.0.0.1:<PORT>`, где `PORT` — значение из `backend/.env`. В окне входа введите ключ из `ACCESS_KEYS`.
+Сервис откроется на `http://127.0.0.1:<PORT>`, где `PORT` — значение из корневого `.env`. В окне входа введите ключ из `ACCESS_KEYS`.
 
 ## Замер качества извлечения
 

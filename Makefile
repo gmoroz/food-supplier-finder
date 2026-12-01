@@ -5,7 +5,7 @@ INSTALL_TARGETS :=
 FORMAT_TARGETS :=
 LINT_TARGETS := check-root check-agents
 TEST_TARGETS :=
-ROOT_ALLOWED :=
+ROOT_ALLOWED := .env.example
 TEST_WRAPPER :=
 # make test запускает только цели, чьи пути затронуты изменениями (select_tests.sh). Цель объявляет свои
 # входы в <цель>_TEST_PATHS (каталог слоя, свой mk/*.mk, lock-файлы); правка пути из TEST_COMMON_PATHS

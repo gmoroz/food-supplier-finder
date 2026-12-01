@@ -21,22 +21,12 @@ main_checkout_dir() {
 
 main_checkout="$(main_checkout_dir)" || exit 0
 mapfile -d '' tracked_files < <(git -C "$main_checkout" ls-files --cached -z)
-declare -A tracked=() directories=()
+declare -A tracked=()
 for tracked_file in "${tracked_files[@]}"; do
 	tracked["$tracked_file"]=1
-	tracked_directory="$(dirname "$tracked_file")"
-	while [ "$tracked_directory" != . ]; do
-		directories["$tracked_directory"]=1
-		tracked_directory="$(dirname "$tracked_directory")"
-	done
 done
 
-candidates=(.env)
-for tracked_directory in "${!directories[@]}"; do
-	candidates+=("$tracked_directory/.env")
-done
-
-for candidate in "${candidates[@]}"; do
+for candidate in .env; do
 	source="$main_checkout/$candidate"
 	destination="$PWD/$candidate"
 	[ -f "$source" ] || continue

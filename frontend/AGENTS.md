@@ -35,9 +35,9 @@ React SPA проекта на Vite: страницы и компоненты, HT
 
 ## Команды
 
-- `make react-spa-init-env` — .env со случайным свободным портом Vite; в существующий .env без PORT дописывает его, заданный PORT не перезаписывает.
+- `make react-spa-init-env` — .env со случайным свободным портом Vite; в существующий .env без SPA_PORT дописывает его, заданный SPA_PORT не перезаписывает.
 - `make react-spa-install` — init-env + зависимости.
 - `make react-spa-format` / `make react-spa-lint` / `make react-spa-test`.
 
 
-Хост-порт Vite — из переменной PORT окружения, а при её отсутствии из `frontend/.env` (шаблон — `frontend/.env.example`). Без PORT vite не стартует.
+Хост-порт Vite — из SPA_PORT окружения, а при его отсутствии из корневого `.env` (шаблон — `.env.example`). Без SPA_PORT Vite не стартует.

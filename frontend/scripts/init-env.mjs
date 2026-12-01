@@ -3,8 +3,8 @@ import { appendFileSync, readFileSync, readdirSync, statSync, writeFileSync } fr
 import net from "node:net";
 import path from "node:path";
 
-const PORT_MIN = 20_000;
-const PORT_MAX = 32_767;
+const SPA_PORT_MIN = 20_000;
+const SPA_PORT_MAX = 32_767;
 const MAX_ATTEMPTS = 1_000;
 
 const [projectRootArgument, envPathArgument, examplePathArgument] = process.argv.slice(2);
@@ -39,8 +39,8 @@ const existing =
   statSync(envPath, { throwIfNoEntry: false })?.isFile() === true
     ? readFileSync(envPath, "utf8")
     : undefined;
-if (existing !== undefined && /^\s*PORT\s*=/m.test(existing)) {
-  console.log(`react-spa-init-env: PORT в ${envPath} уже есть — не трогаю`);
+if (existing !== undefined && /^\s*SPA_PORT\s*=/m.test(existing)) {
+  console.log(`react-spa-init-env: SPA_PORT в ${envPath} уже есть — не трогаю`);
   process.exit(0);
 }
 
@@ -69,12 +69,16 @@ function envFilesUnder(directory) {
 function addPortValue(value, reserved) {
   const normalized = value.trim().replace(/^(['"])(.*)\1$/, "$2");
   const numericValue = Number(normalized);
-  if (Number.isInteger(numericValue) && numericValue >= PORT_MIN && numericValue <= PORT_MAX) {
+  if (
+    Number.isInteger(numericValue) &&
+    numericValue >= SPA_PORT_MIN &&
+    numericValue <= SPA_PORT_MAX
+  ) {
     reserved.add(numericValue);
   }
   for (const match of normalized.matchAll(/:(\d{4,5})(?:\/|$)/g)) {
     const urlPort = Number(match[1]);
-    if (urlPort >= PORT_MIN && urlPort <= PORT_MAX) {
+    if (urlPort >= SPA_PORT_MIN && urlPort <= SPA_PORT_MAX) {
       reserved.add(urlPort);
     }
   }
@@ -106,7 +110,7 @@ function canListen(port) {
 
 async function allocatePort(reserved) {
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
-    const candidate = randomInt(PORT_MIN, PORT_MAX + 1);
+    const candidate = randomInt(SPA_PORT_MIN, SPA_PORT_MAX + 1);
     if (reserved.has(candidate) || !(await canListen(candidate))) {
       continue;
     }
@@ -119,13 +123,13 @@ const reservedPorts = collectReservedPorts();
 const port = await allocatePort(reservedPorts);
 if (existing !== undefined) {
   const separator = existing === "" || existing.endsWith("\n") ? "" : "\n";
-  appendFileSync(envPath, `${separator}PORT=${port}\n`);
-  console.log(`react-spa-init-env: в ${envPath} дописан PORT=${port}`);
+  appendFileSync(envPath, `${separator}SPA_PORT=${port}\n`);
+  console.log(`react-spa-init-env: в ${envPath} дописан SPA_PORT=${port}`);
   process.exit(0);
 }
 const example = readFileSync(examplePath, "utf8");
-if (!/^PORT=.*$/m.test(example)) {
-  fail(`в шаблоне ${examplePath} нет строки PORT=`);
+if (!/^SPA_PORT=.*$/m.test(example)) {
+  fail(`в шаблоне ${examplePath} нет строки SPA_PORT=`);
 }
-writeFileSync(envPath, example.replace(/^PORT=.*$/m, `PORT=${port}`));
-console.log(`react-spa-init-env: записан ${envPath} (PORT=${port})`);
+writeFileSync(envPath, `SPA_PORT=${port}\n`);
+console.log(`react-spa-init-env: записан ${envPath} (SPA_PORT=${port})`);

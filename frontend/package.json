@@ -9,7 +9,7 @@
     "pnpm": "10.30.3"
   },
   "scripts": {
-    "dev": "node --env-file-if-exists=.env node_modules/vite/bin/vite.js",
+    "dev": "node --env-file-if-exists=../.env node_modules/vite/bin/vite.js",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint . --max-warnings 0 && prettier --check . && tsc --noEmit && knip --treat-config-hints-as-errors && knip --production --treat-config-hints-as-errors && pnpm run jscpd",
     "jscpd": "jscpd . --ignore '**/pnpm-lock.yaml' --min-lines 10 --min-tokens 50 --threshold 0 --ignore-pattern '(?m)^[ \\t]*(import|export)[ \\t]+(type[ \\t]+)?[\\w{}*\\x24\\s\\x2C]*?from[ \\t]+[\\x27\\x22][^\\x27\\x22\\n]+[\\x27\\x22][ \\t]*;?'",

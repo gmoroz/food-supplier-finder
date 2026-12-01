@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 def main() -> None:
     """Загрузить .env и запустить uvicorn в foreground."""
-    env_file = Path(__file__).resolve().parents[1] / ".env"
+    env_file = Path(__file__).resolve().parents[2] / ".env"
     try:
         load_env_file(env_file)
     except FileNotFoundError as error:

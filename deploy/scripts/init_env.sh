@@ -23,7 +23,7 @@ if [ -e "$deploy_dir/.env" ]; then
     cp "$deploy_dir/.env" "$original"
     missing=0
     while IFS='=' read -r key _; do
-        [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
+        [[ "$key" =~ ^(SECRET_KEY|POSTGRES_USER|POSTGRES_PASSWORD|POSTGRES_DB|APP_HOST_PORT|POSTGRES_HOST_PORT|DEPLOY_DB_URL)$ ]] || continue
         if ! grep -q "^$key=" "$original"; then
             missing=1
             break
@@ -63,20 +63,19 @@ fi
 user_uri="$(urlencode "${credentials[POSTGRES_USER]}")"
 password_uri="$(urlencode "$password")"
 database_uri="$(urlencode "${credentials[POSTGRES_DB]}")"
-ports="$(make --no-print-directory -s "$backend-free-ports" COUNT=2)"
+ports="$(MAKEFLAGS='' MAKELEVEL=0 make --no-print-directory -s "$backend-free-ports" COUNT=2 "ENV_ROOT=$deploy_dir")"
 app_port="$(printf '%s\n' "$ports" | sed -n '1p')"
 pg_port="$(printf '%s\n' "$ports" | sed -n '2p')"
 secret="$(openssl rand -hex 32)"
 POSTGRES_PASSWORD="$password" SECRET_KEY="$secret" \
-    DB_URL="postgresql://$user_uri:$password_uri@postgres:5432/$database_uri" \
-    DATABASE_URL="postgres://$user_uri:$password_uri@postgres:5432/$database_uri" \
+    DEPLOY_DB_URL="postgresql://$user_uri:$password_uri@postgres:5432/$database_uri" \
     APP_HOST_PORT="$app_port" POSTGRES_HOST_PORT="$pg_port" awk '
-        /^(POSTGRES_PASSWORD|SECRET_KEY|DB_URL|DATABASE_URL|APP_HOST_PORT|POSTGRES_HOST_PORT)=/ {
+        /^(POSTGRES_PASSWORD|SECRET_KEY|APP_HOST_PORT|POSTGRES_HOST_PORT|DEPLOY_DB_URL)=/ {
             key = $0; sub(/=.*/, "", key)
             print key "=" ENVIRON[key]
             next
         }
-        { print }
+        /^(POSTGRES_USER|POSTGRES_DB)=/ { print }
     ' "$deploy_dir/.env.example" > "$candidate"
 
 if [ "$existing" -eq 1 ]; then
