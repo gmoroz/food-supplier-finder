@@ -8,7 +8,7 @@ def test_parse_page_invalid_inn_and_phone_like_number_are_ignored() -> None:
     emails: set[str] = set()
     html = "<p>ИНН 7707083894. Код 1234567890.</p>".encode()
 
-    inn = parse_page(html, "https://supplier.ru/", set(), fragments, phones, emails)
+    inn, _ = parse_page(html, "https://supplier.ru/", set(), fragments, phones, emails)
 
     assert inn is None
     assert phones == set()
@@ -25,7 +25,7 @@ def test_parse_page_tel_mail_list_and_table_are_extracted() -> None:
         '<a href="tel:+74955005550">Позвонить</a><a href="mailto:Sales@example.ru">Почта</a>'
     ).encode()
 
-    inn = parse_page(html, "https://supplier.ru/", set(), fragments, phones, emails)
+    inn, _ = parse_page(html, "https://supplier.ru/", set(), fragments, phones, emails)
 
     assert inn is None
     assert [fragment.text for fragment in fragments] == [

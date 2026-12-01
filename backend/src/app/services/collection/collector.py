@@ -16,7 +16,6 @@ from app.services.collection.errors import (
 from app.services.collection.protocols import CandidateSource, FactExtractor, LegalRegistry, SiteLoader
 from app.services.collection.scoring import score_supplier
 from app.services.collection.sources.selection import select_candidates
-from app.services.collection.sources.yandex import YandexSource
 
 logger = logging.getLogger(__name__)
 
@@ -55,12 +54,9 @@ class CollectionPipeline:
             await asyncio.gather(*pending, return_exceptions=True)
 
     async def _candidates(self, category: str, region: str) -> list[Candidate]:
-        async def candidates(source: CandidateSource) -> list[list[Candidate]]:
-            if isinstance(source, YandexSource):
-                return await source.find_lists(category, region)
-            return [await source.find(category, region)]
-
-        replies = await asyncio.gather(*(candidates(source) for source in self.sources), return_exceptions=True)
+        replies = await asyncio.gather(
+            *(source.find(category, region) for source in self.sources), return_exceptions=True
+        )
         groups: list[list[Candidate]] = []
         rejected = 0
         for reply in replies:

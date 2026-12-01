@@ -17,9 +17,9 @@ from app.services.collection.errors import NoCandidatesError, SiteFailedError, S
 
 
 class Source:
-    async def find(self, category: str, region: str) -> list[Candidate]:
+    async def find(self, category: str, region: str) -> list[list[Candidate]]:
         return [
-            Candidate(url="https://example.com", domain="example.com", title="Пример", origin=CandidateOrigin.YANDEX)
+            [Candidate(url="https://example.com", domain="example.com", title="Пример", origin=CandidateOrigin.YANDEX)]
         ]
 
 
@@ -62,13 +62,13 @@ class Registry:
 
 
 class RejectedSource:
-    async def find(self, category: str, region: str) -> list[Candidate]:
+    async def find(self, category: str, region: str) -> list[list[Candidate]]:
         raise SourceRejectedError("отказ")
 
 
 class EmptySource:
-    async def find(self, category: str, region: str) -> list[Candidate]:
-        return []
+    async def find(self, category: str, region: str) -> list[list[Candidate]]:
+        return [[]]
 
 
 async def test_collect_one_rejected_source_uses_other() -> None:
@@ -105,15 +105,17 @@ class ManySources:
     def __init__(self, count: int) -> None:
         self.count = count
 
-    async def find(self, category: str, region: str) -> list[Candidate]:
+    async def find(self, category: str, region: str) -> list[list[Candidate]]:
         return [
-            Candidate(
-                url=f"https://site{index}.example",
-                domain=f"site{index}.example",
-                title="",
-                origin=CandidateOrigin.YANDEX,
-            )
-            for index in range(self.count)
+            [
+                Candidate(
+                    url=f"https://site{index}.example",
+                    domain=f"site{index}.example",
+                    title="",
+                    origin=CandidateOrigin.YANDEX,
+                )
+                for index in range(self.count)
+            ]
         ]
 
 

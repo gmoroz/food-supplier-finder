@@ -2,7 +2,6 @@ import asyncio
 from urllib.parse import urldefrag, urljoin, urlsplit
 
 import httpx
-from bs4 import BeautifulSoup
 
 from app.const.pages import (
     PAGE_LINK_TERMS,
@@ -76,13 +75,12 @@ class HttpSiteLoader:
                 page_error = error
                 continue
             loaded = True
-            page_inn = parse_page(html, url, seen, fragments, phones, emails)
+            page_inn, links = await asyncio.to_thread(parse_page, html, url, seen, fragments, phones, emails)
             inn = inn or page_inn
-            soup = BeautifulSoup(html, "lxml")
-            for link in soup.select("a[href]"):
-                if not any(term in link.get_text(" ", strip=True).lower() for term in PAGE_LINK_TERMS):
+            for label, href in links:
+                if not any(term in label for term in PAGE_LINK_TERMS):
                     continue
-                target = urldefrag(urljoin(url, str(link.get("href", ""))))[0]
+                target = urldefrag(urljoin(url, href))[0]
                 target_parts = urlsplit(target)
                 if (
                     target_parts.scheme in {"http", "https"}

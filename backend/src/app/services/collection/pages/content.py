@@ -24,9 +24,11 @@ def valid_inn(inn: str) -> bool:
 
 def parse_page(
     html: bytes, url: str, seen: set[str], fragments: list[Fragment], phones: set[str], emails: set[str]
-) -> str | None:
-    """Добавляет фрагменты и контакты страницы, возвращает найденный ИНН."""
+) -> tuple[str | None, list[tuple[str, str]]]:
+    """Разбирает страницу, добавляет фрагменты и контакты, возвращает ИНН и ссылки."""
     soup = BeautifulSoup(html, "lxml")
+    # Ссылки собираются до удаления noscript: там лежит запасное меню сайтов на JavaScript.
+    links = [(link.get_text(" ", strip=True).lower(), str(link.get("href", ""))) for link in soup.select("a[href]")]
     for tag in soup(["script", "style", "noscript", "svg"]):
         tag.decompose()
     text = soup.get_text(" ", strip=True)
@@ -48,4 +50,4 @@ def parse_page(
             if piece and piece not in seen:
                 seen.add(piece)
                 fragments.append(Fragment(id=len(fragments) + 1, text=piece, page_url=url))
-    return inn
+    return inn, links

@@ -1,7 +1,11 @@
+import threading
 from pathlib import Path
 
 import httpx
+import pytest
+from bs4 import BeautifulSoup
 
+import app.services.collection.sources.productcenter as productcenter
 from app.enums import CandidateOrigin
 from app.services.collection.sources.productcenter import ProductCenterSource
 
@@ -21,8 +25,10 @@ async def test_productcenter_real_search_and_card_returns_manufacturer_site() ->
         return httpx.Response(404)
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-        candidates = await ProductCenterSource(client).find("мясо", "Краснодар")
+        candidate_groups = await ProductCenterSource(client).find("мясо", "Краснодар")
 
+    assert len(candidate_groups) == 1
+    candidates = candidate_groups[0]
     assert any(
         candidate.domain == "pokprod.ru"
         and candidate.origin == CandidateOrigin.PRODUCTCENTER
@@ -66,3 +72,28 @@ async def test_productcenter_product_cards_request_producer_ids_only() -> None:
             "/producers/39630/kulinar-i-fiermier",
         ]
     )
+
+
+async def test_productcenter_parsing_runs_off_event_loop(monkeypatch: pytest.MonkeyPatch) -> None:
+
+    parse_threads: list[int] = []
+    event_loop_thread = threading.get_ident()
+    original_soup = BeautifulSoup
+
+    def tracked_soup(html: bytes, parser: str) -> BeautifulSoup:
+        parse_threads.append(threading.get_ident())
+        return original_soup(html, parser)
+
+    monkeypatch.setattr(productcenter, "BeautifulSoup", tracked_soup)
+    fixtures = Path(__file__).parents[3] / "fixtures" / "pages"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/search/":
+            return httpx.Response(200, content=(fixtures / "productcenter.html").read_bytes())
+        return httpx.Response(200, content=(fixtures / "productcenter_card.html").read_bytes())
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        await ProductCenterSource(client).find("мясо", "Краснодар")
+
+    assert parse_threads
+    assert all(thread_id != event_loop_thread for thread_id in parse_threads)

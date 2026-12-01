@@ -35,39 +35,51 @@ def _producer_cards(soup: BeautifulSoup) -> dict[str, str]:
     return cards
 
 
+def _parse_search_page(html: bytes) -> dict[str, str]:
+    return _producer_cards(BeautifulSoup(html, "lxml"))
+
+
+def _parse_producer_card(html: bytes, title: str) -> Candidate | None:
+    card = BeautifulSoup(html, "lxml")
+    site_link = card.select_one("a#producer_link")
+    if site_link is None:
+        return None
+    address = site_link.get_text(" ", strip=True)
+    if not address.startswith(("http://", "https://")):
+        address = f"https://{address}"
+    parsed = urlsplit(address)
+    if not parsed.hostname or parsed.scheme not in {"http", "https"}:
+        return None
+    domain = parsed.hostname.lower().removeprefix("www.")
+    if domain == "productcenter.ru" or domain.endswith(".productcenter.ru"):
+        return None
+    heading = card.select_one("h1")
+    name = heading.get_text(" ", strip=True) if heading else title
+    return Candidate(url=address, domain=domain, title=name, origin=CandidateOrigin.PRODUCTCENTER)
+
+
 class ProductCenterSource:
     """Получает сайты производителей из каталога ProductCenter."""
 
     def __init__(self, client: httpx.AsyncClient) -> None:
         self.client = client
 
-    async def find(self, category: str, region: str) -> list[Candidate]:
-        """Ищет категорию в регионе и возвращает сайты производителей."""
+    async def find(self, category: str, region: str) -> list[list[Candidate]]:
+        """Ищет категорию в регионе и возвращает один упорядоченный список сайтов производителей."""
         html = await self._fetch(f"{PRODUCTCENTER_URL}/search/", params={"q": f"{category} {region}"})
+        producer_cards = await asyncio.to_thread(_parse_search_page, html)
         candidates: list[Candidate] = []
-        for card_url, title in _producer_cards(BeautifulSoup(html, "lxml")).items():
+        for card_url, title in producer_cards.items():
             try:
-                card = BeautifulSoup(await self._fetch(card_url), "lxml")
+                card_html = await self._fetch(card_url)
             except SourceUnavailableError:
                 continue
-            site_link = card.select_one("a#producer_link")
-            if site_link is None:
-                continue
-            address = site_link.get_text(" ", strip=True)
-            if not address.startswith(("http://", "https://")):
-                address = f"https://{address}"
-            parsed = urlsplit(address)
-            if not parsed.hostname or parsed.scheme not in {"http", "https"}:
-                continue
-            domain = parsed.hostname.lower().removeprefix("www.")
-            if domain == "productcenter.ru" or domain.endswith(".productcenter.ru"):
-                continue
-            heading = card.select_one("h1")
-            name = heading.get_text(" ", strip=True) if heading else title
-            candidates.append(Candidate(url=address, domain=domain, title=name, origin=CandidateOrigin.PRODUCTCENTER))
+            candidate = await asyncio.to_thread(_parse_producer_card, card_html, title)
+            if candidate is not None:
+                candidates.append(candidate)
             if len(candidates) >= MAX_CANDIDATES:
                 break
-        return candidates
+        return [candidates]
 
     async def _fetch(self, url: str, *, params: dict[str, str] | None = None) -> bytes:
         for attempt in range(SOURCE_RETRIES):

@@ -13,8 +13,8 @@ from app.schemas.collection import (
 
 
 class CandidateSource(Protocol):
-    async def find(self, category: str, region: str) -> list[Candidate]:
-        """Найти кандидатов по категории и региону."""
+    async def find(self, category: str, region: str) -> list[list[Candidate]]:
+        """Найти упорядоченные группы кандидатов по категории и региону."""
         ...
 
 

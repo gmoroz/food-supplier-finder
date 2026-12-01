@@ -35,11 +35,7 @@ class YandexSource:
         self.folder_id = folder_id
         self.retry_delay = retry_delay
 
-    async def find(self, category: str, region: str) -> list[Candidate]:
-        """Возвращает результаты для категории и региона в порядке запросов."""
-        return [candidate for group in await self.find_lists(category, region) for candidate in group]
-
-    async def find_lists(self, category: str, region: str) -> list[list[Candidate]]:
+    async def find(self, category: str, region: str) -> list[list[Candidate]]:
         """Возвращает отдельный упорядоченный список для каждой формулировки."""
         if not self.api_key.strip() or not self.folder_id.strip():
             raise SourceRejectedError("Не заданы ключ или каталог Yandex")

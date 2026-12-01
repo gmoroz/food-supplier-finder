@@ -20,7 +20,7 @@ async def test_yandex_find_sends_four_queries_and_parses_xml() -> None:
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
         source = YandexSource(client, "key", "folder")
-        candidates = await source.find("мясо", "Казань")
+        candidate_groups = await source.find("мясо", "Казань")
 
     assert queries == [
         "мясо оптом производитель Казань",
@@ -28,9 +28,9 @@ async def test_yandex_find_sends_four_queries_and_parses_xml() -> None:
         "купить мясо оптом Казань",
         "мясо оптом с доставкой Казань",
     ]
-    assert len(candidates) == 4
-    assert candidates[0].domain == "supplier.ru"
-    assert candidates[0].title == "Supplier"
+    assert [len(group) for group in candidate_groups] == [1, 1, 1, 1]
+    assert candidate_groups[0][0].domain == "supplier.ru"
+    assert candidate_groups[0][0].title == "Supplier"
 
 
 @pytest.mark.parametrize("key,folder", [("", "folder"), ("key", "")])

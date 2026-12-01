@@ -1,6 +1,10 @@
+import threading
+
 import httpx
 import pytest
+from bs4 import BeautifulSoup
 
+import app.services.collection.pages.content as content
 from app.const.pages import PAGE_MAX_RESPONSE_BYTES, PAGE_RETRIES
 from app.const.searches import MAX_PAGES_PER_SITE
 from app.enums import CandidateOrigin
@@ -193,3 +197,42 @@ async def test_loader_not_found_does_not_retry() -> None:
         with pytest.raises(SiteFailedError):
             await HttpSiteLoader(client).load(candidate)
     assert len(requests) == 1
+
+
+async def test_loader_noscript_menu_link_is_followed() -> None:
+    visited: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        visited.append(request.url.path)
+        html = '<p>Продажа мяса оптом.</p><noscript><a href="/contacts">Контакты</a></noscript>'
+        return httpx.Response(200, text=html, headers={"content-type": "text/html"})
+
+    candidate = Candidate(url="https://supplier.ru/", domain="supplier.ru", title="", origin=CandidateOrigin.YANDEX)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        await HttpSiteLoader(client).load(candidate)
+
+    assert visited == ["/", "/contacts"]
+
+
+async def test_loader_parsing_runs_off_event_loop(monkeypatch: pytest.MonkeyPatch) -> None:
+    parse_threads: list[int] = []
+    event_loop_thread = threading.get_ident()
+    original_soup = BeautifulSoup
+
+    def tracked_soup(html: bytes, parser: str) -> BeautifulSoup:
+        parse_threads.append(threading.get_ident())
+        return original_soup(html, parser)
+
+    monkeypatch.setattr(content, "BeautifulSoup", tracked_soup)
+    candidate = Candidate(url="https://supplier.ru/", domain="supplier.ru", title="", origin=CandidateOrigin.YANDEX)
+    async with httpx.AsyncClient(
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(
+                200, text="<p>Оптом продукты питания.</p>", headers={"content-type": "text/html"}
+            )
+        )
+    ) as client:
+        await HttpSiteLoader(client).load(candidate)
+
+    assert parse_threads
+    assert all(thread_id != event_loop_thread for thread_id in parse_threads)
