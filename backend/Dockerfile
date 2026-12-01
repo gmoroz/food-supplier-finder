@@ -34,7 +34,8 @@ ENV PORT=8000
 EXPOSE ${PORT}
 
 # Пустой PORT как ${PORT:-8000} в entrypoint.sh: default у getenv пустую строку не подставляет.
+# ProxyHandler({}) отключает прокси: urllib не понимает диапазон 127.0.0.0/8 в NO_PROXY и шлёт пробу loopback в прокси.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen(\"http://127.0.0.1:\" + (os.environ.get(\"PORT\") or \"8000\") + \"/health\")"]
+    CMD ["python", "-c", "import os, urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open(\"http://127.0.0.1:\" + (os.environ.get(\"PORT\") or \"8000\") + \"/health\")"]
 
 ENTRYPOINT ["./entrypoint.sh"]

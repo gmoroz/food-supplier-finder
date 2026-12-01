@@ -35,6 +35,10 @@ POST_PUSH_TARGETS :=
 # *.review/ — состояние ревью markdown-файла в Hive рядом с файлом: каталог живёт, пока идёт ревью,
 # иначе make push падает на нечистом дереве.
 LOCAL_TOOL_EXCLUDES := .serena/ .playwright-mcp/ *.review/
+# Ключи .env со своим значением у каждого дерева (хост-порты и DSN на них): <путь .env>:<KEY,KEY>.
+# copy-main-env не переносит их из главного дерева, init-env кубика выдаёт worktree свободные порты,
+# иначе Postgres и серверы главного дерева и linked worktree делили бы один хост-порт.
+TREE_ENV_KEYS :=
 
 # Ответы copier читаются при make, не через Jinja _external_data: copier update рендерит
 # шаблон в пустой temp без answers соседей, и подставленное имя вышло бы пустым.
@@ -70,7 +74,7 @@ endif
 	$(INSTALL_TARGETS) $(FORMAT_TARGETS) $(LINT_TARGETS) $(TEST_TARGETS) $(DEMO_RESET_TARGETS) $(PRE_PUSH_TARGETS) $(POST_PUSH_TARGETS)
 
 copy-main-env:
-	@bash "$(CURDIR)/scripts/copy_main_env_files.sh"
+	@bash "$(CURDIR)/scripts/copy_main_env_files.sh" $(TREE_ENV_KEYS)
 
 # Безусловно: install-цели кубиков зовут и full-check, и setup .offload.yaml напрямую.
 $(INSTALL_TARGETS): | copy-main-env

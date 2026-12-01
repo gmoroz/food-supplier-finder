@@ -7,6 +7,7 @@ PYTHON_API_COMPOSE := docker compose -p "$(PROJECT_NAME)-python-api-$(PROJECT_TR
 PYTHON_API_HADOLINT_IMAGE := hadolint/hadolint@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
 
 INSTALL_TARGETS += python-api-install
+TREE_ENV_KEYS += $(PYTHON_API_DIR)/.env:POSTGRES_PORT,POSTGRES_TEST_PORT,PORT,DB_URL,TEST_DB_URL
 FORMAT_TARGETS += python-api-format
 LINT_TARGETS += python-api-lint python-api-check-openapi
 TEST_TARGETS += python-api-test
@@ -27,7 +28,7 @@ ifneq ($(FULL_CHECK_FORMATTED),1)
 python-api-lint: python-api-format
 endif
 
-python-api-init-env: ## Дополнить .env отсутствующими ключами и свободными портами
+python-api-init-env: | copy-main-env ##Дополнить .env отсутствующими ключами и свободными портами
 	$(PYTHON_API_UV) python scripts/init_env.py --project-root "$(CURDIR)" --directory "$(PYTHON_API_ROOT)"
 
 python-api-free-ports: ## Напечатать свободные порты проекта

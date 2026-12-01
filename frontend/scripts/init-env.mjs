@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import net from "node:net";
 import path from "node:path";
 
@@ -34,8 +34,13 @@ if (statSync(examplePath, { throwIfNoEntry: false })?.isFile() !== true) {
   fail(`нет шаблона ${examplePath}`);
 }
 
-if (statSync(envPath, { throwIfNoEntry: false })?.isFile() === true) {
-  console.log(`react-spa-init-env: ${envPath} уже есть — не трогаю`);
+// Существующий .env без PORT — копия из главного дерева без его хост-порта: PORT дописывается.
+const existing =
+  statSync(envPath, { throwIfNoEntry: false })?.isFile() === true
+    ? readFileSync(envPath, "utf8")
+    : undefined;
+if (existing !== undefined && /^\s*PORT\s*=/m.test(existing)) {
+  console.log(`react-spa-init-env: PORT в ${envPath} уже есть — не трогаю`);
   process.exit(0);
 }
 
@@ -112,6 +117,12 @@ async function allocatePort(reserved) {
 
 const reservedPorts = collectReservedPorts();
 const port = await allocatePort(reservedPorts);
+if (existing !== undefined) {
+  const separator = existing === "" || existing.endsWith("\n") ? "" : "\n";
+  appendFileSync(envPath, `${separator}PORT=${port}\n`);
+  console.log(`react-spa-init-env: в ${envPath} дописан PORT=${port}`);
+  process.exit(0);
+}
 const example = readFileSync(examplePath, "utf8");
 if (!/^PORT=.*$/m.test(example)) {
   fail(`в шаблоне ${examplePath} нет строки PORT=`);

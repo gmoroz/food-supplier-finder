@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 # Копирует отсутствующие игнорируемые .env из главного дерева в linked worktree.
+# Аргументы — <путь .env>:<KEY,KEY> из TREE_ENV_KEYS: эти ключи в копию не попадают,
+# их свободные значения для этого дерева дописывает init-env кубика.
 set -euo pipefail
+
+declare -A tree_keys=()
+for declaration in "$@"; do
+	tree_keys["${declaration%%:*}"]+="${tree_keys[${declaration%%:*}]:+,}${declaration#*:}"
+done
 
 main_checkout_dir() {
 	local git_dir common_dir
@@ -40,5 +47,11 @@ for candidate in "${candidates[@]}"; do
 	[ ! -e "$destination" ] && [ ! -L "$destination" ] || continue
 	mkdir -p "$(dirname "$destination")"
 	cp -L --preserve=mode --no-clobber -- "$source" "$destination"
-	printf '%s\n' "$candidate"
+	if [ -z "${tree_keys[$candidate]+present}" ]; then
+		printf '%s\n' "$candidate"
+		continue
+	fi
+	kept_lines="$(awk -v keys="${tree_keys[$candidate]//,/|}" '$0 !~ "^[[:space:]]*(" keys ")[[:space:]]*="' "$destination")"
+	printf '%s\n' "$kept_lines" > "$destination"
+	printf '%s без %s: значения для этого дерева выдаст init-env\n' "$candidate" "${tree_keys[$candidate]}"
 done

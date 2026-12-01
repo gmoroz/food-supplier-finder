@@ -14,6 +14,25 @@ const { spawnWithLoadAwareTimeout } = createRequire(import.meta.url)(
   path.join(projectRoot, "scripts/load-aware-spawn.js"),
 );
 
+test("init-env дописывает PORT в .env без него и сохраняет остальные строки", async () => {
+  const envProjectRoot = mkdtempSync(path.join(os.tmpdir(), "spa-env-"));
+  try {
+    const envPath = path.join(envProjectRoot, ".env");
+    const examplePath = path.join(envProjectRoot, ".env.example");
+    writeFileSync(examplePath, readFileSync(new URL("../.env.example", import.meta.url)));
+    writeFileSync(envPath, "VITE_API_TOKEN=main-tree-token");
+    const command = await spawnWithLoadAwareTimeout(
+      process.execPath,
+      [path.join(import.meta.dirname, "init-env.mjs"), envProjectRoot, envPath, examplePath],
+      { encoding: "utf8", timeout: 10000 },
+    );
+    assert.equal(command.status, 0, command.stdout + command.stderr);
+    assert.match(readFileSync(envPath, "utf8"), /^VITE_API_TOKEN=main-tree-token\nPORT=\d{5}\n$/);
+  } finally {
+    rmSync(envProjectRoot, { recursive: true, force: true });
+  }
+});
+
 for (const quote of ["'", '"']) {
   test(`init-env учитывает порты в кавычках ${quote}`, async () => {
     const envProjectRoot = mkdtempSync(path.join(os.tmpdir(), "spa-env-"));
