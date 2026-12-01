@@ -229,7 +229,7 @@ def test_text_fragment_long_text_uses_start_and_end() -> None:
     )
 
 
-async def test_extract_corrects_rejected_answer_and_logs_count(caplog: pytest.LogCaptureFixture) -> None:
+async def test_extract_rejected_answer_corrected_on_retry() -> None:
     first = answers()
     first["min_order"] = {"value": "100 кг", "fragments": [1]}
     corrected = answers()
@@ -240,7 +240,6 @@ async def test_extract_corrects_rejected_answer_and_logs_count(caplog: pytest.Lo
         calls.append(1)
         return response(first if len(calls) == 1 else corrected)
 
-    caplog.set_level("INFO", logger="app.services.collection.extraction")
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
         facts = await LlmFactExtractor(client, "https://llm.example/v1", SecretStr("key"), "model").extract(
             site(), "мясо", "Москва"
@@ -249,4 +248,3 @@ async def test_extract_corrects_rejected_answer_and_logs_count(caplog: pytest.Lo
     assert facts.min_order is not None
     assert facts.min_order.value == "50 кг"
     assert facts.rejected_answers == 1
-    assert "example.com: 1" in caplog.text

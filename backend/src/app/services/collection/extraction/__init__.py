@@ -2,7 +2,6 @@
 
 import asyncio
 import json
-import logging
 
 import httpx
 from pydantic import BaseModel, SecretStr, ValidationError
@@ -19,8 +18,6 @@ from app.schemas.collection import Fact, SiteContent, SupplierFacts
 from app.services.collection.errors import SiteFailedError, SourceRejectedError
 from app.services.collection.extraction.evidence import check_answer, fact_from_answer
 from app.services.collection.extraction.models import Answer, ExtractionReply
-
-logger = logging.getLogger(__name__)
 
 
 class Message(BaseModel):
@@ -123,7 +120,6 @@ class LlmFactExtractor:
             pending = set(rejected)
             corrections = {field: {"answer": values[field], "reason": reason} for field, reason in rejected.items()}
             prompt += "\nИсправь отклонённые ответы и верни полный JSON: " + json.dumps(corrections, ensure_ascii=False)
-        logger.info("Отклонено ответов извлечения для %s: %d", site.domain, rejected_count)
         category_answer = accepted.get("category_match")
         if category_answer is None or category_answer.value is None:
             raise SiteFailedError("Категория не подтверждена фрагментами")
