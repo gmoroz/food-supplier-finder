@@ -1,0 +1,38 @@
+import type { Supplier } from "../services/search";
+
+export const supplier: Supplier = {
+  domain: "supplier.example",
+  name: "Поставщик",
+  site_url: "https://supplier.example",
+  source_url: "https://supplier.example/about",
+  supplier_type: "manufacturer",
+  category_match: "yes",
+  region_match: "in_region",
+  offering: {
+    value: "Говядина",
+    source_url: "https://supplier.example/meat#:~:text=Говядина",
+    evidence_text: "Говядина",
+  },
+  city: null,
+  address: null,
+  work_region: null,
+  min_order: null,
+  price: null,
+  delivery: null,
+  documents: null,
+  phones: ["+79990000000"],
+  emails: ["info@supplier.example"],
+  legal: null,
+  score: {
+    relevance: 20,
+    region: 20,
+    contacts: 10,
+    terms: 5,
+    legal: 0,
+    documents: 0,
+    total: 55,
+    why: "В вашем регионе",
+  },
+  in_shortlist: false,
+  note: null,
+};

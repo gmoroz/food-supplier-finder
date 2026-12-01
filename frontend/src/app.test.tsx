@@ -14,5 +14,6 @@ it("показывает 404 и навигацию для неизвестног
     </QueryClientProvider>,
   );
   expect(screen.getByRole("heading", { name: "Страница не найдена" })).toBeInTheDocument();
+  expect(screen.getByRole("dialog", { name: "Введите ключ доступа" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Главная" })).toHaveAttribute("href", "/");
 });

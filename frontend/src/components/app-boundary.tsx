@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { Alert } from "./ui/alert";
+import { Button } from "./ui/button";
 
 /** Показывает понятное сообщение при ошибке рендеринга приложения. */
 export function AppBoundary({ children }: { children: ReactNode }) {
@@ -14,6 +15,9 @@ export function AppBoundary({ children }: { children: ReactNode }) {
           <Alert variant="destructive">
             Не удалось показать страницу. Обновите её и попробуйте снова.
           </Alert>
+          <Button asChild>
+            <a href="">Обновить страницу</a>
+          </Button>
         </main>
       }
     >

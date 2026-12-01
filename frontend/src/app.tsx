@@ -1,5 +1,19 @@
 import { Link, Route, Routes } from "react-router";
-import { HomePage } from "./pages/home-page";
+import { SearchScreen } from "./pages/search-screen";
+import { AccessModal } from "./components/access";
+import { useAccess } from "./components/use-access";
+
+function NotFound() {
+  const access = useAccess();
+  return (
+    <>
+      <main>
+        <h1>Страница не найдена</h1>
+      </main>
+      <AccessModal access={access} />
+    </>
+  );
+}
 
 /** Навигация и маршруты приложения. */
 export function App() {
@@ -9,15 +23,8 @@ export function App() {
         <Link to="/">Главная</Link>
       </nav>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route
-          path="*"
-          element={
-            <main>
-              <h1>Страница не найдена</h1>
-            </main>
-          }
-        />
+        <Route path="/" element={<SearchScreen />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );

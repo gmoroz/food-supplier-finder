@@ -1,0 +1,117 @@
+import createClient from "openapi-fetch";
+import { apiResult } from "./http";
+
+export interface Fact {
+  value: string;
+  evidence_text: string;
+  source_url: string;
+}
+export interface Supplier {
+  domain: string;
+  name: string;
+  site_url: string;
+  source_url: string;
+  supplier_type: "manufacturer" | "distributor" | "wholesaler" | "unknown";
+  category_match: "yes" | "partial" | "no";
+  region_match: "in_region" | "delivers" | "other_region" | "unknown";
+  offering: Fact | null;
+  city: Fact | null;
+  address: Fact | null;
+  work_region: Fact | null;
+  min_order: Fact | null;
+  price: Fact | null;
+  delivery: Fact | null;
+  documents: Fact | null;
+  phones: string[];
+  emails: string[];
+  legal: {
+    inn: string;
+    status: "active" | "inactive" | "check_failed";
+    legal_name: string | null;
+    registered_on: string | null;
+  } | null;
+  score: {
+    relevance: number;
+    region: number;
+    contacts: number;
+    terms: number;
+    legal: number;
+    documents: number;
+    total: number;
+    why: string;
+  };
+  in_shortlist: boolean;
+  note: string | null;
+}
+export interface Search {
+  id: string;
+  category: string;
+  region: string;
+  status: "running" | "done" | "failed";
+  failure: {
+    reason: "no_candidates" | "source_rejected" | "stalled";
+    retryable: boolean;
+    retry_after_seconds: number;
+  } | null;
+  created_at: string;
+  finished_at: string | null;
+  can_refresh: boolean;
+  progress: {
+    sites_total: number;
+    sites_processed: number;
+    suppliers_found: number;
+    not_suppliers: number;
+    failed_sites: number;
+  };
+  suppliers: Supplier[];
+  previous_search_id: string | null;
+}
+export interface SearchCreate {
+  category: string;
+  region: string;
+  refresh: boolean;
+}
+type Json<T> = { content: { "application/json": T } };
+type Paths = {
+  "/api/v1/access": { get: { responses: { 204: never } } };
+  "/api/v1/searches": {
+    post: { requestBody: Json<SearchCreate>; responses: { 200: Json<Search> } };
+  };
+  "/api/v1/searches/{search_id}": {
+    get: { parameters: { path: { search_id: string } }; responses: { 200: Json<Search> } };
+  };
+};
+const client = createClient<Paths>({
+  baseUrl: window.location.origin,
+  fetch: (request) => fetch(request),
+});
+client.use({
+  onResponse({ response }) {
+    if (response.status === 401) window.dispatchEvent(new Event("access-denied"));
+    return response;
+  },
+});
+const headers = (key = localStorage.getItem("access-key") ?? "") => ({ "X-Access-Key": key });
+
+/** Проверяет ключ доступа; возвращает управление при ответе 204. */
+export function checkAccess(key: string): Promise<undefined> {
+  return apiResult((signal) => client.GET("/api/v1/access", { headers: headers(key), signal }));
+}
+/** Запускает поиск или возвращает существующий результат. */
+export function createSearch(body: SearchCreate): Promise<Search> {
+  return apiResult((signal) =>
+    client.POST("/api/v1/searches", { body, headers: headers(), signal }),
+  );
+}
+/** Загружает сохранённый поиск. */
+export function getSearch(id: string, signal?: AbortSignal): Promise<Search> {
+  return apiResult(
+    (requestSignal) =>
+      client.GET("/api/v1/searches/{search_id}", {
+        params: { path: { search_id: id } },
+        headers: headers(),
+        signal: requestSignal,
+      }),
+    signal,
+  );
+}
