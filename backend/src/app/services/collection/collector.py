@@ -1,0 +1,108 @@
+"""Сбор карточек поставщиков из результатов независимых этапов."""
+
+import asyncio
+import logging
+from collections.abc import AsyncIterator
+
+from app.const.searches import SITE_CONCURRENCY, SITE_TIMEOUT_SECONDS
+from app.enums import CategoryMatch, SiteOutcome
+from app.schemas.collection import Candidate, CandidatesFound, CollectionEvent, SiteProcessed, SupplierCard
+from app.services.collection.errors import (
+    NoCandidatesError,
+    SiteFailedError,
+    SourceRejectedError,
+    SourceUnavailableError,
+)
+from app.services.collection.protocols import CandidateSource, FactExtractor, LegalRegistry, SiteLoader
+from app.services.collection.scoring import score_supplier
+from app.services.collection.sources.selection import select_candidates
+from app.services.collection.sources.yandex import YandexSource
+
+logger = logging.getLogger(__name__)
+
+
+class CollectionPipeline:
+    """Оркестрировать источники и обработку сайтов."""
+
+    def __init__(
+        self, sources: list[CandidateSource], loader: SiteLoader, extractor: FactExtractor, registry: LegalRegistry
+    ) -> None:
+        self.sources = sources
+        self.loader = loader
+        self.extractor = extractor
+        self.registry = registry
+
+    async def collect(self, category: str, region: str) -> AsyncIterator[CollectionEvent]:
+        """Вернуть число кандидатов и события по мере обработки сайтов."""
+        selected = await self._candidates(category, region)
+        yield CandidatesFound(total=len(selected))
+        remaining = iter(selected)
+        pending: set[asyncio.Task[SiteProcessed]] = set()
+        try:
+            for _ in range(min(SITE_CONCURRENCY, len(selected))):
+                pending.add(asyncio.create_task(self._site(next(remaining), category, region)))
+            while pending:
+                completed, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+                events = await asyncio.gather(*completed)
+                for event in events:
+                    yield event
+                    candidate = next(remaining, None)
+                    if candidate is not None:
+                        pending.add(asyncio.create_task(self._site(candidate, category, region)))
+        finally:
+            for task in pending:
+                task.cancel()
+            await asyncio.gather(*pending, return_exceptions=True)
+
+    async def _candidates(self, category: str, region: str) -> list[Candidate]:
+        async def candidates(source: CandidateSource) -> list[list[Candidate]]:
+            if isinstance(source, YandexSource):
+                return await source.find_lists(category, region)
+            return [await source.find(category, region)]
+
+        replies = await asyncio.gather(*(candidates(source) for source in self.sources), return_exceptions=True)
+        groups: list[list[Candidate]] = []
+        rejected = 0
+        for reply in replies:
+            if isinstance(reply, SourceRejectedError):
+                rejected += 1
+            elif isinstance(reply, SourceUnavailableError):
+                logger.warning("Источник кандидатов недоступен: %s", reply)
+            elif isinstance(reply, BaseException):
+                raise reply
+            else:
+                groups.extend(reply)
+        selected = select_candidates(groups)
+        if not selected:
+            if rejected == len(self.sources):
+                raise SourceRejectedError("Все источники отклонили запрос")
+            raise NoCandidatesError("Кандидаты не найдены")
+        return selected
+
+    async def _site(self, candidate: Candidate, category: str, region: str) -> SiteProcessed:
+        try:
+            async with asyncio.timeout(SITE_TIMEOUT_SECONDS):
+                site = await self.loader.load(candidate)
+                facts = await self.extractor.extract(site, category, region)
+                if facts.category_match == CategoryMatch.NO:
+                    return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.NOT_SUPPLIER, card=None)
+                legal = await self.registry.check(site.inn) if site.inn else None
+                card = SupplierCard(
+                    **facts.model_dump(exclude={"name", "rejected_answers"}),
+                    domain=site.domain,
+                    name=facts.name.value if facts.name else site.title or site.domain,
+                    site_url=site.site_url,
+                    source_url=site.source_url,
+                    phones=site.phones,
+                    emails=site.emails,
+                    legal=legal,
+                    score=score_supplier(site, facts, legal),
+                )
+                return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.SUPPLIER, card=card)
+        except SourceRejectedError:
+            raise
+        except (SiteFailedError, TimeoutError):
+            return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.FAILED, card=None)
+        except Exception:
+            logger.exception("Ошибка обработки сайта %s", candidate.domain)
+            return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.FAILED, card=None)

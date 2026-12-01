@@ -35,7 +35,7 @@ async def create_search(
     """Создать поиск или вернуть результат по payload и ключу."""
     search, created = await service.create(payload, key)
     if created:
-        background.add_task(start_collection, search.id, search.category, search.region, collector())
+        background.add_task(start_collection, search.id, search.category, search.region, collector)
     return search
 
 

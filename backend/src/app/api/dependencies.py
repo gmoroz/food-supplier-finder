@@ -1,6 +1,5 @@
 """Явная проводка зависимостей FastAPI."""
 
-from collections.abc import Callable
 from typing import Annotated
 
 from fastapi import Depends, Header, Request
@@ -26,23 +25,13 @@ def search_service(session: SessionDep) -> SearchService:
     return SearchService(SearchRepository(session))
 
 
-def supplier_collector() -> SupplierCollector:
-    """Вернуть сборщик поставщиков после его подключения."""
-    raise RuntimeError("сборщик поставщиков не подключён")
-
-
-def collector_factory(request: Request) -> Callable[[], SupplierCollector]:
-    """Вернуть фабрику сборщика с учётом подмен приложения."""
-    provider = request.app.dependency_overrides.get(supplier_collector, supplier_collector)
-
-    def resolve() -> SupplierCollector:
-        collector: SupplierCollector = provider()
-        return collector
-
-    return resolve
+def supplier_collector(request: Request) -> SupplierCollector:
+    """Вернуть сборщик приложения для текущего запроса."""
+    collector: SupplierCollector = request.app.state.supplier_collector
+    return collector
 
 
 access_key_dependency = Depends(access_key)
 AccessKeyDep = Annotated[str, access_key_dependency]
-CollectorDep = Annotated[Callable[[], SupplierCollector], Depends(collector_factory)]
+CollectorDep = Annotated[SupplierCollector, Depends(supplier_collector)]
 SearchServiceDep = Annotated[SearchService, Depends(search_service)]

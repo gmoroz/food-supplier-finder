@@ -103,6 +103,32 @@ async def test_extract_rejects_bad_numbers_and_fragment_ids_twice() -> None:
     assert facts.rejected_answers == 4
 
 
+async def test_extract_negative_classifications_without_fragments_accepted() -> None:
+    payload = answers()
+    payload.update(
+        {
+            "category_match": {"value": "no", "fragments": []},
+            "region_match": {"value": "unknown", "fragments": []},
+            "supplier_type": {"value": "unknown", "fragments": []},
+        }
+    )
+    calls: list[int] = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        return response(payload)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+        facts = await LlmFactExtractor(client, "https://llm.example/v1", SecretStr("key"), "model").extract(
+            site(), "мясо", "Москва"
+        )
+    assert len(calls) == 1
+    assert facts.category_match == CategoryMatch.NO
+    assert facts.region_match == RegionMatch.UNKNOWN
+    assert facts.supplier_type == SupplierType.UNKNOWN
+    assert facts.rejected_answers == 0
+
+
 async def test_extract_rejects_category_without_evidence() -> None:
     payload = answers()
     payload["category_match"] = {"value": "yes", "fragments": []}

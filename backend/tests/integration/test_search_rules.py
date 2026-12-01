@@ -70,7 +70,8 @@ async def test_existing_running_or_fresh_done_returns_same_search(
 async def test_cached_done_precedes_recent_failure_without_collector(
     client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(settings, "access_keys", frozenset({"valid"}))
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
     cached = await _seed(db_session, SearchStatus.DONE, timedelta(minutes=10))
     await _seed(db_session, SearchStatus.FAILED, timedelta(seconds=2), FailureReason.NO_CANDIDATES)
     response = await client.post(
@@ -80,6 +81,7 @@ async def test_cached_done_precedes_recent_failure_without_collector(
     )
     assert response.status_code == 200
     assert response.json()["id"] == str(cached.id)
+    assert collector.calls == 0
 
 
 async def test_refresh_recent_done_is_rejected(

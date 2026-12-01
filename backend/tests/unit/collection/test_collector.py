@@ -1,0 +1,265 @@
+import asyncio
+
+import pytest
+
+from app.enums import CandidateOrigin, CategoryMatch, LegalStatus, RegionMatch, SiteOutcome, SupplierType
+from app.schemas.collection import (
+    Candidate,
+    CandidatesFound,
+    Fact,
+    LegalEntity,
+    SiteContent,
+    SiteProcessed,
+    SupplierFacts,
+)
+from app.services.collection.collector import CollectionPipeline
+from app.services.collection.errors import NoCandidatesError, SiteFailedError, SourceRejectedError
+
+
+class Source:
+    async def find(self, category: str, region: str) -> list[Candidate]:
+        return [
+            Candidate(url="https://example.com", domain="example.com", title="Пример", origin=CandidateOrigin.YANDEX)
+        ]
+
+
+class Loader:
+    async def load(self, candidate: Candidate) -> SiteContent:
+        return SiteContent(
+            domain=candidate.domain,
+            site_url=candidate.url,
+            source_url=candidate.url,
+            title=candidate.title,
+            fragments=[],
+            phones=[],
+            emails=[],
+            inn=None,
+        )
+
+
+class Extractor:
+    async def extract(self, site: SiteContent, category: str, region: str) -> SupplierFacts:
+        return SupplierFacts(
+            category_match=CategoryMatch.YES,
+            region_match=RegionMatch.UNKNOWN,
+            supplier_type=SupplierType.UNKNOWN,
+            name=None,
+            offering=None,
+            city=None,
+            address=None,
+            work_region=None,
+            min_order=None,
+            price=None,
+            delivery=None,
+            documents=None,
+            rejected_answers=0,
+        )
+
+
+class Registry:
+    async def check(self, inn: str) -> LegalEntity:
+        raise AssertionError("Запрос реестра без ИНН")
+
+
+class RejectedSource:
+    async def find(self, category: str, region: str) -> list[Candidate]:
+        raise SourceRejectedError("отказ")
+
+
+class EmptySource:
+    async def find(self, category: str, region: str) -> list[Candidate]:
+        return []
+
+
+async def test_collect_one_rejected_source_uses_other() -> None:
+    pipeline = CollectionPipeline([RejectedSource(), Source()], Loader(), Extractor(), Registry())
+    events = [event async for event in pipeline.collect("мясо", "Москва")]
+    assert events[0] == CandidatesFound(total=1)
+    assert len(events) == 2
+
+
+async def test_collect_all_rejected_sources_raises() -> None:
+    pipeline = CollectionPipeline([RejectedSource(), RejectedSource()], Loader(), Extractor(), Registry())
+    with pytest.raises(SourceRejectedError):
+        _ = [event async for event in pipeline.collect("мясо", "Москва")]
+
+
+async def test_collect_empty_source_raises_no_candidates() -> None:
+    pipeline = CollectionPipeline([RejectedSource(), EmptySource()], Loader(), Extractor(), Registry())
+    with pytest.raises(NoCandidatesError):
+        _ = [event async for event in pipeline.collect("мясо", "Москва")]
+
+
+async def test_collect_supplier_emits_count_and_card() -> None:
+    pipeline = CollectionPipeline([Source()], Loader(), Extractor(), Registry())
+    events = [event async for event in pipeline.collect("мясо", "Москва")]
+    assert events[0] == CandidatesFound(total=1)
+    assert isinstance(events[1], SiteProcessed)
+    assert events[1].outcome == SiteOutcome.SUPPLIER
+    assert events[1].card is not None
+    assert events[1].card.name == "Пример"
+    assert events[1].card.legal is None
+
+
+class ManySources:
+    def __init__(self, count: int) -> None:
+        self.count = count
+
+    async def find(self, category: str, region: str) -> list[Candidate]:
+        return [
+            Candidate(
+                url=f"https://site{index}.example",
+                domain=f"site{index}.example",
+                title="",
+                origin=CandidateOrigin.YANDEX,
+            )
+            for index in range(self.count)
+        ]
+
+
+class SiteLoaderFake:
+    def __init__(self, *, inn: str | None = None, title: str = "", failure: str = "") -> None:
+        self.inn = inn
+        self.title = title
+        self.failure = failure
+
+    async def load(self, candidate: Candidate) -> SiteContent:
+        if self.failure == "expected":
+            raise SiteFailedError("не загружен")
+        if self.failure == "unexpected":
+            raise ValueError("неожиданная ошибка")
+        return SiteContent(
+            domain=candidate.domain,
+            site_url=candidate.url,
+            source_url=candidate.url,
+            title=self.title,
+            fragments=[],
+            phones=[],
+            emails=[],
+            inn=self.inn,
+        )
+
+
+class FactsFake:
+    def __init__(
+        self, *, match: CategoryMatch = CategoryMatch.YES, name: Fact | None = None, failure: str = ""
+    ) -> None:
+        self.match = match
+        self.name = name
+        self.failure = failure
+
+    async def extract(self, site: SiteContent, category: str, region: str) -> SupplierFacts:
+        if self.failure == "rejected":
+            raise SourceRejectedError("ключ")
+        if self.failure == "failed":
+            raise SiteFailedError("ошибка")
+        return (await Extractor().extract(site, category, region)).model_copy(
+            update={"category_match": self.match, "name": self.name}
+        )
+
+
+class RecordingRegistry:
+    def __init__(self) -> None:
+        self.calls: list[str] = []
+
+    async def check(self, inn: str) -> LegalEntity:
+        self.calls.append(inn)
+        return LegalEntity(inn=inn, status=LegalStatus.ACTIVE, legal_name=None, registered_on=None)
+
+
+@pytest.mark.parametrize(
+    ("name", "title", "expected"),
+    [
+        ("Факт", "Заголовок", "Факт"),
+        (None, "Заголовок", "Заголовок"),
+        (None, "", "site0.example"),
+    ],
+)
+@pytest.mark.parametrize("inn", [None, "1234567890"])
+async def test_collect_name_and_inn_choose_values(name: str | None, title: str, expected: str, inn: str | None) -> None:
+    fact = Fact(value=name, evidence_text="текст", source_url="https://site0.example") if name else None
+    registry = RecordingRegistry()
+    pipeline = CollectionPipeline(
+        [ManySources(1)], SiteLoaderFake(inn=inn, title=title), FactsFake(name=fact), registry
+    )
+    events = [event async for event in pipeline.collect("мясо", "Москва")]
+    event = events[1]
+    assert isinstance(event, SiteProcessed)
+    assert event.card is not None
+    assert event.card.name == expected
+    assert (event.card.legal is not None) == (inn is not None)
+    assert registry.calls == ([inn] if inn else [])
+
+
+async def test_collect_not_supplier_does_not_query_registry() -> None:
+    registry = RecordingRegistry()
+    pipeline = CollectionPipeline(
+        [ManySources(1)], SiteLoaderFake(inn="1234567890"), FactsFake(match=CategoryMatch.NO), registry
+    )
+    events = [event async for event in pipeline.collect("мясо", "Москва")]
+    assert events[1] == SiteProcessed(domain="site0.example", outcome=SiteOutcome.NOT_SUPPLIER, card=None)
+    assert registry.calls == []
+
+
+@pytest.mark.parametrize("failure", ["expected", "unexpected"])
+async def test_collect_site_failure_emits_failed(failure: str, caplog: pytest.LogCaptureFixture) -> None:
+    pipeline = CollectionPipeline([ManySources(1)], SiteLoaderFake(failure=failure), FactsFake(), Registry())
+    events = [event async for event in pipeline.collect("мясо", "Москва")]
+    assert events[1] == SiteProcessed(domain="site0.example", outcome=SiteOutcome.FAILED, card=None)
+    assert ("site0.example" in caplog.text) == (failure == "unexpected")
+
+
+async def test_collect_extraction_failure_emits_failed() -> None:
+    pipeline = CollectionPipeline([ManySources(1)], Loader(), FactsFake(failure="failed"), Registry())
+    events = [event async for event in pipeline.collect("мясо", "Москва")]
+    assert events[1] == SiteProcessed(domain="site0.example", outcome=SiteOutcome.FAILED, card=None)
+
+
+class DelayedLoader:
+    def __init__(self) -> None:
+        self.release = asyncio.Event()
+
+    async def load(self, candidate: Candidate) -> SiteContent:
+        if candidate.domain == "site0.example":
+            await self.release.wait()
+        return await SiteLoaderFake().load(candidate)
+
+
+async def test_collect_fast_site_emitted_before_slow_site() -> None:
+    loader = DelayedLoader()
+    pipeline = CollectionPipeline([ManySources(2)], loader, FactsFake(), Registry())
+    async with asyncio.timeout(5):
+        events = pipeline.collect("мясо", "Москва")
+        assert await anext(events) == CandidatesFound(total=2)
+        event = await anext(events)
+        assert isinstance(event, SiteProcessed)
+        assert event.domain == "site1.example"
+        loader.release.set()
+        remaining = [event async for event in events]
+        assert len(remaining) == 1
+
+
+async def test_collect_slow_site_times_out(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("app.services.collection.collector.SITE_TIMEOUT_SECONDS", 0.01)
+    pipeline = CollectionPipeline([ManySources(2)], DelayedLoader(), FactsFake(), Registry())
+    events = [event async for event in pipeline.collect("мясо", "Москва")]
+    assert SiteProcessed(domain="site0.example", outcome=SiteOutcome.FAILED, card=None) in events
+    assert any(
+        isinstance(event, SiteProcessed) and event.domain == "site1.example" and event.outcome == SiteOutcome.SUPPLIER
+        for event in events
+    )
+
+
+async def test_collect_rejected_llm_stops_queued_sites(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("app.services.collection.collector.SITE_CONCURRENCY", 1)
+    calls: list[str] = []
+
+    class RejectedExtractor:
+        async def extract(self, site: SiteContent, category: str, region: str) -> SupplierFacts:
+            calls.append(site.domain)
+            raise SourceRejectedError("ключ")
+
+    pipeline = CollectionPipeline([ManySources(3)], Loader(), RejectedExtractor(), Registry())
+    with pytest.raises(SourceRejectedError):
+        _ = [event async for event in pipeline.collect("мясо", "Москва")]
+    assert calls == ["site0.example"]

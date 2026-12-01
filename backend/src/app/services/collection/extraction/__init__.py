@@ -7,7 +7,13 @@ import logging
 import httpx
 from pydantic import BaseModel, SecretStr, ValidationError
 
-from app.const.extraction import FACT_FIELDS, LLM_ATTEMPTS, LLM_RETRY_DELAY_SECONDS, LLM_TIMEOUT_SECONDS
+from app.const.extraction import (
+    FACT_FIELDS,
+    LLM_ATTEMPTS,
+    LLM_RETRY_DELAY_SECONDS,
+    LLM_TIMEOUT_SECONDS,
+    UNCONFIRMABLE_VERDICTS,
+)
 from app.enums import CategoryMatch, RegionMatch, SupplierType
 from app.schemas.collection import Fact, SiteContent, SupplierFacts
 from app.services.collection.errors import SiteFailedError, SourceRejectedError
@@ -83,6 +89,8 @@ class LlmFactExtractor:
             "unknown), supplier_type (manufacturer, distributor, wholesaler, unknown), а также "
             f'{", ".join(FACT_FIELDS)}. Для каждого поля верни объект {{"value": значение или null, '
             '"fragments": [номера подтверждающих фрагментов]}. '
+            "Для category_match=no, region_match=unknown и supplier_type=unknown допустим пустой список fragments; "
+            "для остальных непустых значений укажи существующие номера. "
             f"Категория: {category}. Регион: {region}. Фрагменты:\n"
             + "\n".join(f"[{fragment.id}] {fragment.text}" for fragment in site.fragments)
         )
@@ -95,7 +103,11 @@ class LlmFactExtractor:
             rejected: dict[str, str] = {}
             for field in pending:
                 answer = Answer[str].model_validate(values[field])
-                if answer.value is None and field != "category_match":
+                if (answer.value is None and field != "category_match") or (
+                    field in UNCONFIRMABLE_VERDICTS
+                    and answer.value == UNCONFIRMABLE_VERDICTS[field]
+                    and not answer.fragments
+                ):
                     accepted[field] = answer
                     continue
                 reason = check_answer(answer, fragments, check_numbers=field in FACT_FIELDS)

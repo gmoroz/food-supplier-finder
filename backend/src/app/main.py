@@ -5,6 +5,7 @@ from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import httpx
 import starlette.exceptions as starlette_exceptions
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -24,6 +25,12 @@ from app.api.error_handlers import (
 from app.config import settings
 from app.const.http import API_PREFIX, SECURITY_HEADERS
 from app.schemas.common import ErrorRead
+from app.services.collection.collector import CollectionPipeline
+from app.services.collection.extraction import LlmFactExtractor
+from app.services.collection.pages.loader import HttpSiteLoader
+from app.services.collection.registry import EgrulRegistry
+from app.services.collection.sources.productcenter import ProductCenterSource
+from app.services.collection.sources.yandex import YandexSource
 from app.services.exceptions import ServiceError
 from app.services.searches.collection import stop_collections
 
@@ -101,10 +108,20 @@ def create_app() -> FastAPI:
         """Отказать в старте, если задан STATIC_DIR без index.html."""
         if static_dir is not None and not await run_in_threadpool((static_dir / "index.html").is_file):
             raise RuntimeError(f"STATIC_DIR '{static_dir}' не содержит index.html")
-        try:
-            yield
-        finally:
-            await stop_collections()
+        async with httpx.AsyncClient() as client:
+            _application.state.supplier_collector = CollectionPipeline(
+                [
+                    YandexSource(client, settings.yandex_search_api_key.get_secret_value(), settings.yandex_folder_id),
+                    ProductCenterSource(client),
+                ],
+                HttpSiteLoader(client),
+                LlmFactExtractor(client, settings.llm_base_url, settings.llm_api_key, settings.llm_model),
+                EgrulRegistry(client),
+            )
+            try:
+                yield
+            finally:
+                await stop_collections()
 
     async def handle_http_exception(request: Request, error: Exception) -> Response:
         """Отдать статику на 404 либо единый JSON-ответ HTTP-ошибки."""
