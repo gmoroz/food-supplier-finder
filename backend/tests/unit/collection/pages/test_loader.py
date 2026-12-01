@@ -162,6 +162,25 @@ async def test_loader_redirects_to_same_domain_and_extracts_text() -> None:
     assert all("Mozilla/5.0" in request.headers["user-agent"] for request in requests)
 
 
+async def test_loader_all_pages_client_error_reports_status() -> None:
+    candidate = Candidate(url="https://supplier.ru/", domain="supplier.ru", title="", origin=CandidateOrigin.YANDEX)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(402))) as client:
+        with pytest.raises(SiteFailedError, match="HTTP 402"):
+            await HttpSiteLoader(client).load(candidate)
+
+
+async def test_loader_unreachable_site_keeps_network_cause(monkeypatch: pytest.MonkeyPatch) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("Name or service not known", request=request)
+
+    monkeypatch.setattr("app.services.collection.pages.loader.PAGE_RETRY_DELAY_SECONDS", 0)
+    candidate = Candidate(url="https://supplier.ru/", domain="supplier.ru", title="", origin=CandidateOrigin.YANDEX)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        with pytest.raises(SiteFailedError) as failure:
+            await HttpSiteLoader(client).load(candidate)
+    assert isinstance(failure.value.__cause__, httpx.ConnectError)
+
+
 async def test_loader_not_found_does_not_retry() -> None:
     requests: list[httpx.Request] = []
 

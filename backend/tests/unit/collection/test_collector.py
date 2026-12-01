@@ -206,7 +206,7 @@ async def test_collect_site_failure_emits_failed(failure: str, caplog: pytest.Lo
     pipeline = CollectionPipeline([ManySources(1)], SiteLoaderFake(failure=failure), FactsFake(), Registry())
     events = [event async for event in pipeline.collect("мясо", "Москва")]
     assert events[1] == SiteProcessed(domain="site0.example", outcome=SiteOutcome.FAILED, card=None)
-    assert ("site0.example" in caplog.text) == (failure == "unexpected")
+    assert "site0.example" in caplog.text
 
 
 async def test_collect_extraction_failure_emits_failed() -> None:

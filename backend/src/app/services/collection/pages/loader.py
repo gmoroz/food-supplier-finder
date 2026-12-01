@@ -63,6 +63,8 @@ class HttpSiteLoader:
         phones: set[str] = set()
         emails: set[str] = set()
         inn: str | None = None
+        page_error: SiteFailedError | None = None
+        loaded = False
         while queue and len(visited) < MAX_PAGES_PER_SITE:
             url = queue.pop(0)
             if url in visited:
@@ -70,8 +72,10 @@ class HttpSiteLoader:
             visited.add(url)
             try:
                 html, url = await self._fetch(url)
-            except SiteFailedError:
+            except SiteFailedError as error:
+                page_error = error
                 continue
+            loaded = True
             page_inn = parse_page(html, url, seen, fragments, phones, emails)
             inn = inn or page_inn
             soup = BeautifulSoup(html, "lxml")
@@ -88,6 +92,8 @@ class HttpSiteLoader:
                     and target not in queue
                 ):
                     queue.append(target)
+        if not loaded and page_error is not None:
+            raise page_error
         if not fragments:
             raise SiteFailedError("На сайте нет читаемого текста")
         return SiteContent(
@@ -122,7 +128,7 @@ class HttpSiteLoader:
                             redirects += 1
                             break
                         if 400 <= response.status_code < 500 and response.status_code not in {408, 429}:
-                            raise SiteFailedError("Страница недоступна")
+                            raise SiteFailedError(f"Страница недоступна: HTTP {response.status_code}")
                         response.raise_for_status()
                         return await _read_html(response), url
                 except (httpx.TimeoutException, httpx.NetworkError, httpx.HTTPStatusError) as error:

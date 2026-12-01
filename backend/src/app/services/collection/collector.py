@@ -65,6 +65,7 @@ class CollectionPipeline:
         rejected = 0
         for reply in replies:
             if isinstance(reply, SourceRejectedError):
+                logger.warning("Источник кандидатов отклонил запрос: %s", reply)
                 rejected += 1
             elif isinstance(reply, SourceUnavailableError):
                 logger.warning("Источник кандидатов недоступен: %s", reply)
@@ -85,6 +86,7 @@ class CollectionPipeline:
                 site = await self.loader.load(candidate)
                 facts = await self.extractor.extract(site, category, region)
                 if facts.category_match == CategoryMatch.NO:
+                    logger.info("Сайт %s не поставляет категорию «%s»", candidate.domain, category)
                     return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.NOT_SUPPLIER, card=None)
                 legal = await self.registry.check(site.inn) if site.inn else None
                 card = SupplierCard(
@@ -101,7 +103,12 @@ class CollectionPipeline:
                 return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.SUPPLIER, card=card)
         except SourceRejectedError:
             raise
-        except (SiteFailedError, TimeoutError):
+        except SiteFailedError as error:
+            cause = f" ({error.__cause__!r})" if error.__cause__ else ""
+            logger.warning("Сайт %s не обработан: %s%s", candidate.domain, error, cause)
+            return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.FAILED, card=None)
+        except TimeoutError:
+            logger.warning("Сайт %s не обработан за %s с", candidate.domain, SITE_TIMEOUT_SECONDS)
             return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.FAILED, card=None)
         except Exception:
             logger.exception("Ошибка обработки сайта %s", candidate.domain)
