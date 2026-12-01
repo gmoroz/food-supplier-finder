@@ -1,0 +1,990 @@
+{
+  "category": "овощи",
+  "region": "Москва",
+  "site": {
+    "domain": "fooddesk.ru",
+    "site_url": "https://fooddesk.ru/",
+    "source_url": "https://fooddesk.ru/",
+    "title": "FoodDesk - овощи и фрукты оптом",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "Телефон +7 495 777 9584",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 2,
+        "text": "Адрес FoodDesk , Россия , Москва , Калужское шоссе, 22-й километр, 10",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 3,
+        "text": "Food Desk",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 4,
+        "text": "Главная",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 5,
+        "text": "Прайс",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 6,
+        "text": "Каталог товаров",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 7,
+        "text": "Овощи, грибы, салаты",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 8,
+        "text": "Салаты и травы",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 9,
+        "text": "Фрукты и Ягоды",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 10,
+        "text": "Соленья",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 11,
+        "text": "Орехи",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 12,
+        "text": "Морепродукты",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 13,
+        "text": "Овощные базы",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 14,
+        "text": "Овощная база Фуд Сити",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 15,
+        "text": "Овощная база Левый Берег",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 16,
+        "text": "Овощная база Бухта",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 17,
+        "text": "Овощная база Хлебниково",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 18,
+        "text": "Оптовая овощная база",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 19,
+        "text": "Овощная база цены",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 20,
+        "text": "Овощная база адреса",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 21,
+        "text": "Овощная база Москва",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 22,
+        "text": "Балашихинская оптовая база",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 23,
+        "text": "Курьяновская овощная база",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 24,
+        "text": "Овощная база Бунятино",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 25,
+        "text": "Овощная база Вегетта",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 26,
+        "text": "База оптовых цен",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 27,
+        "text": "Оптовая база товаров",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 28,
+        "text": "Овощная база Домодедово",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 29,
+        "text": "Овощная база на Софийской",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 30,
+        "text": "Овощная база СПб",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 31,
+        "text": "Овощная база Меркурий",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 32,
+        "text": "Овощная база Самара",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 33,
+        "text": "Овощная база Серпухов",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 34,
+        "text": "Фрунзенская овощная база",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 35,
+        "text": "Овощная база Ногинск",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 36,
+        "text": "Контакты",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 37,
+        "text": "Новости",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 38,
+        "text": "Наши партнеры",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 39,
+        "text": "Поставщик столовых",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 40,
+        "text": "Поставщик Ресторанов",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 41,
+        "text": "Поставщик магазинов",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 42,
+        "text": "Поставщик гостиниц",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 43,
+        "text": "Поставщик horeca",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 44,
+        "text": "Поставщик овощной базы",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 45,
+        "text": "Поставщик общепита",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 46,
+        "text": "Поставщик комбинатов питания",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 47,
+        "text": "Поставщик бургерным",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 48,
+        "text": "Поставщик пищевой промышленности",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 49,
+        "text": "Поставщик для пиццерии",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 50,
+        "text": "Поставщик для шаурмы",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 51,
+        "text": "Поставщик супермаркетов",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 52,
+        "text": "Поставщик торговых сетей",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 53,
+        "text": "Поставщик для кальянных",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 54,
+        "text": "Поставщик для продуктовых рынков",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 55,
+        "text": "Поставщик для кейтеринга",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 56,
+        "text": "Поставщик для ритейл",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 57,
+        "text": "Поставщик для фаст фуд",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 58,
+        "text": "Поставщик для санаториев",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 59,
+        "text": "Поставщик для фермерских лавок",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 60,
+        "text": "Поставщик от агрокластера",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 61,
+        "text": "Поставщик номер 1",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 62,
+        "text": "Овощи в регионы РФ",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 63,
+        "text": "Овощи оптом Краснодар",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 64,
+        "text": "Овощи оптом Екатеринбург",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 65,
+        "text": "Овощи оптом Ростов",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 66,
+        "text": "Овощи оптом Ярославль",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 67,
+        "text": "Овощи оптом Новосибирск",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 68,
+        "text": "Овощи оптом Нижний Новгород",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 69,
+        "text": "Овощи оптом Воронеж",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 70,
+        "text": "Овощи оптом Тюмень",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 71,
+        "text": "Овощи оптом Самара",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 72,
+        "text": "Овощи оптом Челябинск",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 73,
+        "text": "Овощи оптом Волгоград",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 74,
+        "text": "Доставка и оплата",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 75,
+        "text": "О компании",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 76,
+        "text": "Акции",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 77,
+        "text": "Вакансии",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 78,
+        "text": "Овощи и фрукты Московская область",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 79,
+        "text": "Овощи оптом Балашиха",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 80,
+        "text": "Овощи оптом Лобня",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 81,
+        "text": "Овощи оптом Хлебниково",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 82,
+        "text": "Овощи оптом Мытищи",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 83,
+        "text": "Овощи оптом Химки",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 84,
+        "text": "Овощи оптом Домодедово",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 85,
+        "text": "Овощи оптом Люберцы",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 86,
+        "text": "Овощи оптом Щелково",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 87,
+        "text": "Овощи оптом Долгопрудный",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 88,
+        "text": "Овощи оптом Королев",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 89,
+        "text": "Овощи оптом Ивантеевка",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 90,
+        "text": "Еще",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 91,
+        "text": "ОВОЩИ И ФРУКТЫ",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 92,
+        "text": "ЦЕНЫ",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 93,
+        "text": "Food Desk – овощи и фрукты оптом.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 94,
+        "text": "ВЫБОР НАШИХ ПОКУПАТЕЛЕЙ",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 95,
+        "text": "свяжитесь с нашими менеджерами по контактам и Вы сможете в любое время",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 96,
+        "text": "Купить овощи и фрукты оптом для ресторанов и магазинов, по ценам от производителя со склада в Москве.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 97,
+        "text": "Бесплатная доставка, отсрочка платежа и безналичный расчет для оптовых покупателей.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 98,
+        "text": "Овощи и грибы",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 99,
+        "text": "Купить овощи оптом",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 100,
+        "text": "Салаты и Зелень",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 101,
+        "text": "Купить салаты оптом",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 102,
+        "text": "Купить фрукты оптом",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 103,
+        "text": "Соленья и Джемы",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 104,
+        "text": "Купить соленья оптом",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 105,
+        "text": "Смотреть все",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 106,
+        "text": "Позвоните и назовите нашим менеджерам кодовое слово:",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 107,
+        "text": "Фуд сити",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 108,
+        "text": "и сможете купить фрукты и овощи оптом по специальной цене.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 109,
+        "text": "КАЧЕСТВО",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 110,
+        "text": "Поставки фруктов и овощей осуществляются напрямую от производителя, по низким ценам и без задержек, проходят специальную систему контроля.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 111,
+        "text": "security",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 112,
+        "text": "БЕЗОПАСНОСТЬ",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 113,
+        "text": "Имеется вся сопутствующая документация и сертификаты на продукты оптом, оплата производится за наличный и безналичный расчет с отсрочкой платежа.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 114,
+        "text": "star",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 115,
+        "text": "СЕРВИС",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 116,
+        "text": "В любое удобное для покупателя время, рестораны, кафе, столовые и бары могут сделать заказ и купить  мелким оптом продукты и товары.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 117,
+        "text": "ДОСТАВКА",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 118,
+        "text": "Бесплатная доставка овощей и фруктов со склада в Москве, в день заказа.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 119,
+        "text": "Доставка продуктов оптом в регионы РФ.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 120,
+        "text": "format_list_numbered",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 121,
+        "text": "АССОРТИМЕНТ",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 122,
+        "text": "Широкая линия из картофеля, лука, бананов и помидоров, шампиньонов и фисташек, свинины и яблок, позволяет сделать заказ у одного поставщика.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 123,
+        "text": "ГАРАНТИИ",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 124,
+        "text": "Более 6 лет на рынке оптовых поставок овощей и фруктов - это выбор надежного поставщика ресторанов в сегменте HoReCa (Хорека).",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 125,
+        "text": "Овощи и фрукты оптом.",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 126,
+        "text": "E-mail zakaz@fooddesk.ru",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 127,
+        "text": "Социальные сети",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 128,
+        "text": "©  2013-2026 Fooddesk",
+        "page_url": "https://fooddesk.ru/"
+      },
+      {
+        "id": 129,
+        "text": "доставка овощей и фруктов от Оптовой овощной базы",
+        "page_url": "https://fooddesk.ru/ovoshnaya_baza"
+      },
+      {
+        "id": 130,
+        "text": "Оптовая овощная база ТД Фуддеск, реализует овощи и фрукты оптом для ресторанов и магазинов с доставкой по Москве, Московской области, Краснодару, Ярославлю и Воронежу.",
+        "page_url": "https://fooddesk.ru/ovoshnaya_baza"
+      },
+      {
+        "id": 131,
+        "text": "Самые низкие цены на овощи и фрукты от производителей и прямых поставщиков, в свежем прайс листе на официальном сайте оптовой овощной базы.",
+        "page_url": "https://fooddesk.ru/ovoshnaya_baza"
+      },
+      {
+        "id": 132,
+        "text": "Грунтовые и сезонные овощи и тропические фрукты, всего более 6000 наименований, готовы к отгрузке от складов овощебазы, а доставка собственным автопарком рефрижераторов, позволит сохранить свежесть продуктов и значительно сэкономить бюджет отделов закупки и снабжения.",
+        "page_url": "https://fooddesk.ru/ovoshnaya_baza"
+      },
+      {
+        "id": 133,
+        "text": "Полный пакет сопроводительной и разрешительной документации на все позиции, возможность отсрочки платежа и гибкая ценовая политика для крупных оптовиков, по телефону +7(495)011-1838 или по электронной почте zakaz@fooddesk.ru",
+        "page_url": "https://fooddesk.ru/ovoshnaya_baza"
+      },
+      {
+        "id": 134,
+        "text": "оптовая овощная база",
+        "page_url": "https://fooddesk.ru/ovoshnaya_baza"
+      },
+      {
+        "id": 135,
+        "text": "Оптовая овощная база.",
+        "page_url": "https://fooddesk.ru/ovoshnaya_baza"
+      },
+      {
+        "id": 136,
+        "text": "Центральный офис:",
+        "page_url": "https://fooddesk.ru/ovoshnaya_baza"
+      },
+      {
+        "id": 137,
+        "text": "Балашихинская овощная база",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 138,
+        "text": "Оптовая овощная база Балашихинская, в Московской области",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 139,
+        "text": "Выгодная цена за отличное качество",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 140,
+        "text": "Оптовые базы всегда актуальны для экономных горожан и закупщиков продуктов для магазинов и ресторанов.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 141,
+        "text": "Минимальная наценка позволяет сэкономить на покупке почти в два раза.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 142,
+        "text": "Богатый ассортимент продукции предлагают оптовые базы Балашиха Московской области.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 143,
+        "text": "Преимущества покупки на оптовой базе",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 144,
+        "text": "Лидер рынка продаж Балашихинская оптовая база продуктов представляет несколько десятков наименований продукции по выгодным ценам, от Российских и зарубежных производителей.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 145,
+        "text": "Товар представлен в отличном качестве.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 146,
+        "text": "Ведётся      ежедневный контроль качества и свежести продуктов.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 147,
+        "text": "Складские      помещения оборудованы по правилам хранения, поддерживается оптимальная      температура.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 148,
+        "text": "Продажа      осуществляется мелким и крупным оптом.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 149,
+        "text": "Навигационные      каталоги оптовых баз Балашихи подробно описывают предлагаемую продукцию.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 150,
+        "text": "Требуемые      документы предоставляются в электронном и печатном виде.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 151,
+        "text": "Заказ и доставка",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 152,
+        "text": "Осуществляются оперативные доставки заказа в любую точку.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 153,
+        "text": "Имеется собственный автопарк.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 154,
+        "text": "Транспорт оборудован холодильными установками.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 155,
+        "text": "Возникшие проблемы легко и быстро решаются по телефону или через сайт.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 156,
+        "text": "Оплата производится любым удобным для покупателя способом.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 157,
+        "text": "Московская база оптовых цен в Балашихе приглашает к постоянному сотрудничеству по телефону +7(495)011-1838 и электронной почте zakaz@fooddesk.ru",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 158,
+        "text": "балашихинская оптовая база",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 159,
+        "text": "балашихинская оптовая база.",
+        "page_url": "https://fooddesk.ru/balashikhinskaya"
+      },
+      {
+        "id": 160,
+        "text": "Все поставщики продуктов оптом для магазинов на одном сайте в базе оптовых цен",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 161,
+        "text": "База оптовых цен \"Фуддеск\" - это находка для сетевых магазинов продовольствия и овощей по сниженным ценам.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 162,
+        "text": "Товары данного магазина - отличное соотношение цены и качества, а большой ассортимент порадует каждого покупателя.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 163,
+        "text": "Первый магазин данной торговой сети открылся 6 лет назад в Альметьевске.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 164,
+        "text": "Сеть стала настолько востребованной, что следующие магазины открылись в Башкирии, Татарстане, Удмуртии, Кирове.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 165,
+        "text": "Где закупать товар по низким ценам?",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 166,
+        "text": "Конечно же, в \"Фуддеск\"!",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 167,
+        "text": "Здесь представлены продукты, товары бытовой химии, различные хозяйственные изделия, посуда, товары для сада и огорода, а также одежда для детей и взрослых.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 168,
+        "text": "На официальном сайте магазина есть электронный каталог, где можно выбрать и заказать интересующие позиции.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 169,
+        "text": "Все поставщики на одном сайте - это очень удобно, не нужно искать полюбившийся бренд в других магазинах.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 170,
+        "text": "Можно заказать товар оптом и в розницу, расплатившись удобным способом.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 171,
+        "text": "\"Фуддеск\" - это экономия денежных средств покупателей.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 172,
+        "text": "Продукция нашего магазина на 15% ниже стоимости продукции известных сетей.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 173,
+        "text": "Здесь всегда свежие продукты, и наличие акций на определенный вид товаров.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 174,
+        "text": "Магазин работает напрямую с крупнейшими поставщиками, закупая продукты для магазина мелким оптом.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 175,
+        "text": "база оптовых цен",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 176,
+        "text": "база оптовых цен.",
+        "page_url": "https://fooddesk.ru/baza_optovih"
+      },
+      {
+        "id": 177,
+        "text": "Оптовая продуктовая база фруктов и овощей для ресторанов и магазинов",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 178,
+        "text": "Приобрести продукты  в значительных объемах для предприятий общественного питания можно в специальной базе, где продукты реализуются на условиях оптовых и розничных цен.",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 179,
+        "text": "Выгодная оптовая база товаров для магазинов представлена широким ассортиментом продукции:",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 180,
+        "text": "- мясными и колбасными изделиями, полуфабрикатами;",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 181,
+        "text": "- свежей и замороженной рыбой, морепродуктами;",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 182,
+        "text": "- овощи, зелень, фрукты;",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 183,
+        "text": "- макаронные изделия, крупы, паста;",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 184,
+        "text": "- мука, сахар, пищевые ингредиенты для выпечки;",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 185,
+        "text": "- молочная продукция, сыры, масло.",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 186,
+        "text": "Более узкоспециализированный набор продуктов для ресторанов также представлен в ассортименте товаров оптовой базы.",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 187,
+        "text": "Для ресторанного меню на базе реализуются оптом мясные и рыбные деликатесы, отборные овощи и фрукты, редкие сорта сыра, а также пряности, зелень напрямую из территорий выращивания и происхождения.",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 188,
+        "text": "Продукты питания оптовая продуктовая база товаров реализует на основании документов, в наличии сертификаты качества товаров.",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 189,
+        "text": "Представлена только качественная продукция от официальных поставщиков и производителей.",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 190,
+        "text": "Наиболее широкий ассортимент оптовая база фруктов и овощей предлагает из лучших сортов цитрусовых, ягод, винограда, зелени и других важных ингредиентов любого стола.",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 191,
+        "text": "Приобрести продукцию для меню можно на выгодных условиях.",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 192,
+        "text": "Для постоянных клиентов есть специальные условия поставки продуктов  с  последних партий поступления груза .",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 193,
+        "text": "оптовая база товаров",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      },
+      {
+        "id": 194,
+        "text": "оптовая база товаров.",
+        "page_url": "https://fooddesk.ru/optovaya_baza_tovarov"
+      }
+    ],
+    "phones": [
+      "+74950111838",
+      "+74957779584"
+    ],
+    "emails": [
+      "zakaz@fooddesk.ru"
+    ],
+    "inn": null
+  }
+}

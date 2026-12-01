@@ -1,0 +1,47 @@
+{
+  "category": "мука",
+  "region": "Ростов-на-Дону",
+  "site": {
+    "domain": "rostov-na-donu.promportal.su",
+    "site_url": "https://rostov-na-donu.promportal.su/",
+    "source_url": "https://rostov-na-donu.promportal.su/g/1806/muka/opt/",
+    "title": "Мука оптом в Ростове-на-Дону, купить или сравнить цены...",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "Ваш IP-адрес 80.47.14.80",
+        "page_url": "https://rostov-na-donu.promportal.su/g/1806/muka/opt/"
+      },
+      {
+        "id": 2,
+        "text": "Проверка безопасности",
+        "page_url": "https://rostov-na-donu.promportal.su/g/1806/muka/opt/"
+      },
+      {
+        "id": 3,
+        "text": "Чтобы продолжить пользоваться сайтом, пройдите проверку безопасности.",
+        "page_url": "https://rostov-na-donu.promportal.su/g/1806/muka/opt/"
+      },
+      {
+        "id": 4,
+        "text": "Если возникли трудности, то свяжитесь с администрацией: info@promportal.su .",
+        "page_url": "https://rostov-na-donu.promportal.su/g/1806/muka/opt/"
+      },
+      {
+        "id": 5,
+        "text": "Проверяем ваш браузер на соответствие требованиям безопасности.",
+        "page_url": "https://rostov-na-donu.promportal.su/"
+      },
+      {
+        "id": 6,
+        "text": "Это займет несколько секунд.",
+        "page_url": "https://rostov-na-donu.promportal.su/"
+      }
+    ],
+    "phones": [],
+    "emails": [
+      "info@promportal.su"
+    ],
+    "inn": null
+  }
+}

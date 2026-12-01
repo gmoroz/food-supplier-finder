@@ -1,0 +1,977 @@
+{
+  "category": "овощи",
+  "region": "Москва",
+  "site": {
+    "domain": "printo.kirov.ru",
+    "site_url": "https://www.printo.kirov.ru/",
+    "source_url": "https://www.printo.kirov.ru",
+    "title": "Завод «ПРИНТО»",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "Каталог Томатная группа Классическая линейка Кетчупы Азиатские соусы \"Принто-сан\" Соусы томатные высшей категории с пряными травами Классические соусы в упаковке дой-пак Классические соусы в упаковке стик-пак DIP - соусы Томатная паста Соусы томатные высшей категории \"Метелёв\" Томатные соусы для вторых блюд Майонез Приправы Аджика Маринад Хрен столовый Хренодёр Горчица Овощная консервация Овощная консервация Соки и нектары Сладкая группа Сиропы Джемы Натуральный конфитюр Повидло Сгущенное молоко Сливочные соусы Медовые соусы Фитнес-десерты Ягодные соусы Мясная консервация Цикорий Каша Иван-Чай Доставка Контакты",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 2,
+        "text": "Производство соусов, джемов, приправ",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 3,
+        "text": "Вакансии Сотрудничество О нас Рецепты Новости Почему \"Принто\"?",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 4,
+        "text": "Акции Партнерам",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 5,
+        "text": "Главная",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 6,
+        "text": "Каталог Назад Каталог Томатная группа Назад Томатная группа Классическая линейка Кетчупы Азиатские соусы \"Принто-сан\" Соусы томатные высшей категории с пряными травами Классические соусы в упаковке дой-пак Классические соусы в упаковке стик-пак DIP - соусы Томатная паста Соусы томатные высшей категории \"Метелёв\" Томатные соусы для вторых блюд Майонез Приправы Назад Приправы Аджика Маринад Хрен столовый Хренодёр Горчица Овощная консервация Назад Овощная консервация Овощная консервация Соки и нектары Сладкая группа Назад Сладкая группа Сиропы Джемы Натуральный конфитюр Повидло Сгущенное молоко Сливочные соусы Медовые соусы Фитнес-десерты Ягодные соусы Мясная консервация Цикорий Каша Иван-Чай",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 7,
+        "text": "Назад",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 8,
+        "text": "Каталог",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 9,
+        "text": "Томатная группа Назад Томатная группа Классическая линейка Кетчупы Азиатские соусы \"Принто-сан\" Соусы томатные высшей категории с пряными травами Классические соусы в упаковке дой-пак Классические соусы в упаковке стик-пак DIP - соусы Томатная паста Соусы томатные высшей категории \"Метелёв\" Томатные соусы для вторых блюд",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 10,
+        "text": "Томатная группа",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 11,
+        "text": "Классическая линейка",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 12,
+        "text": "Кетчупы",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 13,
+        "text": "Азиатские соусы \"Принто-сан\"",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 14,
+        "text": "Соусы томатные высшей категории с пряными травами",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 15,
+        "text": "Классические соусы в упаковке дой-пак",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 16,
+        "text": "Классические соусы в упаковке стик-пак",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 17,
+        "text": "DIP - соусы",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 18,
+        "text": "Томатная паста",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 19,
+        "text": "Соусы томатные высшей категории \"Метелёв\"",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 20,
+        "text": "Томатные соусы для вторых блюд",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 21,
+        "text": "Майонез",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 22,
+        "text": "Приправы Назад Приправы Аджика Маринад Хрен столовый Хренодёр Горчица",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 23,
+        "text": "Приправы",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 24,
+        "text": "Аджика",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 25,
+        "text": "Маринад",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 26,
+        "text": "Хрен столовый",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 27,
+        "text": "Хренодёр",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 28,
+        "text": "Горчица",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 29,
+        "text": "Овощная консервация Назад Овощная консервация Овощная консервация",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 30,
+        "text": "Овощная консервация",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 31,
+        "text": "Соки и нектары",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 32,
+        "text": "Сладкая группа Назад Сладкая группа Сиропы Джемы Натуральный конфитюр Повидло Сгущенное молоко",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 33,
+        "text": "Сладкая группа",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 34,
+        "text": "Сиропы",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 35,
+        "text": "Джемы",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 36,
+        "text": "Натуральный конфитюр",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 37,
+        "text": "Повидло",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 38,
+        "text": "Сгущенное молоко",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 39,
+        "text": "Сливочные соусы",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 40,
+        "text": "Медовые соусы",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 41,
+        "text": "Фитнес-десерты",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 42,
+        "text": "Ягодные соусы",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 43,
+        "text": "Мясная консервация",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 44,
+        "text": "Цикорий",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 45,
+        "text": "Каша",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 46,
+        "text": "Иван-Чай",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 47,
+        "text": "Доставка",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 48,
+        "text": "Контакты",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 49,
+        "text": "Вакансии",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 50,
+        "text": "Сотрудничество",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 51,
+        "text": "О нас Назад О нас Рецепты Новости Почему \"Принто\"? Акции Партнерам",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 52,
+        "text": "О нас",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 53,
+        "text": "Рецепты",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 54,
+        "text": "Новости",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 55,
+        "text": "Почему \"Принто\"?",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 56,
+        "text": "Акции",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 57,
+        "text": "Партнерам",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 58,
+        "text": "Наша продукция",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 59,
+        "text": "выпускается с 1996 г. и насчитывает более 120 наименований",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 60,
+        "text": "Томатная группа Классическая линейка Кетчупы Азиатские соусы \"Принто-сан\" Соусы томатные высшей категории с пряными травами Классические соусы в упаковке дой-пак Классические соусы в упаковке стик-пак DIP - соусы Томатная паста Соусы томатные высшей категории \"Метелёв\" Томатные соусы для вторых блюд Майонез Приправы Аджика Маринад Хрен столовый Хренодёр Горчица",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 61,
+        "text": "Овощная консервация Соки и нектары Сладкая группа Сиропы Джемы Натуральный конфитюр Повидло Сгущенное молоко",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 62,
+        "text": "Сливочные соусы Медовые соусы Фитнес-десерты",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 63,
+        "text": "Ягодные соусы Мясная консервация Цикорий",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 64,
+        "text": "Каша Иван-Чай",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 65,
+        "text": "Почему «Принто» это полезно и вкусно?",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 66,
+        "text": "Натуральные свежие продукты круглый год",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 67,
+        "text": "Надежная и экологичная упаковка",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 68,
+        "text": "Продукция БЕЗ красителей и усилителей вкуса",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 69,
+        "text": "Мы контролируем весь процесс производства",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 70,
+        "text": "Производство на основе артезианской воды",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 71,
+        "text": "Большой ассортимент на любой вкус",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 72,
+        "text": "Все видео",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 73,
+        "text": "Убедитесь сами.",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 74,
+        "text": "Посмотрите, как\n            вкусно!",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 75,
+        "text": "Еще из истории",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 76,
+        "text": "С чего все начиналось?",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 77,
+        "text": "Выпуск продукции под Торговой Маркой Принто производится с 1996 года.",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 78,
+        "text": "За это время многое\n                            менялось: оборудовение, дизайн этикеток, ассортимент, но всегда оставалось неизменным\n                            качество продукции ПРИНТО.",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 79,
+        "text": "Узнать подробнее",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 80,
+        "text": "Последние новости",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 81,
+        "text": "Вкусные рецепты с нашей продукцией",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 82,
+        "text": "Корн-доги",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 83,
+        "text": "Сырники с сиропом «ПРИНТО»",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 84,
+        "text": "Карбонара",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 85,
+        "text": "Салат \"Подсолнух\"",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 86,
+        "text": "Салат из курицы с ананасами и кукурузой",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 87,
+        "text": "Еще рецепты",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 88,
+        "text": "Корн-доги Сырники с сиропом «ПРИНТО» Карбонара Салат \"Подсолнух\" Салат из курицы с ананасами и кукурузой",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 89,
+        "text": "Оптовым покупателям",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 90,
+        "text": "Приглашаем вас к плодотворному сотрудничеству на\n                    долговременной основе.",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 91,
+        "text": "Мы готовы предложить Вам более\n                    120 наименований товаров, различные варианты поставки, а\n                    также изготовление продукции под вашей торговой маркой.",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 92,
+        "text": "Мы готовы к сотрудничеству!",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 93,
+        "text": "Если у Вас остались вопросы - напишите нам, мы ответим в течении часа!",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 94,
+        "text": "Согласен с обработкой моих персональных данных и ознакомлен с политикой конфиденциальности",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 95,
+        "text": "Томатная группа Майонез Приправы Овощная консервация Соки и нектары Сладкая группа Сливочные соусы Медовые соусы Фитнес-десерты Ягодные соусы Мясная консервация Цикорий Каша Иван-Чай",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 96,
+        "text": "© Принто, 2014-2026 гг.",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 97,
+        "text": "Сделано в #hashstudio",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 98,
+        "text": "Адрес",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 99,
+        "text": "610008 г. Киров, Нововятский р-н, ул. Советская 51/2",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 100,
+        "text": "Центральный офис в г. Москва",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 101,
+        "text": "Режим работы",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 102,
+        "text": "рабочие дни: понедельник - пятница с 08:00 до 17:00 выходные дни: суббота, воскресенье",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 103,
+        "text": "Телефон",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 104,
+        "text": "8 800-302-12-93",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 105,
+        "text": "Соц. сети",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 106,
+        "text": "Вконтакте",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 107,
+        "text": "Розничный магазин",
+        "page_url": "https://www.printo.kirov.ru"
+      },
+      {
+        "id": 108,
+        "text": "Главная страница",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 109,
+        "text": ">",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 110,
+        "text": "Оплата | Доставка | Возврат",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 111,
+        "text": "1. Обработка заказа в Интернет-магазине занимает от 15 до 120 минут.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 112,
+        "text": "Заказы, пришедшие в нерабочее время, обрабатываются в следующий рабочий период от 15 до 120 минут с начала рабочего дня.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 113,
+        "text": "Заказы не обрабатываются в выходные и праздничные (установленные правительством РФ) дни.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 114,
+        "text": "2. После оформления заказа, его стоимость считается менеджером интернет магазина  и сообщается по указанному клиентом  номеру телефона.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 115,
+        "text": "3. Варианты оплаты заказа:",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 116,
+        "text": "• Наличными или банковской картой при получении заказа в пункте выдачи транспортной компании;",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 117,
+        "text": "• Банковской картой на сайте;",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 118,
+        "text": "• Наличными или банковской картой в магазине при получении, если выбран способ доставки «самовывоз из магазина Принто»",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 119,
+        "text": "в г. Киров на Сельскохозяйственном проезде, 7;",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 120,
+        "text": "• Наличными, если выбран способ доставки курьером по г. Киров.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 121,
+        "text": "4. Самовывоз из магазина Принто в г. Киров на Сельскохозяйственном проезде, 7",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 122,
+        "text": "• При наличии товара в магазине, товар резервируется в день заказа, срок резерва 3 дня.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 123,
+        "text": "После этого заказ считается отмененным.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 124,
+        "text": "• В случае нехватки товара в магазине, срок поставки сообщит оператор при подтверждении заказа (обычно от 1 до 10 дней в зависимости от загруженности производства).",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 125,
+        "text": "5. Доставка товара по г. Кирову",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 126,
+        "text": "• Стоимость доставки при заказе до 500 рублей - 200 рублей.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 127,
+        "text": "• При заказе от 500 рублей доставка по г. Кирову осуществляется бесплатно.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 128,
+        "text": "• Доставка осуществляется до подъезда покупателя, товар не заносится в квартиру.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 129,
+        "text": "• Заказ будет доставлен в согласованный с клиентом интервал времени",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 130,
+        "text": "6. Доставка до транспортной компании осуществляется бесплатно при сумме заказа более 900 руб.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 131,
+        "text": "При заказе менее 900 руб. стоимость доставки до ТК составляет 200 руб.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 132,
+        "text": "• Доставка на склады транспортной компании осуществляется на следующий день с момента подтверждения заказа;",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 133,
+        "text": "• Оплата доставки осуществляется в момент получения заказа в пункте выдачи транспортной компании.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 134,
+        "text": "7. Доставка в регионы осуществляется транспортной компанией: «Boxberry»",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 135,
+        "text": "Стоимость зависит от веса товара, его объема, расстояния до пункта назначения, внутренних расценок транспортных компаний.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 136,
+        "text": "Предварительно оговаривается с заказчиком менеджером интернет-магазина .",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 137,
+        "text": "• Внимание!",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 138,
+        "text": "Доставка заказов в отдаленные районы (Дальний Восток, Сибирь) осуществляется по предоплате.",
+        "page_url": "https://www.printo.kirov.ru/page/delivery"
+      },
+      {
+        "id": 139,
+        "text": "Адрес производства:",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 140,
+        "text": "Режим работы:",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 141,
+        "text": "Оптово-розничные фирменные магазины",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 142,
+        "text": "Полный ассортимент",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 143,
+        "text": "Москва, Эко Базар, фермерский рынок на Калужском шоссе 2, оптово-розничная точка",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 144,
+        "text": "г. Москва, Калужское шоссе, 2, стр. 1Б.",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 145,
+        "text": "Режим работы: Пн-Вс\t09:00–17:00 Тел: +7-910-407-05-23 E-mail: mcity@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 146,
+        "text": "Россия, Кировская обл., г. Киров",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 147,
+        "text": "Фирменный магазин, оптовая выписка товара. г. Киров, Сельскохозяйственный проезд, 7, оптово-розничный магазин",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 148,
+        "text": "Режим работы: Пн-Пт 08:00-17:00 Тел: 88003021293",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 149,
+        "text": "Россия, Кировская обл., г. Киров, Фермерский рынок",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 150,
+        "text": "г. Киров, ул. Екатерины Кочкиной 3б (центральный вход от Кочуровского парка).",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 151,
+        "text": "Режим работы: Пн: 12:00-20:00 Вт-Вс 08:00-20:00 Тел: +7 922 965 5394",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 152,
+        "text": "Россия, Кировская обл., ул. Лепсе, 61",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 153,
+        "text": "Отдел ПРИНТО в магазине \"Фермерское ассорти\".",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 154,
+        "text": "Режим работы: Пн-Вс 09:00-19:00",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 155,
+        "text": "г. Ижевск, Фермерский рынок Славянский базар, оптово-розничный магазин",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 156,
+        "text": "г. Ижевск, ул. Коммунаров, 313",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 157,
+        "text": "Режим работы: Пн-Сб\t09:00-20:00 Вс\t09:00-19:00 Тел: +7 922 965 5394 E-mail: sales@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 158,
+        "text": "Отдел продаж в г.Киров и\n                    область",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 159,
+        "text": "Телефоны:",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 160,
+        "text": "+7 8332 777- 586",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 161,
+        "text": "+7-922-927-09-82 ; opt@zbalans.ru; руководитель отдела продаж, Евгения Сергеевна Гусева",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 162,
+        "text": "E-mail:",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 163,
+        "text": "federal@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 164,
+        "text": "opt@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 165,
+        "text": "city@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 166,
+        "text": "contract@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 167,
+        "text": "Отдел продаж в регионах РФ",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 168,
+        "text": "+7 922-965-65-20 руководитель отдела региональных продаж Бердников Михаил Владимирович",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 169,
+        "text": "office@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 170,
+        "text": "+7 922-914-45-64 менеджер Анна Жгулева   manager3@zbalans.ruu",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 171,
+        "text": "+7 922-955-21-99  менеджер Антон Шабалин  manager@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 172,
+        "text": "+7 922-963-88-30  менеджер Марина Крутихина  office2@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 173,
+        "text": "+7-922-965-53-94 менеджер Мищихина Екатерина  sales@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 174,
+        "text": "+7-922-925-97-71 менеджер Плотникова Светлана  manager2@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 175,
+        "text": "+7-922-925-89-97 менеджер ВЭД Анастасия Метелева  exp@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 176,
+        "text": "office@zbalans.ru, sales@zbalans.ru, exp@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 177,
+        "text": "Отдел маркетинга и рекламы",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 178,
+        "text": "+7-922-937-62-90",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 179,
+        "text": "reklama@zbalans.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 180,
+        "text": "Отдел снабжения",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 181,
+        "text": "8 800-302-12-93 - отдел снабжения (упаковка, сырье)",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 182,
+        "text": "+7(8332)78-16-14 главный инженер",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 183,
+        "text": "snab@zbalans.ru - сырье, упаковка; mech@zbalans.ru - оборудование",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 184,
+        "text": "Отдел кадров",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 185,
+        "text": "8-922-969-49-96",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      },
+      {
+        "id": 186,
+        "text": "hrm@printotm.ru",
+        "page_url": "https://www.printo.kirov.ru/contacts"
+      }
+    ],
+    "phones": [
+      "+78003021293",
+      "+78332777586",
+      "+78332781614",
+      "+79104070523",
+      "+79229144564",
+      "+79229258997",
+      "+79229259771",
+      "+79229270982",
+      "+79229376290",
+      "+79229552199",
+      "+79229638830",
+      "+79229655394",
+      "+79229656520",
+      "+79229694996"
+    ],
+    "emails": [
+      "city@zbalans.ru",
+      "contract@zbalans.ru",
+      "exp@zbalans.ru",
+      "federal@zbalans.ru",
+      "hrm@printotm.ru",
+      "manager2@zbalans.ru",
+      "manager3@zbalans.ruu",
+      "manager@zbalans.ru",
+      "mcity@zbalans.ru",
+      "mech@zbalans.ru",
+      "office2@zbalans.ru",
+      "office@zbalans.ru",
+      "opt@zbalans.ru",
+      "reklama@zbalans.ru",
+      "sales@zbalans.ru",
+      "snab@zbalans.ru"
+    ],
+    "inn": null
+  }
+}

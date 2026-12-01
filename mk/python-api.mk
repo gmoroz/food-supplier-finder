@@ -57,17 +57,17 @@ python-api-test-db-down: ## Удалить тестовый Postgres вмест�
 	bash "$(CURDIR)/scripts/remove_empty_compose_network.sh" "$(PROJECT_NAME)-python-api-$(PROJECT_TREE_ID)"
 
 python-api-format: ## Отформатировать backend
-	$(PYTHON_API_UV) ruff check --fix src tests scripts
-	$(PYTHON_API_UV) ruff format src tests scripts
+	$(PYTHON_API_UV) ruff check --fix src tests scripts eval
+	$(PYTHON_API_UV) ruff format src tests scripts eval
 
 # Шапки import повторяются по необходимости: jscpd пропускает их, тело кода остаётся в поиске.
 PYTHON_API_JSCPD_IGNORE := (?m)^[ \t]*(from[ \t]+[\w.]+[ \t]+)?import[ \t]+(\([^)]*\)|[^\n]*)
 
 python-api-lint: python-api-dockerfile-lint ## Статические проверки backend
 	uv --directory $(PYTHON_API_DIR) lock --check
-	$(PYTHON_API_UV) ruff check src tests scripts
-	$(PYTHON_API_UV) ruff format --check src tests scripts
-	$(PYTHON_API_UV) mypy src tests
+	$(PYTHON_API_UV) ruff check src tests scripts eval
+	$(PYTHON_API_UV) ruff format --check src tests scripts eval
+	$(PYTHON_API_UV) mypy src tests eval
 	$(PYTHON_API_UV) vulture
 	$(PYTHON_API_UV) lint-imports
 	$(PYTHON_API_UV) deptry src
@@ -78,6 +78,15 @@ python-api-lint: python-api-dockerfile-lint ## Статические прове
 python-api-dockerfile-lint: ## Проверить Dockerfile backend
 	docker run --rm -v "$(CURDIR)/$(PYTHON_API_DIR):/work:ro" "$(PYTHON_API_HADOLINT_IMAGE)" \
 		/bin/hadolint --no-color /work/Dockerfile
+
+SPLIT ?= dev
+REPEATS ?= 1
+
+eval-extraction: ## Измерить качество извлечения по разметке
+	$(PYTHON_API_UV) python -m eval.runner --split "$(SPLIT)" --repeats "$(REPEATS)"
+
+eval-collect: ## Собрать корпус сайтов для оценки извлечения
+	$(PYTHON_API_UV) python -m eval.collect $(if $(filter 1,$(RESPLIT)),--resplit,)
 
 python-api-test-unit: ## Unit-тесты backend без Postgres (не входит в full-check)
 	$(PYTHON_API_TEST) -m pytest --no-cov tests/unit

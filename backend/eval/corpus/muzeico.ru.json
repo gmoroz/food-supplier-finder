@@ -1,0 +1,1798 @@
+{
+  "category": "кофе в зёрнах",
+  "region": "Москва",
+  "site": {
+    "domain": "muzeico.ru",
+    "site_url": "https://muzeico.ru/",
+    "source_url": "https://muzeico.ru/kofe-dlya-restorana",
+    "title": "Кофе для ресторанов: купить итальянский кофе оптом | Muzei",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "+7 (495) 150 56 60 Заказать звонок",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 2,
+        "text": "Кофе, чай, сиропы, оборудование для HoReCa и Розницы",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 3,
+        "text": "Режим работы ПН-ПТ 9-18",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 4,
+        "text": "0",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 5,
+        "text": "Каталог",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 6,
+        "text": "Бренды",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 7,
+        "text": "Bristot",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 8,
+        "text": "Breda",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 9,
+        "text": "Тип",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 10,
+        "text": "Зерновой",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 11,
+        "text": "Капсулы",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 12,
+        "text": "Молотый",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 13,
+        "text": "Чалды",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 14,
+        "text": "Фасовка",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 15,
+        "text": "50-250г",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 16,
+        "text": "251-500г",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 17,
+        "text": "1000 г",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 18,
+        "text": "Belvedere",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 19,
+        "text": "Florance",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 20,
+        "text": "Листовой",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 21,
+        "text": "Пакетики",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 22,
+        "text": "Пирамидки",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 23,
+        "text": "Подарочный",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 24,
+        "text": "40-100г",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 25,
+        "text": "200г",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 26,
+        "text": "500г",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 27,
+        "text": "Вид",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 28,
+        "text": "Белый",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 29,
+        "text": "Добавки к чаю",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 30,
+        "text": "Зелёный",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 31,
+        "text": "Зелёный с добавками",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 32,
+        "text": "Матча",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 33,
+        "text": "Пуэр",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 34,
+        "text": "Ройбуш",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 35,
+        "text": "Тизаны",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 36,
+        "text": "Улун / бирюзовый",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 37,
+        "text": "Фруктовый",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 38,
+        "text": "Цветочно-травяной",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 39,
+        "text": "Чайные напитки",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 40,
+        "text": "Чёрный",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 41,
+        "text": "Чёрный с добавками",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 42,
+        "text": "Вкусы",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 43,
+        "text": "Алкогольный",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 44,
+        "text": "Десертный",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 45,
+        "text": "Ореховый",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 46,
+        "text": "Травы и специи",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 47,
+        "text": "Цветочный",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 48,
+        "text": "Ягодный",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 49,
+        "text": "Объём",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 50,
+        "text": "0,7 л",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 51,
+        "text": "1 л",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 52,
+        "text": "Посуда и аксессуары",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 53,
+        "text": "Кофейная посуда",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 54,
+        "text": "Мерч",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 55,
+        "text": "Аксессуары бариста",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 56,
+        "text": "Оборудование",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 57,
+        "text": "Эспрессо кофемашины",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 58,
+        "text": "Автоматические кофемашины",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 59,
+        "text": "Кофемолки",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 60,
+        "text": "Прочее",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 61,
+        "text": "Сахар",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 62,
+        "text": "Шоколад",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 63,
+        "text": "Кофе",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 64,
+        "text": "Чай",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 65,
+        "text": "Сиропы",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 66,
+        "text": "Кофе для ресторанов",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 67,
+        "text": "Компания Музей — поставщик премиального итальянского кофе для ресторанов высокого класса, эксклюзивный партнер одной из лидирующих итальянских фабрик - Procaffé S.p.A. Более 15 лет обеспечиваем стабильные поставки кофе для ресторанов брендов Bristot и Breda по всей России с индивидуальным подходом к каждому заведению.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 68,
+        "text": "Получите выгодное предложение на поставки кофе для Вашего бизнеса!",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 69,
+        "text": "Подберем оптимальный кофе под концепцию Вашего ресторана.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 70,
+        "text": "Рассчитаем объемы и предложим выгодные условия сотрудничества для Вашего бизнеса.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 71,
+        "text": "Website Fax Middle name Company site",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 72,
+        "text": "Имя",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 73,
+        "text": "Телефон",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 74,
+        "text": "E-mail",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 75,
+        "text": "Отправить",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 76,
+        "text": "Почему рестораны выбирают наш кофе",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 77,
+        "text": "Премиальный кофе в зернах для ресторанов Оригинальный кофе в зернах Bristot и Breda — безупречный вкус для завершения изысканной трапезы в Вашем ресторане.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 78,
+        "text": "Премиальный кофе в зернах для ресторанов",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 79,
+        "text": "Оригинальный кофе в зернах Bristot и Breda — безупречный вкус для завершения изысканной трапезы в Вашем ресторане.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 80,
+        "text": "Стабильные поставки кофе для ресторанов Гарантируем постоянное наличие кофе для ресторанов с высокой проходимостью.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 81,
+        "text": "Стабильные поставки кофе для ресторанов",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 82,
+        "text": "Гарантируем постоянное наличие кофе для ресторанов с высокой проходимостью.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 83,
+        "text": "Гибкие условия сотрудничества Заказ — от 1 Кг. Бесплатная доставка по Москве от 10 000 ₽. Для наших партнеров доступна отсрочка платежа и индивидуальные условия предоплаты.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 84,
+        "text": "Гибкие условия сотрудничества",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 85,
+        "text": "Заказ — от 1 Кг.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 86,
+        "text": "Бесплатная доставка по Москве от 10 000 ₽.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 87,
+        "text": "Для наших партнеров доступна отсрочка платежа и индивидуальные условия предоплаты.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 88,
+        "text": "Логистика по всей России Работаем через сеть из 70+ дистрибьюторов. Доставка в любой регион России с соблюдением сроков и температурного режима.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 89,
+        "text": "Логистика по всей России",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 90,
+        "text": "Работаем через сеть из 70+ дистрибьюторов.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 91,
+        "text": "Доставка в любой регион России с соблюдением сроков и температурного режима.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 92,
+        "text": "Интеграция в ресторанное меню Помогаем создать кофейную карту, которая дополнит концепцию заведения. Подбираем сорта под разные блюда и время дня.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 93,
+        "text": "Интеграция в ресторанное меню",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 94,
+        "text": "Помогаем создать кофейную карту, которая дополнит концепцию заведения.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 95,
+        "text": "Подбираем сорта под разные блюда и время дня.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 96,
+        "text": "Контроль качества каждой партии Каждая поставка кофе проходит входной контроль. Гарантируем стабильный вкус и свежесть зерна для Ваших гостей.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 97,
+        "text": "Контроль качества каждой партии",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 98,
+        "text": "Каждая поставка кофе проходит входной контроль.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 99,
+        "text": "Гарантируем стабильный вкус и свежесть зерна для Ваших гостей.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 100,
+        "text": "Актуальные цены на кофе для ресторанов",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 101,
+        "text": "Получите актуальный прайс с ценами на весь ассортимент.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 102,
+        "text": "Получить!",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 103,
+        "text": "Поставки кофе и сопутствующие услуги",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 104,
+        "text": "Кофе для кофейни Специализированные поставки итальянского кофе для кофеен. Полный ассортимент зернового и молотого кофе с быстрой доставкой. Узнать больше >",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 105,
+        "text": "Кофе для кофейни Узнать больше >",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 106,
+        "text": "Специализированные поставки итальянского кофе для кофеен.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 107,
+        "text": "Полный ассортимент зернового и молотого кофе с быстрой доставкой.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 108,
+        "text": "Кофе для офиса Корпоративные поставки кофе для офисов и коммерческих объектов. Документооборот для юридических лиц и отсрочки платежей. Узнать больше >",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 109,
+        "text": "Кофе для офиса Узнать больше >",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 110,
+        "text": "Корпоративные поставки кофе для офисов и коммерческих объектов.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 111,
+        "text": "Документооборот для юридических лиц и отсрочки платежей.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 112,
+        "text": "Поставки кофе Регулярные поставки итальянского кофе по всей России. Логистическая сеть из 70+ дистрибьюторов обеспечивает быструю доставку. Узнать больше >",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 113,
+        "text": "Поставки кофе Узнать больше >",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 114,
+        "text": "Регулярные поставки итальянского кофе по всей России.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 115,
+        "text": "Логистическая сеть из 70+ дистрибьюторов обеспечивает быструю доставку.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 116,
+        "text": "Кофе оптом Оптовые поставки кофе для HoReCa. Бесплатная доставка по Москве при заказе от 10 000 ₽. Условия оплаты и объёмов подбираем индивидуально. Узнать больше >",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 117,
+        "text": "Кофе оптом Узнать больше >",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 118,
+        "text": "Оптовые поставки кофе для HoReCa.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 119,
+        "text": "Бесплатная доставка по Москве при заказе от 10 000 ₽.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 120,
+        "text": "Условия оплаты и объёмов подбираем индивидуально.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 121,
+        "text": "Как выбрать лучший кофе для вашего ресторана",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 122,
+        "text": "Выбор правильного кофе для ресторанов требует понимания специфики заведения и предпочтений гостей.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 123,
+        "text": "Это не просто закупка продукта, а создание завершающего аккорда изысканного ужина.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 124,
+        "text": "Премиальные рестораны нуждаются в стабильном качестве кофе, которое обеспечивают проверенные итальянские бренды.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 125,
+        "text": "Кофе для баров и ресторанов должен соответствовать высоким стандартам HoReCa-сегмента.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 126,
+        "text": "Важными факторами становятся стабильность вкусового профиля, скорость приготовления и презентабельность подачи.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 127,
+        "text": "Профессиональный кофе в зернах для ресторанов требует правильного хранения и своевременных поставок.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 128,
+        "text": "Итальянские бренды Bristot и Breda зарекомендовали себя как надежные поставщики премиум-класса.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 129,
+        "text": "Эти марки предлагают сбалансированные купажи, которые раскрывают богатый вкус и стойкий аромат.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 130,
+        "text": "Каждая партия кофе проходит строгий контроль качества, что гарантирует стабильность характеристик продукта.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 131,
+        "text": "Современные рестораны предпочитают работать с поставщиками, которые предлагают комплексный сервис.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 132,
+        "text": "Помимо качественного кофе, важны регулярные поставки, обучение персонала и техническая поддержка оборудования.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 133,
+        "text": "Профессиональный подход к кофе-сервису повышает общий уровень заведения и удовлетворенность гостей.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 134,
+        "text": "Подобрать кофе",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 135,
+        "text": "Вам понравится работать с нами, потому что мы:",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 136,
+        "text": "Более 15 лет оснащаем заведения б/а напитками",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 137,
+        "text": "Эксклюзивные представители премиум-брендов в России — только шедевры в вашем меню!",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 138,
+        "text": "Предлагаем комплексные решения для бизнеса",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 139,
+        "text": "Поддерживаем высокий уровень сервиса",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 140,
+        "text": "Предоставляем в пользование и технически обслуживаем кофейное оборудование",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 141,
+        "text": "Известны за креативный клиентоориентированный подход",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 142,
+        "text": "Начните сотрудничество с надежным поставщиком кофе для ресторанов",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 143,
+        "text": "Более 15 лет помогаем ресторанам повышать качество кофе-сервиса и удовлетворенность гостей.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 144,
+        "text": "Попробуйте качество нашего итальянского кофе — запросите образцы и получите персональное коммерческое предложение уже сегодня.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 145,
+        "text": "Город",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 146,
+        "text": "Заказать звонок",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 147,
+        "text": "Интернет-магазин",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 148,
+        "text": "Информация",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 149,
+        "text": "О компании",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 150,
+        "text": "Кофемашины и сервис",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 151,
+        "text": "Академия",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 152,
+        "text": "Доставка и оплата",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 153,
+        "text": "Контакты",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 154,
+        "text": "Реквизиты",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 155,
+        "text": "+7 (495) 150 56 60",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 156,
+        "text": "info@muzeico.ru",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 157,
+        "text": "г. Москва, м.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 158,
+        "text": "Кропоткинская, Гоголевский бульвар, дом 17, этаж 3, офис 316",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 159,
+        "text": "Режим работы: ПН - ПТ, 9:00 - 18:00",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 160,
+        "text": "Политика конфиденциальности Публичная оферта Согласие на обработку персональных данных Файлы cookie",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 161,
+        "text": "2026 © MUZEI Все права защищены",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 162,
+        "text": "ИП Богданова Н.В. · ИНН 500105560395 · ОГРНИП 317774600160248",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 163,
+        "text": "×",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 164,
+        "text": "Заказать обратный звонок",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 165,
+        "text": "Оставьте контакты — менеджер свяжется с вами в рабочее время.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 166,
+        "text": "Заявка на товар",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 167,
+        "text": "Оставить заявку",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 168,
+        "text": "Я даю согласие на обработку персональных данных согласно Политике обработки персональных данных",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 169,
+        "text": "Комментарий",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 170,
+        "text": "Отправить заявку",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 171,
+        "text": "Сайт сохраняет cookie, без которых не работают корзина и формы.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 172,
+        "text": "Яндекс Метрика включается только после кнопки «Принять».",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 173,
+        "text": "Подробнее о cookie",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 174,
+        "text": "Принять Отклонить",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 175,
+        "text": "0 ₽ 0",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 176,
+        "text": "Корзина",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 177,
+        "text": "Перейти в каталог",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 178,
+        "text": "Здесь пока ничего нет",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 179,
+        "text": "Добавьте товары из каталога, чтобы оформить заказ.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 180,
+        "text": "Оформить заказ Продолжить выбор",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 181,
+        "text": "Итого 0 ₽",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 182,
+        "text": "Оформление заказа",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 183,
+        "text": "Покупатель",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 184,
+        "text": "Физическое лицо Юридическое лицо",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 185,
+        "text": "ФИО",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 186,
+        "text": "Почта",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 187,
+        "text": "ИНН",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 188,
+        "text": "Название компании",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 189,
+        "text": "Доставка",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 190,
+        "text": "Пункт выдачи СДЭК Самостоятельный забор в ПВЗ Курьерская доставка СДЭК До двери по адресу в городе",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 191,
+        "text": "Тариф СДЭК Выберите город, чтобы рассчитать тарифы",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 192,
+        "text": "ПВЗ СДЭК",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 193,
+        "text": "Пункт выдачи не выбран",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 194,
+        "text": "Выбрать на карте Выберите город и тариф",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 195,
+        "text": "Адрес доставки",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 196,
+        "text": "Комментарий к заказу",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 197,
+        "text": "Я даю согласие на обработку персональных данных согласно Политике обработки персональных данных , принимаю условия публичной оферты .",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 198,
+        "text": "Оборудование оформляется под заказ, без оплаты.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 199,
+        "text": "Менеджер свяжется с вами, чтобы уточнить детали.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 200,
+        "text": "Оплата",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 201,
+        "text": "Оплата картой или наличными при получении Кредитной картой, ЮMoney или телефоном через ЮKassa",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 202,
+        "text": "Безналичная оплата Единственный способ для юридического лица",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 203,
+        "text": "Пока пусто — добавьте товары, чтобы оформить заказ.",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 204,
+        "text": "Товары —",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 205,
+        "text": "Доставка —",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 206,
+        "text": "Итого —",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 207,
+        "text": "Закрыть",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 208,
+        "text": "Спасибо",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 209,
+        "text": "Заказ принят",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 210,
+        "text": "Выберите пункт выдачи СДЭК",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 211,
+        "text": "Выбрать этот пункт",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 212,
+        "text": "Нажмите на пункт на карте или в списке",
+        "page_url": "https://muzeico.ru/kofe-dlya-restorana"
+      },
+      {
+        "id": 213,
+        "text": "Кофе, чай, сиропы, оборудование для HoReCa и розницы",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 214,
+        "text": "Мы эксклюзивный импортер и дистрибьютор премиального итальянского кофе всемирно известных брендов Bristot, Breda от Procaffe' S.p.A.; французских сиропов Mathieu Teisseire, а также производитель собственных чайных марок Belvedere и Florance с авторским подходом.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 215,
+        "text": "Располагаем своей собственной технической службой, которая проводит монтаж, ремонт, техническую поддержку, сервисное обслуживание, а также продажу и аренду кофейного оборудования.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 216,
+        "text": "Мы также создали Академию «Музей» и регулярно проводим мастер-классы для профессионалов с обучением барному делу, искусству бариста или приготовлению чая.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 217,
+        "text": "Компания Музей — поставщик кофе, чая, сиропов и кофейного оборудования для заведений общественного питания и розницы.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 218,
+        "text": "Категории продуктов",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 219,
+        "text": "Услуги",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 220,
+        "text": "Техническая поддержка",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 221,
+        "text": "Установка, настройка, пусконаладка, обслуживание и ремонт кофемашин и кофейного оборудования",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 222,
+        "text": "Техника безопасности и обучение персонала работе с оборудованием",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 223,
+        "text": "Аренда оборудования",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 224,
+        "text": "Профессиональное кофейное и чайное оборудование в аренду",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 225,
+        "text": "Полный комплекс услуг",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 226,
+        "text": "Обслуживание и ремонт кофемашин",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 227,
+        "text": "Обучение персонала",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 228,
+        "text": "Разработка карт напитков",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 229,
+        "text": "Проработка коктейльных, кофейных и чайных карт",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 230,
+        "text": "Разработка сезонных меню",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 231,
+        "text": "Выездные дегустации",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 232,
+        "text": "Оптимизация затратной части напитков",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 233,
+        "text": "Образовательная платформа для персонала HORECA",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 234,
+        "text": "Повышение квалификации официантов, барменов и бариста",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 235,
+        "text": "Уроки теории и практические мастер-классы по барному делу",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 236,
+        "text": "Наши бренды",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 237,
+        "text": "Все бренды ›",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 238,
+        "text": "Мы предлагаем продукты, вкусы и опыт от признанных мировых брендов до уникальных авторских продуктов, чтобы люди могли наслаждаться ими каждый день, будь то в любимом ресторане или у себя дома.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 239,
+        "text": "Bristot ›",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 240,
+        "text": "100 лет традиций и страсти к кофе.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 241,
+        "text": "Эксклюзивные смеси Bristot представлены в лучших заведениях HoReCa более, чем в 65 странах мира.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 242,
+        "text": "Belvedere ›",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 243,
+        "text": "Высокая культура чаепития.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 244,
+        "text": "Мы создали красивые и полезные чаи, фруктовые и травяные сборы, чтобы вы могли наслаждаться жизнью и наполниться красотой во всех ее проявлениях.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 245,
+        "text": "Mathieu Teisseire ›",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 246,
+        "text": "Бренд сиропов и пюре № 1 во Франции.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 247,
+        "text": "Уже 300 лет сиропы Mathieu Teisseire обогащают вкус освежающих холодных напитков, кофе, чая и коктейлей более, чем в 60 странах мира.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 248,
+        "text": "Breda ›",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 249,
+        "text": "Кофе Breda создан профессионалами кофейной культуры, один из самых популярных и востребованных брендов на Севере Италии.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 250,
+        "text": "Представлен в более, чем 35 странах по всему миру.",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 251,
+        "text": "Наши преимущества",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 252,
+        "text": "Более 13 лет на рынке",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 253,
+        "text": "Эксклюзивный дистрибьютор",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 254,
+        "text": "Премиум-бренды",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 255,
+        "text": "Бесплатная доставка по Москве и РФ от 5 000 ₽",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 256,
+        "text": "Высокий уровень сервиса",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 257,
+        "text": "Комплексные решения для бизнеса",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 258,
+        "text": "Закажите дегустацию для вашего заведения",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 259,
+        "text": "Это совершенно бесплатно",
+        "page_url": "https://muzeico.ru/"
+      },
+      {
+        "id": 260,
+        "text": "О компании «Музей»",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 261,
+        "text": "Компания Музей – поставщик кофе, чая, сиропов, оборудования, посуды и аксессуаров для заведений общественного питания и розницы.",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 262,
+        "text": "Мы эксклюзивный импортер и дистрибьютор",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 263,
+        "text": "премиального итальянского кофе всемирно известных брендов Bristot, Breda от Procaffe' S.p.A.;",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 264,
+        "text": "французских сиропов и пюре Mathieu Teisseire,",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 265,
+        "text": "а также производитель собственных чайных линеек Belvedere и Florance с авторским подходом.",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 266,
+        "text": "Мы тщательно отбираем производителей и представляем только тех, в продукции которых абсолютно уверены.",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 267,
+        "text": "Каждая позиция нашей премиальной коллекции представлена в ассортименте исходя из многолетнего опыта специалистов в профильных категориях продуктов.",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 268,
+        "text": "Наш ключевой канал более 15 лет – HoReCa",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 269,
+        "text": "Мы не просто обеспечиваем рестораны и заведения общественного питания.",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 270,
+        "text": "Мы формируем атмосферу от аромата напитков до эксклюзивных решений в элементах, которые мы готовы предложить по индивидуальному проекту.",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 271,
+        "text": "Работаем в рознице",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 272,
+        "text": "В рознице мы представлены в сетевых магазинах, интернет-магазинах и на маркетплейсах.",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 273,
+        "text": "Мы предлагаем продукты, вкусы и опыт от признанных мировых брендов до уникальных авторских продуктов, чтобы потребители могли наслаждаться ими каждый день в том числе у себя дома.",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 274,
+        "text": "Располагаем своей собственной технической службой",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 275,
+        "text": "которая проводит монтаж, ремонт, техническую поддержку, сервисное обслуживание, а также продажу и аренду кофейного оборудования.",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 276,
+        "text": "Проводим повышение квалификации персонала в Академии «МУЗЕЙ»",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 277,
+        "text": "Берем на себя техническое обслуживание кофейного оборудования",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 278,
+        "text": "Как ваши партнеры мы гарантируем поддерживать:",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 279,
+        "text": "1 Ценностное превосходство карты напитков",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 280,
+        "text": "Ценностное превосходство карты напитков",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 281,
+        "text": "2 Надежное функционирование зоны приготовления",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 282,
+        "text": "Надежное функционирование зоны приготовления",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 283,
+        "text": "3 Стильную подачу чайно-кофейных произведений и барного меню",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 284,
+        "text": "Стильную подачу чайно-кофейных произведений и барного меню",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 285,
+        "text": "4 Неповторимый гастрономический акцент в атмосфере, основанный на топовых вкусах со всего мира",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 286,
+        "text": "Неповторимый гастрономический акцент в атмосфере, основанный на топовых вкусах со всего мира",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 287,
+        "text": "5 Отточенный сервис и постоянных посетителей!",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 288,
+        "text": "Отточенный сервис и постоянных посетителей!",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 289,
+        "text": "Наши продукты также можно купить на маркетплейсах:",
+        "page_url": "https://muzeico.ru/about"
+      },
+      {
+        "id": 290,
+        "text": "Оплата и доставка",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 291,
+        "text": "Выберите удобный для вас способ оплаты и доставки.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 292,
+        "text": "Оплата Доставка",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 293,
+        "text": "Все заказы, оформленные на нашем сайте, комплектуются и отгружаются строго на условиях предварительной регистрации.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 294,
+        "text": "Заказы юридическим лицам отгружаются после выставления счета нашим менеджером и оплаты счета.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 295,
+        "text": "Заказ вы можете оплатить следующими способами:",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 296,
+        "text": "Оплата картой онлайн",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 297,
+        "text": "Оплата картой или наличными при получении (в ПВЗ или курьером СДЭК)",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 298,
+        "text": "Оплата счета, выставленного на юр.лицо",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 299,
+        "text": "К оплате принимаются платежные карты: VISA, Mastercard, МИР.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 300,
+        "text": "Карты только 3D-Secure.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 301,
+        "text": "Для оплаты товара банковской картой при оформлении заказа в интернет-магазине выберите способ оплаты: банковской картой",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 302,
+        "text": "При оплате заказа банковской картой, обработка платежа происходит на странице платежного провайдера Сбербанк, где Вам необходимо ввести данные Вашей банковской карты:",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 303,
+        "text": "Номер карты",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 304,
+        "text": "Срок действия",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 305,
+        "text": "CVC2/CVV2 код (3 цифры на оборотной стороне карты)",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 306,
+        "text": "Оплата заказа происходит при оформлении заказа на сайте в корзине — банковской картой.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 307,
+        "text": "Для юридических лиц — по выставленному счету.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 308,
+        "text": "Счет будет выслан на указанный e-mail после обработки заказа оператором.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 309,
+        "text": "Вместе с заказом юр. лицам будут предоставлены закрывающие документы для бухгалтерии (оригинал счета на оплату, счет-фактура/УПД, накладная).",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 310,
+        "text": "Заказы, оформленные на нашем сайте, мы отправляем в течение 3-х рабочих дней.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 311,
+        "text": "Стоимость и сроки доставки зависят от города, объема покупки и выбранного способа доставки.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 312,
+        "text": "Варианты доставки:",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 313,
+        "text": "курьером СДЭК до пункта выдачи заказа (ПВЗ)",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 314,
+        "text": "курьером СДЭК до двери",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 315,
+        "text": "транспортной компанией (для юр.лиц)",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 316,
+        "text": "Стоимость доставки",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 317,
+        "text": "Розничные заказы по Санкт-Петербургу, Москве и по России, в города Сибири и Дальнего Востока доставляем курьером СДЭК согласно действующим тарифам:",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 318,
+        "text": "до ПВЗ от 290 руб.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 319,
+        "text": "курьером до двери от 580 руб.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 320,
+        "text": "бесплатная доставка по РФ от 10 000 руб.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 321,
+        "text": "Оптовым клиентам заказы по России доставляем курьером СДЭК или транспортной компанией, действующей в вашем регионе:",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 322,
+        "text": "по тарифам курьера транспортной компании от 290 рублей в зависимости от выбранного способа доставки, удаленности населенного пункта и адреса доставки.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 323,
+        "text": "Индивидуальный предприниматель Богданова Наталья Владимировна (ИП Богданова Н.В.)",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 324,
+        "text": "ИНН 500105560395",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 325,
+        "text": "ОГРНИП 317774600160248 от 03.04.2017 г.",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 326,
+        "text": "Юридический адрес: 119607, Россия, г. Москва, ул. Удальцова, д. 89, кв. 40",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 327,
+        "text": "Почтовый адрес: 119607, Россия, г. Москва, ул. Удальцова, д. 89, кв. 40 Тел.: +7 (495) 150-56-60 .",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 328,
+        "text": "АО «Газпромбанк» г. Москва Расчетный счет №40802810700000039324 Корреспондентский счет №30101810200000000823 БИК 044525823 Местонахождение банка: 117420, г. Москва, ул. Наметкина, дом 16, корпус 1",
+        "page_url": "https://muzeico.ru/delivery"
+      },
+      {
+        "id": 329,
+        "text": "Справочная служба +7 (495) 150-56-60",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 330,
+        "text": "Контакты +7 (915) 050-56-60",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 331,
+        "text": "Email info@muzeico.ru",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 332,
+        "text": "Москва",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 333,
+        "text": "✦ Главный офис",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 334,
+        "text": "м.",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 335,
+        "text": "Пн - Пт: 9.00 - 18.00 Сб - Вс: выходные",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 336,
+        "text": "+7 (495) 150-56-60",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 337,
+        "text": "Санкт-Петербург",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 338,
+        "text": "Нарвская, ул. Курляндская, дом 49",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 339,
+        "text": "+7 (812) 622-16-38",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 340,
+        "text": "+7 (921) 638-16-38",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 341,
+        "text": "+7 (921) 638-70-00",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 342,
+        "text": "Ростов-на-Дону",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 343,
+        "text": "Халтуринский переулок, д. 61/22",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 344,
+        "text": "+7 (928) 133-54-34",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 345,
+        "text": "Омск",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 346,
+        "text": "Проспект Карла Маркса, д. 18/2",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 347,
+        "text": "+7 (960) 998-02-32",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 348,
+        "text": "Оренбург",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 349,
+        "text": "Переулок Саратовский, д. 5, оф. 102",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 350,
+        "text": "+7 (987) 871-45-33",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 351,
+        "text": "+7 (961) 902-25-09",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 352,
+        "text": "Челябинск",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 353,
+        "text": "Свердловский проспект, д. 78",
+        "page_url": "https://muzeico.ru/contacts"
+      },
+      {
+        "id": 354,
+        "text": "+7 (900) 020-20-11",
+        "page_url": "https://muzeico.ru/contacts"
+      }
+    ],
+    "phones": [
+      "+74951505660",
+      "+78126221638",
+      "+79000202011",
+      "+79150505660",
+      "+79216381638",
+      "+79216387000",
+      "+79281335434",
+      "+79609980232",
+      "+79619022509",
+      "+79878714533"
+    ],
+    "emails": [
+      "info@muzeico.ru"
+    ],
+    "inn": "500105560395"
+  }
+}

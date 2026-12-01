@@ -185,6 +185,38 @@ async def test_loader_unreachable_site_keeps_network_cause(monkeypatch: pytest.M
     assert isinstance(failure.value.__cause__, httpx.ConnectError)
 
 
+async def test_loader_dropped_connection_retries_then_site_fails(monkeypatch: pytest.MonkeyPatch) -> None:
+    attempts = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal attempts
+        attempts += 1
+        raise httpx.RemoteProtocolError("Server disconnected without sending a response", request=request)
+
+    monkeypatch.setattr("app.services.collection.pages.loader.PAGE_RETRY_DELAY_SECONDS", 0)
+    candidate = Candidate(url="https://supplier.ru/", domain="supplier.ru", title="", origin=CandidateOrigin.YANDEX)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        with pytest.raises(SiteFailedError) as failure:
+            await HttpSiteLoader(client).load(candidate)
+    assert attempts == PAGE_RETRIES
+    assert isinstance(failure.value.__cause__, httpx.RemoteProtocolError)
+
+
+async def test_loader_non_ascii_cookie_keeps_loaded_pages() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            text='<p>Мясо оптом.</p><a href="/contacts">Контакты</a>',
+            headers=[(b"content-type", b"text/html"), (b"set-cookie", "city=Краснодар; Path=/".encode())],
+        )
+
+    candidate = Candidate(url="https://supplier.ru/", domain="supplier.ru", title="", origin=CandidateOrigin.YANDEX)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        site = await HttpSiteLoader(client).load(candidate)
+
+    assert [fragment.text for fragment in site.fragments] == ["Мясо оптом."]
+
+
 async def test_loader_not_found_does_not_retry() -> None:
     requests: list[httpx.Request] = []
 

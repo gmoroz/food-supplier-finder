@@ -1,0 +1,167 @@
+import argparse
+import asyncio
+import json
+import logging
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+import httpx
+
+from app.config import settings
+from app.const.extraction import FACT_FIELDS
+from app.schemas.collection import SiteContent, SupplierFacts
+from app.services.collection.errors import SiteFailedError
+from app.services.collection.extraction import LlmFactExtractor
+from eval.labels import Labels, SiteLabel
+from eval.metrics import Report, score
+
+ROOT = Path(__file__).parent
+LOGGER = logging.getLogger(__name__)
+
+
+def load_labels(path: Path) -> Labels:
+    """Загрузить разметку по пути; отсутствие файла завершает запуск с подсказкой."""
+    if not path.is_file():
+        raise SystemExit(f"Нет {path}: сначала создайте labels.json с разметкой корпуса")
+    return Labels.model_validate_json(path.read_text())
+
+
+def prediction(site: SiteContent, facts: SupplierFacts) -> SiteLabel:
+    """Перевести результат извлечения в формат разметки: номера фрагментов по тексту доказательства.
+
+    Fact хранит тексты подтверждающих фрагментов через перевод строки; фрагменты с одинаковым текстом
+    подтверждают одно и то же, поэтому факт получает номера всех таких фрагментов.
+    """
+    numbers_by_text: dict[str, set[int]] = defaultdict(set)
+    for fragment in site.fragments:
+        numbers_by_text[fragment.text].add(fragment.id)
+    values: dict[str, object] = {
+        "category_match": facts.category_match,
+        "region_match": facts.region_match,
+        "supplier_type": facts.supplier_type,
+    }
+    for field in FACT_FIELDS:
+        fact = getattr(facts, field)
+        values[field] = (
+            None
+            if fact is None
+            else {
+                "value": fact.value,
+                "fragments": sorted(set().union(*(numbers_by_text[line] for line in fact.evidence_text.split("\n")))),
+            }
+        )
+    return SiteLabel.model_validate(values)
+
+
+async def extract_site(site: SiteContent, category: str, region: str, output: Path) -> SiteLabel:
+    """Вызвать продуктовый экстрактор и сохранить тела ответов API."""
+    responses: list[str] = []
+
+    async def record(response: httpx.Response) -> None:
+        await response.aread()
+        responses.append(response.text)
+
+    try:
+        async with httpx.AsyncClient(event_hooks={"response": [record]}) as client:
+            extractor = LlmFactExtractor(client, settings.llm_base_url, settings.llm_api_key, settings.llm_model)
+            return prediction(site, await extractor.extract(site, category, region))
+    finally:
+        output.write_text(json.dumps(responses, ensure_ascii=False, indent=2) + "\n")
+
+
+def display(report: Report, repeat: int, failures: list[str]) -> None:
+    """Напечатать метрики повтора и перечень отказов."""
+    LOGGER.info("Повтор %d; отказов: %d", repeat, len(failures))
+    for failure in failures:
+        LOGGER.info("Отказ: %s", failure)
+    LOGGER.info("| Метрика | Значение |\n|---|---:|")
+    for field, accuracy in report.accuracy.items():
+        LOGGER.info("| %s accuracy | %s |", field, accuracy)
+    LOGGER.info("| Дословность | %s |", report.verbatim)
+    for field, counts in [*report.fields.items(), ("total", report.total)]:
+        LOGGER.info("| %s: TP / FP / FN | %d / %d / %d |", field, counts.tp, counts.fp, counts.fn)
+        LOGGER.info("| %s: precision (95%% CI) | %s |", field, counts.precision())
+        LOGGER.info("| %s: recall (95%% CI) | %s |", field, counts.recall())
+    LOGGER.info("Матрица category_match (эталон -> прогноз): %s", report.matrix)
+
+
+async def process(
+    domain: str, repeat_dir: Path, semaphore: asyncio.Semaphore
+) -> tuple[str, SiteContent, SiteLabel | SiteFailedError]:
+    """Обработать сайт корпуса с ограничением параллелизма."""
+    saved = json.loads((ROOT / "corpus" / f"{domain}.json").read_text())
+    site = SiteContent.model_validate(saved["site"])
+    async with semaphore:
+        try:
+            predicted = await extract_site(site, saved["category"], saved["region"], repeat_dir / f"{domain}.json")
+        except SiteFailedError as error:
+            return domain, site, error
+    return domain, site, predicted
+
+
+def display_spread(reports: list[Report]) -> None:
+    """Показать минимумы и максимумы метрик по повторам."""
+    for field in reports[0].accuracy:
+        values = [report.accuracy[field] for report in reports]
+        present = [value for value in values if value is not None]
+        if present:
+            LOGGER.info("Разброс %s: %s - %s", field, min(present), max(present))
+    verbatim_values = [report.verbatim for report in reports]
+    verbatim = [value for value in verbatim_values if value is not None]
+    if verbatim:
+        LOGGER.info("Разброс дословности: %s - %s", min(verbatim), max(verbatim))
+    for field in [*FACT_FIELDS, "total"]:
+        counts = [report.total if field == "total" else report.fields[field] for report in reports]
+        for metric in ("precision", "recall"):
+            intervals = [count.precision() if metric == "precision" else count.recall() for count in counts]
+            metric_values = [interval[0] for interval in intervals if interval is not None]
+            if metric_values:
+                LOGGER.info("Разброс %s %s: %s - %s", field, metric, min(metric_values), max(metric_values))
+
+
+async def run(split: str, repeats: int) -> None:
+    """Прогнать выбранную часть корпуса и напечатать результаты повторов."""
+    labels = load_labels(ROOT / "labels.json")
+    domains: list[str] = json.loads((ROOT / "split.json").read_text())[split]
+    missing = set(domains) - set(labels.root)
+    if missing:
+        raise SystemExit(f"Нет разметки доменов: {', '.join(sorted(missing))}")
+    run_dir = ROOT / "runs" / datetime.now().astimezone().strftime("%Y%m%d-%H%M%S-%f")
+    run_dir.mkdir(parents=True)
+    semaphore = asyncio.Semaphore(4)
+    reports: list[Report] = []
+    for repeat in range(1, repeats + 1):
+        repeat_dir = run_dir / str(repeat)
+        repeat_dir.mkdir()
+
+        outcomes = await asyncio.gather(*(process(domain, repeat_dir, semaphore) for domain in domains))
+        rows = [
+            (labels.root[domain], predicted, site.fragments)
+            for domain, site, predicted in outcomes
+            if isinstance(predicted, SiteLabel)
+        ]
+        failures = [
+            f"{domain}: {predicted}" for domain, _, predicted in outcomes if isinstance(predicted, SiteFailedError)
+        ]
+        report = score(rows)
+        reports.append(report)
+        display(report, repeat, failures)
+    if len(reports) > 1:
+        display_spread(reports)
+
+
+def main() -> None:
+    """Прочитать параметры CLI и запустить оценку."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--split", choices=("dev", "test"), default="dev")
+    parser.add_argument("--repeats", type=int, default=1)
+    args = parser.parse_args()
+    if args.repeats < 1:
+        parser.error("repeats должен быть больше нуля")
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    asyncio.run(run(args.split, args.repeats))
+
+
+if __name__ == "__main__":
+    main()

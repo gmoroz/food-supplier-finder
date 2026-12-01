@@ -1,0 +1,635 @@
+{
+  "category": "молочная продукция",
+  "region": "Казань",
+  "site": {
+    "domain": "ferma-atabay.ru",
+    "site_url": "https://ferma-atabay.ru/",
+    "source_url": "https://ferma-atabay.ru",
+    "title": "Агрофирма «Атабаевская»",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "Каталог продукции",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 2,
+        "text": "Преимущества",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 3,
+        "text": "О ферме",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 4,
+        "text": "Заявка",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 5,
+        "text": "Вакансии",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 6,
+        "text": "Звоните +7 (937) 006-46-92",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 7,
+        "text": "Каталог продукции Преимущества О ферме Заявка Отзывы клиентов Вакансии Контакты",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 8,
+        "text": "Атабаевская ферма",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 9,
+        "text": "Суточные и подрощенные гусята",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 10,
+        "text": "Порода Линда",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 11,
+        "text": "Мясо гуся",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 12,
+        "text": "Цельные тушки и субпродукты",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 13,
+        "text": "Яйца инкубационные",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 14,
+        "text": "Вывод до 77%",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 15,
+        "text": "Вяленый гусь",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 16,
+        "text": "Нарезка (вакуумная упаковка) 100 гр. под заказ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 17,
+        "text": "Копченый вяленый гусь",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 18,
+        "text": "Тушка под заказ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 19,
+        "text": "С ЛЮБОВЬЮ И ЗАБОТОЙ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 20,
+        "text": "Наша продукция",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 21,
+        "text": "Отправить заявку",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 22,
+        "text": "Тушка гуся",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 23,
+        "text": "от 750 ₽‎/кг",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 24,
+        "text": "Мясо гуся (копченое/вяленое)",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 25,
+        "text": "от 1330 ₽‎/кг",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 26,
+        "text": "Гусь вяленый (нарезка 100 гр.)",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 27,
+        "text": "от 510 ₽‎/уп.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 28,
+        "text": "Субпродукты (печень, шеи, сердце, лапки, головы и тд)",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 29,
+        "text": "от 100 ₽‎/кг",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 30,
+        "text": "Зерно (навалом и в мешках)",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 31,
+        "text": "от 13 ₽‎/кг",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 32,
+        "text": "Сено/солома",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 33,
+        "text": "от 1200 ₽‎/тюк",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 34,
+        "text": "Яйцо инкубационное",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 35,
+        "text": "Нет в наличии",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 36,
+        "text": "Гусята Линда",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 37,
+        "text": "Экологически чистая продукция",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 38,
+        "text": "Гибкие цены",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 39,
+        "text": "Доставка при оптовых заказах",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 40,
+        "text": "Индивидуальный подход к каждому клиенту",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 41,
+        "text": "О НАШЕЙ ФЕРМЕ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 42,
+        "text": "Мы рады вас приветствовать на сайте компании ООО «Агрофирма Атабаевская».",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 43,
+        "text": "Основное направление нашей деятельности - разведение и продажа сельскохозяйственной птицы, реализация инкубационного яйца и фермерских продуктов.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 44,
+        "text": "Наше хозяйство расположено в экологически чистом районе Татарстана – в селе Атабаево Лаишевского района.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 45,
+        "text": "Здесь выращиваются гуси породы Линда, маточное стадо 10 тысяч голов.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 46,
+        "text": "Здесь же изготавливаются мясные товары из гуся и молоко.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 47,
+        "text": "Продукция соответствует всем современным стандартам качества, а технологии производства отработаны с 1968 года.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 48,
+        "text": "Огромный опыт позволяет производить широкий ассортимент натуральной фермерской продукции: яйца, свежее, вяленое и копченое мясо гуся, а также субпродукты.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 49,
+        "text": "Решением Россельхознадзора в 2026 году предприятие обследовано на предмет соответствия ветеринарно-санитарным требованиям Евразийского экономического союза и внесено в разрешительный реестр Таможенного союза.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 50,
+        "text": "Таким образом мы первые в Республике Татарстан можем экспортировать гусят на рынки республик Евразийского экономического союза.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 51,
+        "text": "Нашу свежайшую продукцию можно купить непосредственно на ферме в Атабаево, а также в Агропарке г. Казани по адресу ул. Аграрная, 2.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 52,
+        "text": "Кроме того, вы можете заказать фермерские продукты на нашем сайте, не выходя из дома.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 53,
+        "text": "Особая наша гордость – это инкубационные яйца, а также суточные и подрощённые гусята породы Линда, которых отличает устойчивость к болезням и быстрый набор массы.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 54,
+        "text": "При крупных заказах доставку в близлежащие регионы мы берем на себя.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 55,
+        "text": "Делая заказ у нас, вы можете быть уверены в высочайшем качестве любого предлагаемого товара!",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 56,
+        "text": "НАШ МЕНЕДЖЕР ОБЯЗАТЕЛЬНО СВЯЖЕТСЯ С ВАМИ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 57,
+        "text": "ОТПРАВИТЬ ЗАЯВКУ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 58,
+        "text": "Отправить",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 59,
+        "text": "Я даю согласие на обработку моих персональных данных в соответствии с политикой обработки персональных данных",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 60,
+        "text": "НАМ ВАЖНО ВАШЕ МНЕНИЕ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 61,
+        "text": "ЧТО ГОВОРЯТ КЛИЕНТЫ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 62,
+        "text": "Спасибо, покупка состоялась.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 63,
+        "text": "Гусята прелесть.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 64,
+        "text": "Доехали\n                      хорошо.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 65,
+        "text": "Антонина",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 66,
+        "text": "Хотела поблагодарить Атабаевскую агрофирму за доставку\n                      прекрасных, здоровеньких суточных утят.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 67,
+        "text": "Доставили в Казань\n                      прямо до дома на следующий же день после заказа, в удобное\n                      для меня время.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 68,
+        "text": "На все мои вопросы по уходу дали подробные\n                      ответы, очень вежливые и отзывчивые.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 69,
+        "text": "Так же была рада\n                      видеть на сайте розничную и оптовую реализацию утиного и\n                      гусиного мяса Халяль.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 70,
+        "text": "Процветания вашей команде.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 71,
+        "text": "Алсу Сабитова",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 72,
+        "text": "Добрый день.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 73,
+        "text": "Хотела поблагодарить вас за гусят.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 74,
+        "text": "Спасибо\n                      большое, они такие классные, надеюсь все выживут, и\n                      работницы вежливые, добрые все.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 75,
+        "text": "Теперь вылупа утят будем\n                      ждать))) Не жалею, что съездила в Атабаево, у вас очень\n                      красиво, даже на выезде лось дорого перебежал)))",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 76,
+        "text": "Ой люди!",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 77,
+        "text": "Каждый год начинала с гусаков больших и сегодня\n                      так же сделала.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 78,
+        "text": "Резали на пробу двух гусей (Атабаевских),\n                      но они оказались мамаши.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 79,
+        "text": "Вот такой я специалист.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 80,
+        "text": "Но гуси\n                      очень даже хорошенькие, жирные.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 81,
+        "text": "Вес 4,5 кг+1,6 кг\n                      внутренности.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 82,
+        "text": "На племя оставлять придется всех вас звать к\n                      себе, если я не могу определить кто гусак и кто гусыня.\n                      Всем огромное спасибо)",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 83,
+        "text": "Тракторист механизатор",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 84,
+        "text": "обслуживание техники",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 85,
+        "text": "уборка зерновых культур",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 86,
+        "text": "Требования:",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 87,
+        "text": "опыт работы от 1 года;",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 88,
+        "text": "навыки обслуживания техники;",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 89,
+        "text": "наличие удостоверения тракториста-машиниста.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 90,
+        "text": "Дояр/Доярка",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 91,
+        "text": "доение коров на доильных аппаратах",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 92,
+        "text": "раздача кормов",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 93,
+        "text": "чистка животных, кормушек, поилок и кормовых проходов",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 94,
+        "text": "без опыта работы, обучение предусмотрено.",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 95,
+        "text": "Работник инкубатора",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 96,
+        "text": "ежедневная влажная уборка помещений инкубатора",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 97,
+        "text": "закладка лотков с яйцами (вес 8-10 кг) в инкубатор",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 98,
+        "text": "охлаждение яиц водоплавающей птицы",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 99,
+        "text": "Разнорабочий",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 100,
+        "text": "помощь по уходу за коровами (кормить/поить/убирать)",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 101,
+        "text": "поддержание порядка в загонах и на территории комплекса",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 102,
+        "text": "чистка и обслуживание зернотока",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 103,
+        "text": "Социальные гарантии",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 104,
+        "text": "Официальное трудоустройство Оплачиваемые отпуска и больничные Стабильная заработная плата без задержек",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 105,
+        "text": "Комфортные условия",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 106,
+        "text": "Оплачиваемое проживание Новое оборудование и техника",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 107,
+        "text": "Забота о сотрудниках",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 108,
+        "text": "Подарки для сотрудников и их детей Поддержка в трудных жизненных ситуациях Удобная спецодежда",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 109,
+        "text": "Мы всегда рады ответить на все ваши вопросы!",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 110,
+        "text": "Отдел подбора +7 (905) 312-78-34",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 111,
+        "text": "ОТПРАВИТЬ ЗАЯВКУ НА ВАКАНСИЮ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 112,
+        "text": "КАТАЛОГ ПРОДУКЦИИ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 113,
+        "text": "О ФЕРМЕ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 114,
+        "text": "ПРЕИМУЩЕСТВА",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 115,
+        "text": "ОТЗЫВЫ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 116,
+        "text": "АДРЕС",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 117,
+        "text": "РТ, Лаишевский район, село Атабаево, ул. Молодежная, 8",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 118,
+        "text": "+7 (937) 006-46-92",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 119,
+        "text": "agro.atabai@yandex.ru",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 120,
+        "text": "Политика конфиденциальности Согласие на обработку персональных данных",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 121,
+        "text": "© Все права зарегистрированы",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 122,
+        "text": "НАВЕРХ",
+        "page_url": "https://ferma-atabay.ru"
+      },
+      {
+        "id": 123,
+        "text": "Я согласен(a) с Политикой обработки персональных данных и даю согласие на обработку персональных данных",
+        "page_url": "https://ferma-atabay.ru"
+      }
+    ],
+    "phones": [
+      "+79053127834",
+      "+79370064692"
+    ],
+    "emails": [
+      "agro.atabai@yandex.ru"
+    ],
+    "inn": null
+  }
+}

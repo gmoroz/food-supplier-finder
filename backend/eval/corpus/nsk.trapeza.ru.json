@@ -1,0 +1,3451 @@
+{
+  "category": "упаковка для еды",
+  "region": "Новосибирск",
+  "site": {
+    "domain": "nsk.trapeza.ru",
+    "site_url": "https://nsk.trapeza.ru/",
+    "source_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/",
+    "title": "Одноразовая посуда и упаковка для общепита: цены, доставка по...",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "Новосибирск",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 2,
+        "text": "Выберите ближайший к вам город с нашим складом",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 3,
+        "text": "Москва",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 4,
+        "text": "Санкт-Петербург",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 5,
+        "text": "Воронеж",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 6,
+        "text": "Екатеринбург",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 7,
+        "text": "Иркутск",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 8,
+        "text": "Казань",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 9,
+        "text": "Калининград",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 10,
+        "text": "Киров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 11,
+        "text": "Краснодар",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 12,
+        "text": "Красноярск",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 13,
+        "text": "Нижний Новгород",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 14,
+        "text": "Омск",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 15,
+        "text": "Ростов-на-Дону",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 16,
+        "text": "Самара",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 17,
+        "text": "Тверь",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 18,
+        "text": "Тюмень",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 19,
+        "text": "Уфа",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 20,
+        "text": "Хабаровск",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 21,
+        "text": "Челябинск",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 22,
+        "text": "Доставка и оплата",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 23,
+        "text": "Бренды",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 24,
+        "text": "Сервисный центр",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 25,
+        "text": "Помощь",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 26,
+        "text": "Ещё 7",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 27,
+        "text": "Контакты",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 28,
+        "text": "+7 383 235 96 96",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 29,
+        "text": "Main",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 30,
+        "text": "Каталог",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 31,
+        "text": "Категория товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 32,
+        "text": "Предлагаем решения для различных нужд — от пикников и вечеринок до поставок в рестораны и кафе.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 33,
+        "text": "Высокое качество, доступные цены, быстрая доставка — ваш успех в каждом закате с нами гарантирован!",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 34,
+        "text": "Весь спектр профессионального оборудования",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 35,
+        "text": "Более 1026 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 36,
+        "text": "Главная Одноразовая посуда и упаковка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 37,
+        "text": "Одноразовая посуда и упаковка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 38,
+        "text": "Одноразовая посуда и упаковка в Новосибирске",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 39,
+        "text": "Продукция с индивидуальным дизайном, логотипом 86 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 40,
+        "text": "Стаканы и аксессуары 253 товара",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 41,
+        "text": "Пищевые контейнеры 331 товар",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 42,
+        "text": "Тарелки 19 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 43,
+        "text": "Креманки 34 товара",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 44,
+        "text": "Столовые приборы 53 товара",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 45,
+        "text": "Соусники 17 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 46,
+        "text": "Зубочистки, пики декоративные 7 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 47,
+        "text": "Упаковка для фаст фуда 85 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 48,
+        "text": "Упаковка для суши и роллов 43 товара",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 49,
+        "text": "Упаковка для кондитерских изделий 40 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 50,
+        "text": "Упаковка для мороженого 28 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 51,
+        "text": "Коробки для пиццы 19 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 52,
+        "text": "Упаковка под запайку 28 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 53,
+        "text": "Пакеты бумажные 75 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 54,
+        "text": "Пакеты полиэтиленовые 9 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 55,
+        "text": "Бумага оберточная, для выпечки 24 товара",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 56,
+        "text": "Фольга алюминиевая 5 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 57,
+        "text": "Пленка пищевая 2 товара",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 58,
+        "text": "Бутылки пластиковые 4 товара",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 59,
+        "text": "Одноразовая посуда и упаковка в типовых дизайнах 79 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 60,
+        "text": "Формы, бокалы, аксессуары для фуршетов 7 товаров",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 61,
+        "text": "Игрушки и упаковка для детских обедов 4 товара",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 62,
+        "text": "Предложения для вас",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 63,
+        "text": "158819",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 64,
+        "text": "Хит",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 65,
+        "text": "Уголок для хот-дога Мagic News 220х80х40мм бумага белый",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 66,
+        "text": "Продаётся упаковкой от 500 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 67,
+        "text": "2,28 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 68,
+        "text": "6 840 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 69,
+        "text": "172071",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 70,
+        "text": "Вилка столовая 165мм пластик PS белый (без укладки)",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 71,
+        "text": "Продаётся упаковкой от 100 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 72,
+        "text": "0,90 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 73,
+        "text": "1 980 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 74,
+        "text": "211978",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 75,
+        "text": "Вилка столовая 180мм пластик PS прозрачный",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 76,
+        "text": "Продаётся упаковкой от 50 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 77,
+        "text": "1,59 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 78,
+        "text": "3 975 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 79,
+        "text": "292277",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 80,
+        "text": "Уголок для гамбургера БУРГЕР 175х140мм бумага бежевый",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 81,
+        "text": "Продаётся упаковкой",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 82,
+        "text": "1,35 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 83,
+        "text": "2 700 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 84,
+        "text": "118003",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 85,
+        "text": "Контейнер квадратный 375мл ПЭТ черный",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 86,
+        "text": "3,79 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 87,
+        "text": "1 895 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 88,
+        "text": "182196",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 89,
+        "text": "Контейнер-ракушка 132x131x76мм 750мл ПЭТ квадратный прозрачный с крышкой",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 90,
+        "text": "Продаётся упаковкой от 145 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 91,
+        "text": "7,36 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 92,
+        "text": "6 403 ,20 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 93,
+        "text": "155666",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 94,
+        "text": "Пакет-майка 450х240х120мм полиэтилен белый",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 95,
+        "text": "1,09 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 96,
+        "text": "2 180 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 97,
+        "text": "136035",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 98,
+        "text": "Ведро бумажное малое для фаст фуда 960мл белый",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 99,
+        "text": "Продаётся упаковкой от 56 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 100,
+        "text": "12,79 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 101,
+        "text": "6 446 ,16 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 102,
+        "text": "221990",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 103,
+        "text": "Акция %",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 104,
+        "text": "Крышка купольная с отверстием D 95мм ПЭТ КАЙРОС R500530",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 105,
+        "text": "2 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 106,
+        "text": "-4%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 107,
+        "text": "2,09 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 108,
+        "text": "1 600 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 109,
+        "text": "123874",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 110,
+        "text": "Контейнер для супа 410мл вспененный полистирол",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 111,
+        "text": "Продаётся упаковкой от 48 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 112,
+        "text": "6,07 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 113,
+        "text": "3 496 ,32 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 114,
+        "text": "225406",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 115,
+        "text": "Стакан пластиковый 500мл ПП прозрачный матовый",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 116,
+        "text": "Продаётся упаковкой от 20 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 117,
+        "text": "9,23 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 118,
+        "text": "3 692 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 119,
+        "text": "116663",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 120,
+        "text": "Контейнер для сэндвича 185х65х85мм ПЭТ прозрачный",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 121,
+        "text": "15,72 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 122,
+        "text": "9 432 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 123,
+        "text": "Акции и спецпредложения",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 124,
+        "text": "277094",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 125,
+        "text": "Стакан бумажный для снеков 850мл крафт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 126,
+        "text": "Продаётся упаковкой от 35 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 127,
+        "text": "5,11 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 128,
+        "text": "-39%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 129,
+        "text": "8,42 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 130,
+        "text": "2 682 ,75 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 131,
+        "text": "241918",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 132,
+        "text": "Контейнер универсальный прямоугольный 187х137х35мм 470мл ПП черный с соусником 75мл",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 133,
+        "text": "7,08 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 134,
+        "text": "-20%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 135,
+        "text": "8,87 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 136,
+        "text": "2 832 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 137,
+        "text": "235516",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 138,
+        "text": "Контейнер универсальный прямоугольный 187х137х45мм 620мл ПП черный с соусником 75мл",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 139,
+        "text": "6,51 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 140,
+        "text": "-29%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 141,
+        "text": "9,18 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 142,
+        "text": "2 604 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 143,
+        "text": "118006",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 144,
+        "text": "Контейнер квадратный 375мл ПЭТ прозрачный",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 145,
+        "text": "2,94 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 146,
+        "text": "-47%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 147,
+        "text": "5,56 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 148,
+        "text": "1 470 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 149,
+        "text": "124883",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 150,
+        "text": "Крышка для контейнера 183х128х30мм ПЭТ прозрачный",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 151,
+        "text": "5,67 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 152,
+        "text": "-21%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 153,
+        "text": "7,16 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 154,
+        "text": "2 381 ,40 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 155,
+        "text": "124882",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 156,
+        "text": "Контейнер для суши 183х128х30мм ПЭТ черный",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 157,
+        "text": "4,31 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 158,
+        "text": "-28%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 159,
+        "text": "5,98 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 160,
+        "text": "1 810 ,20 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 161,
+        "text": "182189",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 162,
+        "text": "Контейнер-ракушка 158x137x69мм 860мл ПЭТ прямоугольный прозрачный с крышкой",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 163,
+        "text": "Продаётся упаковкой от 240 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 164,
+        "text": "6,28 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 165,
+        "text": "7,83 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 166,
+        "text": "4 521 ,60 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 167,
+        "text": "176770",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 168,
+        "text": "Контейнер-ракушка 156х129х38мм 350мл ПЭТ прямоугольный прозрачный с крышкой",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 169,
+        "text": "Продаётся упаковкой от 75 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 170,
+        "text": "-25%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 171,
+        "text": "7,59 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 172,
+        "text": "1 701 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 173,
+        "text": "176771",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 174,
+        "text": "Контейнер-ракушка 156х129х52мм 500мл ПЭТ прямоугольный прозрачный с крышкой",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 175,
+        "text": "4,71 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 176,
+        "text": "-51%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 177,
+        "text": "9,60 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 178,
+        "text": "1 413 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 179,
+        "text": "176769",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 180,
+        "text": "Контейнер-ракушка 156х129х30мм 250мл ПЭТ прямоугольный прозрачный с крышкой",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 181,
+        "text": "1,99 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 182,
+        "text": "-72%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 183,
+        "text": "7,18 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 184,
+        "text": "597 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 185,
+        "text": "174939",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 186,
+        "text": "Крышка для супового контейнера 410мл пластик",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 187,
+        "text": "Продаётся упаковкой от 36 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 188,
+        "text": "3 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 189,
+        "text": "-24%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 190,
+        "text": "3,97 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 191,
+        "text": "1 728 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 192,
+        "text": "139619",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 193,
+        "text": "Креманка 350мл ПЭТ",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 194,
+        "text": "8,94 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 195,
+        "text": "-22%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 196,
+        "text": "11,41 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 197,
+        "text": "8 940 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 198,
+        "text": "237037",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 199,
+        "text": "Коробка для хот-дога 215х75х80мм Крафт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 200,
+        "text": "8,98 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 201,
+        "text": "12,58 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 202,
+        "text": "3 592 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 203,
+        "text": "127346",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 204,
+        "text": "Коробка для ролла с окошком 90x50x130мм картон крафт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 205,
+        "text": "5,16 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 206,
+        "text": "-30%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 207,
+        "text": "7,39 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 208,
+        "text": "2 580 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 209,
+        "text": "115133",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 210,
+        "text": "Стакан бумажный для холодных напитков Полоски 300мл",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 211,
+        "text": "4,54 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 212,
+        "text": "5,85 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 213,
+        "text": "4 540 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 214,
+        "text": "227252",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 215,
+        "text": "Стакан бумажный для горячих напитков Крафт двухсторонний 400мл",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 216,
+        "text": "Продаётся упаковкой от 45 шт.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 217,
+        "text": "4,40 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 218,
+        "text": "-23%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 219,
+        "text": "5,72 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 220,
+        "text": "3 960 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 221,
+        "text": "182377",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 222,
+        "text": "Стакан бумажный для горячих напитков 450мл белый ЭКОНОМ",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 223,
+        "text": "4,15 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 224,
+        "text": "5,43 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 225,
+        "text": "4 150 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 226,
+        "text": "800 шт. в наличии",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 227,
+        "text": "146474",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 228,
+        "text": "Крышка купольная с отверстием D 95мм ПЭТ",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 229,
+        "text": "2,85 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 230,
+        "text": "-3%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 231,
+        "text": "2,93 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 232,
+        "text": "2 280 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 233,
+        "text": "256525",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 234,
+        "text": "Крышка купольная без отверстия D 95мм ПЭТ",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 235,
+        "text": "1,75 ₽/шт",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 236,
+        "text": "-31%",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 237,
+        "text": "2,54 ₽",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 238,
+        "text": "1 400 ₽ /коробка",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 239,
+        "text": "Одноразовая посуда в компании «Деловая Русь» представлена:",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 240,
+        "text": "тарелками, мисками;",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 241,
+        "text": "коробками для пиццы, суши;",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 242,
+        "text": "столовыми приборами (вилками, ложками, ножами);",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 243,
+        "text": "стаканами, чашками для холодных и горячих напитков;",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 244,
+        "text": "дополнительными аксессуарами (трубочками, размешивателями, шпажками).",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 245,
+        "text": "Это сертифицированная тара для предприятий сферы общественного питания, в которых предусмотрена доставка и еда на вынос.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 246,
+        "text": "Наша одноразовая упаковка прочная, экологичная, предназначена для пищевых продуктов.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 247,
+        "text": "Индивидуализируем ее под ваше предприятие (корпоративная символика, логотип, реклама).",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 248,
+        "text": "В представленные у нас соусники, бумажные и пластиковые контейнеры, боксы из растительных экологичных материалов (в том числе под запайку) можно помещать любые продукты, от гарниров/супов до десертов.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 249,
+        "text": "Все изделия произведены в соответствии с нормативами пищевой промышленности и ГОСТ.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 250,
+        "text": "Продолжая использовать наш сайт, вы соглашаетесь c условиями обработки персональных данных Хорошо",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 251,
+        "text": "Что-то сломалось, обновите страницу Перезагрузить",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 252,
+        "text": "Главная Каталог Корзина Избранное Войти",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 253,
+        "text": "Связаться с нами",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 254,
+        "text": "Россия 8 800 200-40-00 Бесплатно",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 255,
+        "text": "Эл. почта",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 256,
+        "text": "Центральный офис 125319 Москва Черняховского, д.5 корп.1",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 257,
+        "text": "Документы Политика конфиденциальности",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 258,
+        "text": "Dzen Youtube Telegram VK Rutube",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 259,
+        "text": "О компании",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 260,
+        "text": "Новости",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 261,
+        "text": "Карьера",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 262,
+        "text": "Услуги",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 263,
+        "text": "Заказать сервис",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 264,
+        "text": "Дилерам",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 265,
+        "text": "Скачайте наше приложение",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 266,
+        "text": "Apple QR",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 267,
+        "text": "Google QR",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 268,
+        "text": "Мы принимаем к оплате",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 269,
+        "text": "ООО «Деловая Русь», 1990—2026 Интернет ресурс носит исключительно информационный характер и не является публичной офертой, определяемой положениями ст. 437 Гражданского кодекса РФ.",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 270,
+        "text": "Общество с ограниченной ответственностью «Трапеза» ОГРН 1147746333624, Юридический адрес 125319, г. Москва, ул. Черняховского, дом № 5, корпус 1, этаж 1 пом. IV ком. 18-20",
+        "page_url": "https://nsk.trapeza.ru/catalog/odnorazovaya_posuda_i_upakovka/"
+      },
+      {
+        "id": 271,
+        "text": "289878",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 272,
+        "text": "Б/у товар",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 273,
+        "text": "Кофемолка Victoria Arduino Mythos 2 Gravimetric black, 220V",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 274,
+        "text": "Встроенные весы",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 275,
+        "text": "12 кг/сут",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 276,
+        "text": "261 375 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 277,
+        "text": "181 595 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 278,
+        "text": "В наличии в Москве",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 279,
+        "text": "303292",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 280,
+        "text": "Мясорубка Sirman TC-22Е 1Ф.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 281,
+        "text": "Настольная",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 282,
+        "text": "200 кг/ч",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 283,
+        "text": "Enterprise (стандартный тип)",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 284,
+        "text": "93 396 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 285,
+        "text": "71 090 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 286,
+        "text": "307143",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 287,
+        "text": "Фризер для мягкого мороженого Enigma EN-SF-28DC-S",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 288,
+        "text": "2",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 289,
+        "text": "6.5 л",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 290,
+        "text": "Для мягкого мороженого",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 291,
+        "text": "163 380 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 292,
+        "text": "113 352 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 293,
+        "text": "307386",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 294,
+        "text": "Машина тестораскаточная СИКОМ ТРМ2",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 295,
+        "text": "-36%",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 296,
+        "text": "372 405 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 297,
+        "text": "238 340 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 298,
+        "text": "307307",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 299,
+        "text": "Станция фасовочная RoboLabs BKBIN",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 300,
+        "text": "Распашные двери",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 301,
+        "text": "-44%",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 302,
+        "text": "560 115 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 303,
+        "text": "312 432 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 304,
+        "text": "287399",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 305,
+        "text": "Уценка",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 306,
+        "text": "Кофемолка Nuova Simonelli MDJ on DEMAND metallic grey with TOUCHSCREEN",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 307,
+        "text": "5 кг/сут",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 308,
+        "text": "124 542 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 309,
+        "text": "97 985 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 310,
+        "text": "254701",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 311,
+        "text": "Кофемолка Victoria Arduino MY 85 RAL 4005 matte (Blue Lilac), 220V",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 312,
+        "text": "321 930 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 313,
+        "text": "257 998 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 314,
+        "text": "290000",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 315,
+        "text": "Гриль контактный RoboLabs RoboSmartGrill",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 316,
+        "text": "Гладкая",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 317,
+        "text": "1 шт",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 318,
+        "text": "220 В",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 319,
+        "text": "-33%",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 320,
+        "text": "328 302 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 321,
+        "text": "220 131 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 322,
+        "text": "172477",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 323,
+        "text": "Блендер Hamilton Beach BIC2000-CE",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 324,
+        "text": "1",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 325,
+        "text": "-62%",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 326,
+        "text": "907 852 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 327,
+        "text": "347 740 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 328,
+        "text": "288569",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 329,
+        "text": "Кофемашина рожковая Nuova Simonelli NUOVA AURELIA MP 2Gr 220V Metallic grey+high groups+Autopurge+ E-milk technology",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 330,
+        "text": "Автоматическая",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 331,
+        "text": "8 л",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 332,
+        "text": "2 шт",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 333,
+        "text": "Подключение к водопроводу",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 334,
+        "text": "-26%",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 335,
+        "text": "1 166 392 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 336,
+        "text": "859 226 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 337,
+        "text": "306034",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 338,
+        "text": "Ларь морозильный Tefcold SE40-45",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 339,
+        "text": "Морозильный",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 340,
+        "text": "Глухая",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 341,
+        "text": "400 л",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 342,
+        "text": "-6%",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 343,
+        "text": "148 194 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 344,
+        "text": "138 954 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 345,
+        "text": "231800",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 346,
+        "text": "Шкаф холодильный фармацевтический Аркто ШХФ-1400-КГП",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 347,
+        "text": "1400 л",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 348,
+        "text": "Динамическое",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 349,
+        "text": "-42%",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 350,
+        "text": "112 199 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 351,
+        "text": "64 811 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 352,
+        "text": "294266",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 353,
+        "text": "На тест",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 354,
+        "text": "Миксер планетарный Hamilton Beach CPM800-CE",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 355,
+        "text": "Подъемная траверса",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 356,
+        "text": "Фиксированная дежа",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 357,
+        "text": "7",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 358,
+        "text": "118 440 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 359,
+        "text": "89 367 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 360,
+        "text": "289998",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 361,
+        "text": "Кофемашина рожковая Victoria Arduino Eagle One Prima PRO 1 gr  220V Racing Red",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 362,
+        "text": "1.7 л",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 363,
+        "text": "791 408 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 364,
+        "text": "619 776 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 365,
+        "text": "234118",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 366,
+        "text": "Тостер конвейерный Roller Grill CT-3000 B",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 367,
+        "text": "3000 шт/ч",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 368,
+        "text": "-40%",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 369,
+        "text": "156 830 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 370,
+        "text": "93 930 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 371,
+        "text": "304182",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 372,
+        "text": "Кофемолка Victoria Arduino MY 75 (black) new version",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 373,
+        "text": "10 кг/сут",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 374,
+        "text": "288 750 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 375,
+        "text": "219 890 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 376,
+        "text": "304975",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 377,
+        "text": "Фризер для мягкого мороженого COOLEQ IFE-3",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 378,
+        "text": "3.5 л",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 379,
+        "text": "-13%",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 380,
+        "text": "127 708 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 381,
+        "text": "111 048 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 382,
+        "text": "293948",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 383,
+        "text": "Кофемолка Nuova Simonelli DUO on DEMAND taupe",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 384,
+        "text": "0,5 кг/сут",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 385,
+        "text": "69 744 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 386,
+        "text": "55 877 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 387,
+        "text": "298742",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 388,
+        "text": "Стол холодильный Финист СХС-700-2 (1400х700х850) борт 45мм, агрегат слева",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 389,
+        "text": "Борт",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 390,
+        "text": "Гастронормированный",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 391,
+        "text": "Боковое",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 392,
+        "text": "-15%",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 393,
+        "text": "113 411 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 394,
+        "text": "96 462 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 395,
+        "text": "307871",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 396,
+        "text": "Кофемашина рожковая Nuova Simonelli NUOVA AURELIA MP 2Gr 380V white+high groups+Autopurge+E-milk technology",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 397,
+        "text": "Нам доверяют",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 398,
+        "text": "Вопросы и ответы (16771)",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 399,
+        "text": "Все",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 400,
+        "text": "Разрешительные документы",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 401,
+        "text": "Наличие на складах и доставка",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 402,
+        "text": "Сахарная вата",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 403,
+        "text": "Попкорн",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 404,
+        "text": "Оборудование Фаст-Фуд",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 405,
+        "text": "Технологическое оборудование",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 406,
+        "text": "Посуда и аксессуары",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 407,
+        "text": "ЗИП.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 408,
+        "text": "Наличие и доставка",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 409,
+        "text": "Другое",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 410,
+        "text": "Технологическое оборудованиеМне нужно докупить отдельно дежа к планетарному миксеру Gastromix B10C (для 10л)Вы можете мне, пожалуйста, подсказать подойдет ли дежа для планетарного миксера HKN-IP10F, объем 10л для другого планетарного миксера который называется Gastromix B10C (тоже для 10л дежа подходит)",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 411,
+        "text": "Из города Грозный",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 412,
+        "text": "Райана 01 декабря 2026 г. в 12:56",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 413,
+        "text": "5 просмотров",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 414,
+        "text": "Прочитать ответ",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 415,
+        "text": "Технологическое оборудованиеТех проект и наполнение кофейни Добрый день Открываем кофейню и хотели бы заказать тех проект с последующей расстановкой оборудования",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 416,
+        "text": "Из города Тюмень",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 417,
+        "text": "Светлана 01 декабря 2026 г. в 08:43",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 418,
+        "text": "30 просмотров",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 419,
+        "text": "Разрешительные документыКак приготовить Здравствуйте, мы брали данный аппарат у вас лет 9 тому назад примерно, и не пользовались.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 420,
+        "text": "Сейчас хотели начать с ним работать, но потерялась инструкция.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 421,
+        "text": "Отправьте пожалуйста как с ним работать, и как правильно включать что бы приготовить корн дог",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 422,
+        "text": "Из города Уфа",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 423,
+        "text": "Гульназ 30 ноября 2026 г. в 23:05",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 424,
+        "text": "14 просмотров",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 425,
+        "text": "Наличие и доставкаRecherche de pieces de rechangesCUTTER PRESSOR deux lames",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 426,
+        "text": "Из города Arabia saudia",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 427,
+        "text": "Mounir trabelsi 30 ноября 2026 г. в 14:04",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 428,
+        "text": "27 просмотров",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 429,
+        "text": "Технологическое оборудованиеHttps://www.trapeza.ru/goods/253834/?ysclid=mx33j6yc2k186290329Можно ли сделать расход 1800 кубов на этот зонт?",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 430,
+        "text": "Или 1500 - это предел?",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 431,
+        "text": "Из города Москва",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 432,
+        "text": "Мария 30 ноября 2026 г. в 13:06",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 433,
+        "text": "75 просмотров",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 434,
+        "text": "ДругоеЗдравствуйте!",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 435,
+        "text": "Nuova Simonelli Appia Life 2Gr S цена интересует",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 436,
+        "text": "Из города Бишкек",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 437,
+        "text": "Syimyk 28 ноября 2026 г. в 22:27",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 438,
+        "text": "95 просмотров",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 439,
+        "text": "Наличие на складах и доставкаТурусбекова 49 пересекает какая ул?Самовывоз?",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 440,
+        "text": "Или доставка?",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 441,
+        "text": "Из города Бишкек ортосай рынок",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 442,
+        "text": "Ольга 28 ноября 2026 г. в 07:22",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 443,
+        "text": "141 просмотр",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 444,
+        "text": "Наличие на складах и доставкаФаршемешалкаЕсть в наличии?",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 445,
+        "text": "Из города Алматы",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 446,
+        "text": "Карлыгаш 27 ноября 2026 г. в 18:35",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 447,
+        "text": "232 просмотра",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 448,
+        "text": "Смотреть все 16771 вопроса",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 449,
+        "text": "Смотреть все вопросы",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 450,
+        "text": "Популярные бренды Все бренды",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 451,
+        "text": "Все товары бренда",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 452,
+        "text": "141096",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 453,
+        "text": "Аппарат для сахарной ваты RoboLabs Focus Pro",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 454,
+        "text": "5 кг/ч",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 455,
+        "text": "55 301 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 456,
+        "text": "122458",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 457,
+        "text": "Аппарат для сахарной ваты RoboLabs Twister M2",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 458,
+        "text": "3 кг/ч",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 459,
+        "text": "55 156 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 460,
+        "text": "87215",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 461,
+        "text": "Миксер с коутером RoboLabs RoboMix Mini",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 462,
+        "text": "20 кг/ч",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 463,
+        "text": "166 523 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 464,
+        "text": "1 шт. в наличии",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 465,
+        "text": "62549",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 466,
+        "text": "Совок под правую руку RoboLabs",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 467,
+        "text": "1 442 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 468,
+        "text": "125897",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 469,
+        "text": "Купол защитный для аппарата сахарной ваты с вертикальной подачей Carnaval и Carnival Pro RoboLabs Додон",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 470,
+        "text": "14 151 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 471,
+        "text": "51786",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 472,
+        "text": "Купол защитный для аппарата сахарной ваты с горизонтальной подачей RoboLabs ГВИДОН",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 473,
+        "text": "11 156 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 474,
+        "text": "51050",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 475,
+        "text": "Ловитель для аппаратов сахарной ваты Focus RoboLabs POCUS",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 476,
+        "text": "8 817 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 477,
+        "text": "124953",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 478,
+        "text": "Купол защитный для аппарата сахарной ваты RoboLabs ПолуГвидон",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 479,
+        "text": "8 735 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 480,
+        "text": "57457",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 481,
+        "text": "Сетка-стабилизатор и комплект зажимов-держателей RoboLabs",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 482,
+        "text": "2 643 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 483,
+        "text": "218922",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 484,
+        "text": "Ложечка для сахара загрузочная для аппарата Artist RoboLabs RLACB10MS",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 485,
+        "text": "1 689 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 486,
+        "text": "219638",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 487,
+        "text": "Фритюрница RoboLabs RoboFry ARF2",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 488,
+        "text": "Система фильтрации масла",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 489,
+        "text": "12 л",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 490,
+        "text": "609 237 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 491,
+        "text": "Срок поставки 50 дней",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 492,
+        "text": "246982",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 493,
+        "text": "Печь высокоскоростная RoboLabs RoboSpeedBox",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 494,
+        "text": "19 л",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 495,
+        "text": "Без СВЧ Вт",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 496,
+        "text": "254 166 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 497,
+        "text": "209983",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 498,
+        "text": "Печь для пиццы конвейерная RoboLabs RoboChef RC800M",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 499,
+        "text": "300 мм",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 500,
+        "text": "800 мм",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 501,
+        "text": "380 В",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 502,
+        "text": "795 641 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 503,
+        "text": "166137",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 504,
+        "text": "Тостер конвейерный RoboLabs RoboToaster",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 505,
+        "text": "1700 шт/ч",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 506,
+        "text": "138 452 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 507,
+        "text": "171429",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 508,
+        "text": "Печь томления (низкотемпературного приготовления) RoboLabs ISTOMA MINI",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 509,
+        "text": "10 шт",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 510,
+        "text": "GN1/1",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 511,
+        "text": "Копчение",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 512,
+        "text": "260 741 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 513,
+        "text": "275354",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 514,
+        "text": "Шкаф тепловой RoboLabs Istoma Mini Hold",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 515,
+        "text": "20",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 516,
+        "text": "327 307 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 517,
+        "text": "275355",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 518,
+        "text": "Шкаф тепловой RoboLabs ISTOMA HOLD",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 519,
+        "text": "10",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 520,
+        "text": "213 859 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 521,
+        "text": "162708",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 522,
+        "text": "Шкаф тепловой для хот-догов RoboLabs LTC-18PH",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 523,
+        "text": "18",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 524,
+        "text": "Для пирожков и хот-догов",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 525,
+        "text": "108 071 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 526,
+        "text": "В корзину",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 527,
+        "text": "110920",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 528,
+        "text": "Аппарат для попкорна RoboLabs Mini Robopop 25",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 529,
+        "text": "864 503 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 530,
+        "text": "56541",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 531,
+        "text": "Карамелизатор RoboLabs RoboSugar Auto 10",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 532,
+        "text": "37,5 л",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 533,
+        "text": "1 102 909 ₽",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 534,
+        "text": "Лидирующее торгово-инжиниринговое предприятие в России и СНГ Оснастили более 27 000 заведений HoReCa с 1990 года",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 535,
+        "text": "28 Филиалов в России, Беларуси, Казахстане, Кыргызстане, Узбекистане, Грузии и Монголии",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 536,
+        "text": "4 Собственных производства: оборудование, мебель, ингредиенты.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 537,
+        "text": "1K Квалифицированных специалистов работают в наших подразделениях",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 538,
+        "text": "27K Заведений HoReCa оснастила TRAPEZA с 1990 года",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 539,
+        "text": "Скачайте мобильное приложение Matrix",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 540,
+        "text": "Получите доступ к персональным ценам",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 541,
+        "text": "Будьте в курсе самых выгодных акций и предложений",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 542,
+        "text": "Покупайте онлайн и отслеживайте заказ в своем телефоне",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 543,
+        "text": "TRAPEZA - профессиональное оборудование для общепита",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 544,
+        "text": "При оснащении заведений важно буквально всё: от кухонного и барного оборудования до зальной мебели и посуды на столах.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 545,
+        "text": "Не менее важными являются и подсобные помещения: склады, холодильные камеры, моечные зоны.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 546,
+        "text": "Компания TRAPEZA оснастит ваше предприятие от и до!",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 547,
+        "text": "Мы поставляем высокотехнологичное оборудование и товары для заведений HoReCa, торговли (Retail) и киноконцессии.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 548,
+        "text": "Комплексное оснащение ресторанов, кафе и других заведений",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 549,
+        "text": "TRAPEZA входит в группу компаний «Деловая Русь».",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 550,
+        "text": "Основное направление холдинга — комплексное оснащение ресторанов, кафе, отелей, кинотеатров, магазинов, супермаркетов, пекарен и кофеен.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 551,
+        "text": "Нашими клиентами являются как небольшие заведения и торговые точки, так и сетевые компании.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 552,
+        "text": "В интернет-магазине TRAPEZA можно купить оборудование для ресторанов, кафе, баров, отелей, гостиниц, магазинов и кинотеатров.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 553,
+        "text": "На сайте trapeza.ru представлено тепловое, холодильное и нейтральное пищевое оборудование, демонстрационные витрины для торговых залов, прачечное оборудование, посуда, одноразовая упаковка, моющие средства, продукты и ингредиенты.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 554,
+        "text": "Каталог оборудования и товаров TRAPEZA",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 555,
+        "text": "Для вашего удобства каталог разделен на основные категории:",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 556,
+        "text": "Ресторан, кафе, фастфуд, магазин — всё для оснащения профессиональных кухонь и залов: пароконвектоматы, холодильные столы, кофемашины и линии раздачи.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 557,
+        "text": "Оборудование для кинотеатров, фанфуд и стритфуд — аппараты для попкорна и сахарной ваты, витрины для начос, пончиковые и блинные аппараты.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 558,
+        "text": "Столовая и кухонная посуда, инвентарь — гастроемкости, сковороды, котлы и сотейники, противни, тарелки, стаканы, столовые приборы и посуда для бара.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 559,
+        "text": "Одноразовая посуда и упаковка — пластиковые и бумажные стаканчики, контейнеры, коробки под пиццу, соусники и другая посуда для еды «на вынос».",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 560,
+        "text": "Продукты и ингредиенты для HoReCa — сиропы, смеси для мороженого и коктейлей, панировочные смеси, фритюрные масла, соусы, напитки, концентраты и многое другое.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 561,
+        "text": "Оборудование и инвентарь для клининга — моечные ванны, водонагреватели, химия, санитарный и уборочный инвентарь.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 562,
+        "text": "Запчасти для оборудования — от уплотнительных резинок до плат управления и контроллеров.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 563,
+        "text": "Профессиональные бренды и собственное производство",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 564,
+        "text": "Мы поставляем продукцию не только от партнеров, но и собственного производства под брендами ТТМ, Robolabs и СИКОМ .",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 565,
+        "text": "Кроме того, TRAPEZA является эксклюзивным представителем таких брендов, как Nuova Simonelli, Victoria Arduino, Menumaster и Hamilton Beach .",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 566,
+        "text": "Мебель для ресторанов, баров и кинотеатров",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 567,
+        "text": "Кроме технологического оборудования и товаров HoReCa, у нас можно купить мебель для баров, ресторанов и кинотеатров.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 568,
+        "text": "В состав ГК «Деловая Русь» входит мебельная фабрика «Интерия» , которая предлагает мебель и интерьерное оформление для заведений.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 569,
+        "text": "Доставка, установка и сервисное обслуживание",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 570,
+        "text": "TRAPEZA предлагает доставку во все уголки России , установку и подключение техники, а также сервисное обслуживание и ремонт оборудования.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 571,
+        "text": "Для обслуживания и ремонта оборудования мы создали удобную онлайн-платформу Naladil.ru .",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 572,
+        "text": "Обучение, вебинары и мастер-классы",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 573,
+        "text": "Мы предлагаем обучающие курсы, вебинары и мастер-классы.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 574,
+        "text": "На них вы и ваши сотрудники узнаете, как правильно использовать оборудование и готовить вкусные блюда с идеальной текстурой.",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 575,
+        "text": "Не пропустите наши мероприятия в вашем городе!",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 576,
+        "text": "TRAPEZA — комплексные решения для HoReCa!",
+        "page_url": "https://nsk.trapeza.ru/"
+      },
+      {
+        "id": 577,
+        "text": "Заказ Выберите удобный способ оформления заказа: Через сайт Добавьте товары в корзину и оформите заказ онлайн По телефону или эл.почте Позвоните 8 800 200-40-00 или напишите на trapeza@trapeza.ru В офисе Посетите наш офис для личной консультации. Эксперты ответят на ваши вопросы и дадут персональные рекомендации",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 578,
+        "text": "ЗаказВыберите удобный способ оформления заказа:",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 579,
+        "text": "Через сайт Добавьте товары в корзину и оформите заказ онлайн",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 580,
+        "text": "По телефону или эл.почте Позвоните 8 800 200-40-00 или напишите на trapeza@trapeza.ru",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 581,
+        "text": "В офисе Посетите наш офис для личной консультации.",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 582,
+        "text": "Эксперты ответят на ваши вопросы и дадут персональные рекомендации",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 583,
+        "text": "Оплата По безналичному расчёту Товар будет доставлен или доступен для самовывоза после поступления оплаты По наличному расчёту Непосредственно на складе, наличными водителю, а также в нашем офисе Оплата через СБП Мгновенные платежи через приложение вашего банка Банковская карта Оплата с помощью карт Мир, Visa, Mastercard",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 584,
+        "text": "Оплата",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 585,
+        "text": "По безналичному расчёту Товар будет доставлен или доступен для самовывоза после поступления оплаты",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 586,
+        "text": "По наличному расчёту Непосредственно на складе, наличными водителю, а также в нашем офисе",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 587,
+        "text": "Оплата через СБП Мгновенные платежи через приложение вашего банка",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 588,
+        "text": "Банковская карта Оплата с помощью карт Мир, Visa, Mastercard",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 589,
+        "text": "Получение товара Для получения товара физическим лицом потребуется паспорт или иной документ , удостоверяющий личность. Если заказ оформлен на юридическое лицо, дополнительно необходима доверенность на фирменном бланке организации с правом получения ТМЦ.",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 590,
+        "text": "Получение товара Для получения товара физическим лицом потребуется паспорт или иной документ , удостоверяющий личность.",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 591,
+        "text": "Если заказ оформлен на юридическое лицо, дополнительно необходима доверенность на фирменном бланке организации с правом получения ТМЦ.",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 592,
+        "text": "Обработка заказа При размещении заказа до 14:00 в будние дни доставка выполняется на следующий рабочий день, после 14:00 и/или в выходной день - доставка выполняется через один рабочий день.",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 593,
+        "text": "Самовывоз",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 594,
+        "text": "Самовывоз со склада",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 595,
+        "text": "Понедельник — пятница Бесплатно",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 596,
+        "text": "Суббота — воскресенье Выходной",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 597,
+        "text": "Рассчет стоимости доставки",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 598,
+        "text": "Адрес доставки",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 599,
+        "text": "Укажите адрес или передвиньте метку на карте, чтобы рассчитать стоимость доставки",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 600,
+        "text": "Доставка всех товаров по undefined и\n                    области, осуществляется до подъезда или зоны разгрузки силами водителя.",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 601,
+        "text": "Приемка груза осуществляется силами клиента с борта машины.",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 602,
+        "text": "После подтверждения заказа, с вами свяжется менеджер для согласования даты и времени доставки.",
+        "page_url": "https://nsk.trapeza.ru/dostavka_oplata/"
+      },
+      {
+        "id": 603,
+        "text": "Контакты в Новосибирске",
+        "page_url": "https://nsk.trapeza.ru/contacts/"
+      },
+      {
+        "id": 604,
+        "text": "+7 (383) 235-96-96",
+        "page_url": "https://nsk.trapeza.ru/contacts/"
+      },
+      {
+        "id": 605,
+        "text": "info@nsk.trapeza.ru Эл.почта",
+        "page_url": "https://nsk.trapeza.ru/contacts/"
+      },
+      {
+        "id": 606,
+        "text": "Напишите нам",
+        "page_url": "https://nsk.trapeza.ru/contacts/"
+      },
+      {
+        "id": 607,
+        "text": "У Вас есть вопросы?",
+        "page_url": "https://nsk.trapeza.ru/contacts/"
+      },
+      {
+        "id": 608,
+        "text": "Адреса TRAPEZA (группа компаний «Деловая Русь») 27 городов в 7 странах",
+        "page_url": "https://nsk.trapeza.ru/contacts/"
+      },
+      {
+        "id": 609,
+        "text": "Офисы и склады Сервисный центр",
+        "page_url": "https://nsk.trapeza.ru/contacts/"
+      },
+      {
+        "id": 610,
+        "text": "Выберите город",
+        "page_url": "https://nsk.trapeza.ru/contacts/"
+      },
+      {
+        "id": 611,
+        "text": "Ваш браузер не поддерживает видео.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 612,
+        "text": "Оснастили более 27 000 заведений HoReCa с 1990 года",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 613,
+        "text": "Лидирующее торгово- инжиниринговое предприятие в России и СНГ",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 614,
+        "text": "Экспертность",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 615,
+        "text": "Преимущества",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 616,
+        "text": "История",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 617,
+        "text": "Компания Trapeza входит в группу компаний «Деловая Русь».",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 618,
+        "text": "Холдинг успешно работает на рынке 35 лет.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 619,
+        "text": "Мы поставляем передовое оборудование, ингредиенты и товары для предприятий общественного питания, розничной торговли, гостиничного бизнеса и кинотеатров.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 620,
+        "text": "Оснащение",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 621,
+        "text": "Проектирование",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 622,
+        "text": "Собственное производство",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 623,
+        "text": "Патенты и сертификаты",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 624,
+        "text": "Сервис",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 625,
+        "text": "Мебель на заказ",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 626,
+        "text": "Мы предлагаем широкий ассортимент товаров от более 100 лучших производителей из 15 стран мира.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 627,
+        "text": "Посуда и инвентарь",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 628,
+        "text": "Продукты для HoReCa",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 629,
+        "text": "Профессиональная химия и уборочный инвентарь",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 630,
+        "text": "Мы эксклюзивно представляем в России бренды бренды: RoboLabs, Enigma, MenuMaster, Victoria Arduino, Nuova Simonelli, Hamilton Beach.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 631,
+        "text": "В компании есть собственное проектное бюро и штат высококлассных технологов с высшим профильным образованием и большим опытом.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 632,
+        "text": "Наши клиенты получают детально проработанный 3D-план, который позволяет «побывать» на будущей кухне до её создания.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 633,
+        "text": "Мы производим высокотехнологичное оборудование и товары на собственных заводах.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 634,
+        "text": "Мы предлагаем: конкурентную стоимость на рынке, гарантию и сервис.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 635,
+        "text": "Мы внимательно следим за качеством, постоянно совершенствуем предлагаемые продукты и технологии.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 636,
+        "text": "Завод Sikom, основанный в 1992 году, является одним из старейших и наиболее известных произво-дителей оборудования.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 637,
+        "text": "Высокотехнологичное оборудование для фастфуда и ресторанов, экспортируемое в 50+ стран.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 638,
+        "text": "Разрабатываем и производим продукцию для HoReCa: упаковку, добавки, смеси, масла, сыры.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 639,
+        "text": "Наши инновационные разработки патентуются в России, Европе и США.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 640,
+        "text": "Это подтверждает оригинальность оборудования, его высокую эффективность и соответствие самым строгим международным стандартам.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 641,
+        "text": "Оборудование сертифицировано по стандартам NSF, MET, EAC, CE.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 642,
+        "text": "Его используют ведущие предприятия общественного питания в России и других странах.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 643,
+        "text": "В сервисном центре TRAPEZA работают опытные мастера, технические специалисты и инженеры.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 644,
+        "text": "Они осуществляют ремонт, сервис и монтаж, а также консультируют подрядчиков и формируют техническую базу знаний.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 645,
+        "text": "У нас всегда в наличии свыше 8 000 наименований запчастей для оборудования.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 646,
+        "text": "В 2019 году TRAPEZA запустила онлайн-платформу NALADIL.RU для ремонта и монтажа оборудования HoReCa.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 647,
+        "text": "Это значительно расширило географию сервисного обслуживания и повысило его качество.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 648,
+        "text": "За 5 лет с помощью платформы выполнили более 44 000 заявок в 250 городах по всей России!",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 649,
+        "text": "Мебельная фабрика «Интерия» входит в группу компаний «Деловая Русь».",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 650,
+        "text": "Предприятие производит мебель и декор для заведений HoReCa.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 651,
+        "text": "У компании широкий ассортимент: от мягких кресел и диванов до оригинальных барных стоек и торговых островов.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 652,
+        "text": "«Интерия» создает целые интерьерные проекты с индивидуальным подходом.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 653,
+        "text": "Ключевые клиенты: Dodo Brands, Subway, Cinnabon, Krispy Kreme",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 654,
+        "text": "Как мы помогаем бизнесу?",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 655,
+        "text": "Мы берем на себя все этапы — от проектирования до поставки оборудования и поддержки, чтобы вы могли сосредоточиться на развитии своего бизнеса.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 656,
+        "text": "Мы создаем индивидуальные проекты заведений любой сложности: от небольшого кафе до фабрики-кухни",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 657,
+        "text": "Оснащение под ключ",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 658,
+        "text": "Подбор расходников",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 659,
+        "text": "Мы поставляем расходные материалы, одноразовую посуду, упаковку, профессиональную химию и ингредиенты",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 660,
+        "text": "Обучение и поддержка",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 661,
+        "text": "Мы обучаем персонал работать на оборудовании, предоставляем рецептуры, помогаем составить техкарты, а также регулярно проводим мастер-классы",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 662,
+        "text": "История компании",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 663,
+        "text": "1990",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 664,
+        "text": "1991",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 665,
+        "text": "1993",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 666,
+        "text": "2000",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 667,
+        "text": "2001",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 668,
+        "text": "2004",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 669,
+        "text": "2005",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 670,
+        "text": "2009",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 671,
+        "text": "2011",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 672,
+        "text": "2012",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 673,
+        "text": "2013",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 674,
+        "text": "2014",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 675,
+        "text": "2015",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 676,
+        "text": "2016",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 677,
+        "text": "2017",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 678,
+        "text": "2018",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 679,
+        "text": "2019",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 680,
+        "text": "2020",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 681,
+        "text": "2021",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 682,
+        "text": "2023",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 683,
+        "text": "2024",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 684,
+        "text": "2025",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 685,
+        "text": "Михаил Корин основал компанию «Бизнес Россия» (Business Russia) – с неё началась Группа компаний «Деловая Русь»",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      },
+      {
+        "id": 686,
+        "text": "Надёжное сотрудничествоМы гордимся тем, что сотрудничаем с ведущими сетями ресторанов, кафе и розничных магазинов, такими как DODO BRANDS, SUBWAY, NOVIKOV GROUP, Шоколадница, CINNABON и многими другими.",
+        "page_url": "https://nsk.trapeza.ru/about/"
+      }
+    ],
+    "phones": [
+      "+73832359696",
+      "+78002004000"
+    ],
+    "emails": [
+      "info@nsk.trapeza.ru",
+      "trapeza@trapeza.ru"
+    ],
+    "inn": null
+  }
+}

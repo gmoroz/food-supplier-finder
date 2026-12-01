@@ -1,0 +1,873 @@
+{
+  "category": "упаковка для еды",
+  "region": "Новосибирск",
+  "site": {
+    "domain": "nsk.alianspak.ru",
+    "site_url": "https://nsk.alianspak.ru/",
+    "source_url": "https://nsk.alianspak.ru/",
+    "title": "Упаковка оптом от производителя в Новосибирске | АльянсПак",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "Новосибирск",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 2,
+        "text": "Продукция Ведра Банки Стрейч плёнка Барьерная упаковка Полотно термоусадочное Впаиваемая IML-этикетка По вашим чертежам Лента липкая",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 3,
+        "text": "Ведра",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 4,
+        "text": "Банки",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 5,
+        "text": "Стрейч плёнка",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 6,
+        "text": "Барьерная упаковка",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 7,
+        "text": "Полотно термоусадочное",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 8,
+        "text": "Впаиваемая IML-этикетка",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 9,
+        "text": "По вашим чертежам",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 10,
+        "text": "Лента липкая",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 11,
+        "text": "IML",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 12,
+        "text": "Производство",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 13,
+        "text": "Сервис",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 14,
+        "text": "О нас",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 15,
+        "text": "Новости",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 16,
+        "text": "Контакты",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 17,
+        "text": "Офис",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 18,
+        "text": "8 (800) 550-31-23",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 19,
+        "text": "8 (4812) 33-04-85",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 20,
+        "text": "8 (4812) 33-05-27",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 21,
+        "text": "8 (4812) 24-04-18",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 22,
+        "text": "+7 920 333-05-27",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 23,
+        "text": "228311, Смоленск, Памфилова, д 5 оф. 115",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 24,
+        "text": "td-alianspak@mail.ru",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 25,
+        "text": "Склад",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 26,
+        "text": "8(920) 320-62-72",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 27,
+        "text": "214009, г. Смоленск, Рославльское шоссе, 7 километр (Торговая база Разина)",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 28,
+        "text": "Скачать схему проезда",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 29,
+        "text": "Бесплатно по всей России",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 30,
+        "text": "Скачать каталог",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 31,
+        "text": "Обратная связь",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 32,
+        "text": "Пластиковая тара",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 33,
+        "text": "Оптовые продажи с доставкой по всей России",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 34,
+        "text": "В каталог",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 35,
+        "text": "Вплавляемые IML этикетки",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 36,
+        "text": "для упаковки любых размеров",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 37,
+        "text": "Подробнее",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 38,
+        "text": "Пластиковые ведра",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 39,
+        "text": "для пищевых продуктов",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 40,
+        "text": "Заказать",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 41,
+        "text": "для пищевой продукции и непродовольственных товаров",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 42,
+        "text": "Производство индивидуальной упаковки",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 43,
+        "text": "по вашим чертежам",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 44,
+        "text": "Пластиковые банки для меда",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 45,
+        "text": "Любой продукт не дойдет до покупателя в целости без правильной упаковки.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 46,
+        "text": "Наша компания предлагает широкий ассортимент товаров для хранения, транспортировки и реализации пищевой и химической продукции, детских товаров, косметики, парфюмерии, крепежных изделий.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 47,
+        "text": "У нас есть контейнеры, а также ведра разных форм и объемов.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 48,
+        "text": "Наша продукция подходит для производственных цехов, сетей общественного питания, магазинов и гипермаркетов.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 49,
+        "text": "Мы — производители пластиковой тары для нужд пищевого и непищевого производств.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 50,
+        "text": "Предлагаем декорирование жесткой пластиковой тары по технологии IML.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 51,
+        "text": "В процессе производства полипропиленовая пленка проходит процесс спаивания с упаковкой, становясь с ней единым целым.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 52,
+        "text": "Контейнеры, банки, изготовленные по такой технологии на 15-20% прочнее, защищены от подделок, выгодно выделяют ваш товар на полках магазинов.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 53,
+        "text": "Пластиковая тара оптом от компании АльянсПак",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 54,
+        "text": "Ассортимент упаковочных материалов",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 55,
+        "text": "Банки круглые, овальные, прямоугольные, стадион. От 0,015 л до 1 л — для продуктов, меда, пресервов, краски.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 56,
+        "text": "Ведра. До 20 л — квадратные, круглые, прямоугольные.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 57,
+        "text": "Барьерная упаковка. Покрывные и термоусадочные пленки, разные типы пакетов — вакуумные, термоусадочные, под газ.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 58,
+        "text": "Стрейч-пленка в рулонах.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 59,
+        "text": "Контейнеры, изготовленные из полипропилена, имеют ряд плюсов: У нас вы можете заказать пластиковую тару оптом от производителя.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 60,
+        "text": "Все продукция в каталоге имеет необходимые сертификаты качества.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 61,
+        "text": "Мы индивидуально подходим к каждому заказу.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 62,
+        "text": "Постоянным покупателям предлагаем выгодные условия сотрудничества.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 63,
+        "text": "Работаем с мелкими и крупными сегментами рынка.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 64,
+        "text": "Упаковку отправляем в любой регион России.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 65,
+        "text": "Чтобы купить пластиковую тару оптом, оставляйте заявку в форме обратной связи на сайте.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 66,
+        "text": "Наш менеджер перезвонит в течение часа, чтобы уточнить подробности, рассказать об условиях оплаты, способах доставки.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 67,
+        "text": "Преимущества полимерной тары",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 68,
+        "text": "небольшой вес — транспортировка даже большой партии упаковки не вызовет затруднений;",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 69,
+        "text": "экологическая безопасность — пластик не выделяет токсичных веществ, поэтому соответствует гигиеническим, а также санитарным нормам, установленным для пищевой продукции;",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 70,
+        "text": "универсальность — можно фасовать любые типы товаров: жидкие, сыпучие продукты, косметические средства, крепежные изделия;",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 71,
+        "text": "широкий ассортимент — большой выбор объемов и форм позволяет подобрать идеальную упаковку для любой задачи;",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 72,
+        "text": "долгий срок службы — тара прочная, подходит для транспортировки продукции на большие расстояния;",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 73,
+        "text": "низкая цена — выгодно заказывать большие партии;",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 74,
+        "text": "возможность вторичной переработки — сырье после использования не накапливается на свалках.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 75,
+        "text": "Выгодное сотрудничество с Альянспак",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 76,
+        "text": "Познакомьтесь с нашим производством за 5 минут",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 77,
+        "text": "Каталог упаковочных материалов",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 78,
+        "text": "Круглые",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 79,
+        "text": "Прямоугольные",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 80,
+        "text": "Квадратные",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 81,
+        "text": "Овальные",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 82,
+        "text": "Под запайку",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 83,
+        "text": "Стадион",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 84,
+        "text": "Тубы",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 85,
+        "text": "Получить прайс сейчас",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 86,
+        "text": "Получить цены",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 87,
+        "text": "Даю согласие на обработку персональных данных",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 88,
+        "text": "Вы в поисках новых решений для упаковки своего товара?",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 89,
+        "text": "Соусы",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 90,
+        "text": "Молочная продукция, сыры",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 91,
+        "text": "Морепродукты, рыба",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 92,
+        "text": "Мясные изделия",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 93,
+        "text": "Разносолы, маринады",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 94,
+        "text": "Лаки, краски, грунтовки",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 95,
+        "text": "Продукты химической промышленности",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 96,
+        "text": "Товары для детей",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 97,
+        "text": "Косметика и парфюмерия",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 98,
+        "text": "Крепёжные изделия",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 99,
+        "text": "Открыть все сферы применения Все сферы применения",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 100,
+        "text": "IML-этикетка",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 101,
+        "text": "Хотите выделить свой продукт среди конкурентов?",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 102,
+        "text": "Технология IML самый прогрессивный на сегодня метод декорирования жёсткой пластиковой тары, когда полипропиленовая этикетка помещается в форму, в которую затем заливается полипропилен.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 103,
+        "text": "Он спаивается с упаковкой и, застывая, принимает вид изделия.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 104,
+        "text": "Результат - этикетка и упаковка становятся единым целым.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 105,
+        "text": "Бесплатное хранение Храним запасы наших клиентов на своём складе",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 106,
+        "text": "Бесплатное хранение",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 107,
+        "text": "Храним запасы наших клиентов на своём складе",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 108,
+        "text": "Круглосуточное производство Наш завод работает 24 часа в сутки. Производительность – более 600 тонн в месяц",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 109,
+        "text": "Круглосуточное производство",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 110,
+        "text": "Наш завод работает 24 часа в сутки.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 111,
+        "text": "Производительность – более 600 тонн в месяц",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 112,
+        "text": "Собственная лаборатория качества Сертификация согласно требованиям Таможенного и Европейского союзов",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 113,
+        "text": "Собственная лаборатория качества",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 114,
+        "text": "Сертификация согласно требованиям Таможенного и Европейского союзов",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 115,
+        "text": "Доставка по России На нашем сайте можно купить упаковку для товара оптом с доставкой по России крупными партиями",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 116,
+        "text": "Доставка по России",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 117,
+        "text": "На нашем сайте можно купить упаковку для товара оптом с доставкой по России крупными партиями",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 118,
+        "text": "Большой ассортимент Широкое разнообразие упаковочных материалов оптом от производителя под ваши цели",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 119,
+        "text": "Большой ассортимент",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 120,
+        "text": "Широкое разнообразие упаковочных материалов оптом от производителя под ваши цели",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 121,
+        "text": "Мы обеспечим вам максимально комфортное и эффективное сотрудничество",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 122,
+        "text": "Работа с мелкими и крупным сегментами рынка",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 123,
+        "text": "Свободные складские остатки",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 124,
+        "text": "Адресная работа с каждым клиентом",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 125,
+        "text": "25 апр 2024 Маркировка пластика: требования, знаки, расшифровка Расскажем о классификация пластика и бытовой маркировки тары.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 126,
+        "text": "25 апр 2024",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 127,
+        "text": "Маркировка пластика: требования, знаки, расшифровка",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 128,
+        "text": "Расскажем о классификация пластика и бытовой маркировки тары.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 129,
+        "text": "14 янв 2021 Внимание! Снята с производства...",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 130,
+        "text": "14 янв 2021",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 131,
+        "text": "Внимание!",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 132,
+        "text": "Снята с производства...",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 133,
+        "text": "14 янв 2021 Новинка! В ассортименте появились новинка....",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 134,
+        "text": "Новинка!",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 135,
+        "text": "В ассортименте появились новинка....",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 136,
+        "text": "Просто оставьте заявку",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 137,
+        "text": "В течение часа с вами свяжется наш менеджер и проконсультирует вас",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 138,
+        "text": "Отправить",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 139,
+        "text": "ООО «ТД АЛЬЯНСПАК»",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 140,
+        "text": "ИНН 6732155010, КПП 673201001 ОГРН 1176733022542, ОКПО 20405041 р/c 40702810259000003211 БИК 046614632 к/c 30101810000000000632",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 141,
+        "text": "ФИО для подписи Петроченкова Н.П.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 142,
+        "text": "Склад: 214009, г. Смоленск, Рославльское шоссе, 7 километр (Торговая база Разина)",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 143,
+        "text": "Режим работы: пн-пт: 9:00-17:00",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 144,
+        "text": "Заказать обратный звонок",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 145,
+        "text": "© 2019 ООО «АльянсПак»,  Новосибирск",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 146,
+        "text": "Политика конфиденциальности",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 147,
+        "text": "Смоленск Москва Курск Белгород Краснодар Севастополь Симферополь Калуга Воронеж Липецк Ростов-на-Дону Волгоград Казань Уфа Екатеринбург Омск Новосибирск Иркутск Тверь Тула Нижний Новгород Саратов Тамбов",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 148,
+        "text": "Ваш город Новосибирск?",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 149,
+        "text": "Да Выбрать город",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 150,
+        "text": "Выше имя",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 151,
+        "text": "Телефон",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 152,
+        "text": "Комментарий",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 153,
+        "text": "Заказать звонок",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 154,
+        "text": "Название предприятия",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 155,
+        "text": "Контактное лицо",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 156,
+        "text": "Город",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 157,
+        "text": "Номер телефона",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 158,
+        "text": "Ваш e-mail",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 159,
+        "text": "Оставить заявку",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 160,
+        "text": "Ваше имя",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 161,
+        "text": "Доставка",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 162,
+        "text": "Доставка по городу и до транспортной компании бесплатно.",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 163,
+        "text": "(Подробности и условия узнавайте у менеджера по тел.: 8-920-333-05-27",
+        "page_url": "https://nsk.alianspak.ru/"
+      },
+      {
+        "id": 164,
+        "text": "Главная",
+        "page_url": "https://nsk.alianspak.ru/contacts"
+      },
+      {
+        "id": 165,
+        "text": "Контакты АльянсПак",
+        "page_url": "https://nsk.alianspak.ru/contacts"
+      },
+      {
+        "id": 166,
+        "text": "Написать нам",
+        "page_url": "https://nsk.alianspak.ru/contacts"
+      },
+      {
+        "id": 167,
+        "text": "Главный офис и склад АльянсПак в Смоленске",
+        "page_url": "https://nsk.alianspak.ru/contacts"
+      },
+      {
+        "id": 168,
+        "text": "Офис: 214000, Смоленск, ул. Глинки, д 4 А",
+        "page_url": "https://nsk.alianspak.ru/contacts"
+      },
+      {
+        "id": 169,
+        "text": "Реквизиты",
+        "page_url": "https://nsk.alianspak.ru/contacts"
+      },
+      {
+        "id": 170,
+        "text": "Общество с ограниченной ответственностью «Торговый дом Альянспак» Юридический адрес: 214000, Смоленск, ул. Глинки, д 4 А ОГРН: 1176733022542 ИНН: 6732155010 КПП: 673201001",
+        "page_url": "https://nsk.alianspak.ru/contacts"
+      }
+    ],
+    "phones": [
+      "+74812240418",
+      "+74812330485",
+      "+74812330527",
+      "+78005503123",
+      "+79203330527"
+    ],
+    "emails": [
+      "td-alianspak@mail.ru"
+    ],
+    "inn": "6732155010"
+  }
+}

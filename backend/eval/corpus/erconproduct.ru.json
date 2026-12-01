@@ -1,0 +1,725 @@
+{
+  "category": "овощи",
+  "region": "Москва",
+  "site": {
+    "domain": "erconproduct.ru",
+    "site_url": "https://erconproduct.ru/",
+    "source_url": "https://erconproduct.ru",
+    "title": "ГК «Эрконпродукт»",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "Овощная и молочная консервация",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 2,
+        "text": "О нас",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 3,
+        "text": "Новости",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 4,
+        "text": "Бренды Фрау Марта Tomatti Овощная сказка Красная Линия Канада Грин Молочная страна Любимая классика Koshechka Смолена Наша малаша",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 5,
+        "text": "Фрау Марта",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 6,
+        "text": "Tomatti",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 7,
+        "text": "Овощная сказка",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 8,
+        "text": "Красная Линия",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 9,
+        "text": "Канада Грин",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 10,
+        "text": "Молочная страна",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 11,
+        "text": "Любимая классика",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 12,
+        "text": "Koshechka",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 13,
+        "text": "Смолена",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 14,
+        "text": "Наша малаша",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 15,
+        "text": "Кондитерские начинки Сгущенное молоко Вареное сгущенное молоко Начинки на молочной основе Начинки на молочной основе 220°C Кремы фруктово-ягодные 220°C Начинки с кусочками фруктов 220°C",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 16,
+        "text": "Сгущенное молоко",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 17,
+        "text": "Вареное сгущенное молоко",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 18,
+        "text": "Начинки на молочной основе",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 19,
+        "text": "Начинки на молочной основе 220°C",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 20,
+        "text": "Кремы фруктово-ягодные 220°C",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 21,
+        "text": "Начинки с кусочками фруктов 220°C",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 22,
+        "text": "Карьера",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 23,
+        "text": "Контакты",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 24,
+        "text": "Ru En",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 25,
+        "text": "Цветная сгущёнка с необычными вкусами",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 26,
+        "text": "Узнать больше",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 27,
+        "text": "Любимый бренд в новом дизайне!",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 28,
+        "text": "Молочная Страна",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 29,
+        "text": "Любимый десерт взрослых и детей!",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 30,
+        "text": "Смотреть все бренды",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 31,
+        "text": "Наши бренды представлены по всей России и имеют высокие показатели качества",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 32,
+        "text": "Все Овощная консервация Молочная консервация",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 33,
+        "text": "dairy vegetable",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 34,
+        "text": "Молочная",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 35,
+        "text": "консервация",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 36,
+        "text": "Овощная",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 37,
+        "text": "Наши награды",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 38,
+        "text": "продукт года",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 39,
+        "text": "2021 2026",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 40,
+        "text": "лучший продукт",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 41,
+        "text": "Лидер по объемам поставок",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 42,
+        "text": "овощной и молочной консервации, молочного сырья и фруктово-ягодных наполнителей",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 43,
+        "text": "на рынке",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 44,
+        "text": "30 лет",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 45,
+        "text": "сотрудников",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 46,
+        "text": "1 000 +",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 47,
+        "text": "банок производится в год",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 48,
+        "text": "320 млн",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 49,
+        "text": "упаковки является перерабатываемой",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 50,
+        "text": "96,7 %",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 51,
+        "text": "Узнать больше о производстве",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 52,
+        "text": "Свое производство",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 53,
+        "text": "C поля в банку",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 54,
+        "text": "полный цикл производства",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 55,
+        "text": "Сбалансированный портфель брендов",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 56,
+        "text": "30 лет на рынке",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 57,
+        "text": "Развитая логистическая сеть",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 58,
+        "text": "СТМ ®",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 59,
+        "text": "производство под собственными торговыми марками",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 60,
+        "text": "Все новости и события",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 61,
+        "text": "Новости и события",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 62,
+        "text": "Актуальные новости, независимая оценка продуктов наших брендов, обзоры новинок, полезные статьи.",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 63,
+        "text": "24.11 Новинки ЭРКОНПРОДУКТ представляет новые вкусы сгущёнки Koshechka: «Таро латте» и «Масала чай» Подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 64,
+        "text": "28.09 Награды Три продукта ЭРКОНПРОДУКТ получили золотые медали конкурса «Продукт года 2026» Подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 65,
+        "text": "18.09 События КАК ЭРКОНПРОДУКТ ПРОВЁЛ ЛЕТО Подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 66,
+        "text": "31.08 События Юбилейный праздник: 90 лет Руднянскому консервному комбинату Подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 67,
+        "text": "02.07 Новости ЭРКОНПРОДУКТ презентует четыре новых вкуса цветной сгущёнки Koshechka Подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 68,
+        "text": "01.06 Новости 90 лет истории, труда и развития Подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 69,
+        "text": "23.03 Новинки Выбираем комфорт: низколактозные новинки бренда «Молочная страна» Подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 70,
+        "text": "20.03 Новинки Чёрная сгущёнка Koshechka: продукт, который меняет правила привычных блюд Подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 71,
+        "text": "10.03 Новости Масленичная эстафета по всей стране: блины, улыбки и яркие вкусы от Эрконпродукт Подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 72,
+        "text": "05.02 Новинки Встречайте десертные новинки от «Фрау Марта» без сахара Подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 73,
+        "text": "Предыдущая новость",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 74,
+        "text": "Следующая новость",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 75,
+        "text": "Наши партнеры",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 76,
+        "text": "Горячая линия",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 77,
+        "text": "8 800 700 98 07",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 78,
+        "text": "Пишите нам",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 79,
+        "text": "info@erconproduct.ru",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 80,
+        "text": "Бренды",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 81,
+        "text": "Кондитерские начинки",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 82,
+        "text": "©",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 83,
+        "text": "Политика конфиденциальности",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 84,
+        "text": "Создание сайта - Liqium",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 85,
+        "text": "Мы рады ответить",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 86,
+        "text": "на ваши вопросы",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 87,
+        "text": "Даю согласие на обработку персональных данных",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 88,
+        "text": "Отправить",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 89,
+        "text": "Благодарим за обращение, ваша заявка принята.",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 90,
+        "text": "Наш специалист скоро свяжется с вами.",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 91,
+        "text": "Откликнуться на вакансию",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 92,
+        "text": "Имя Фамилия",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 93,
+        "text": "Ваш контактный номер телефона?",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 94,
+        "text": "Ваш контактный адрес почты?",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 95,
+        "text": "О себе*",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 96,
+        "text": "Прикрепить файл",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 97,
+        "text": "Я прочитал(-а) и соглашаюсь с условиями обработки персональных данных",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 98,
+        "text": "Оставить заявку",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 99,
+        "text": "Согласен Не согласен",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 100,
+        "text": "Мы используем файлы cookie для корректной работы сайта - подробнее",
+        "page_url": "https://erconproduct.ru"
+      },
+      {
+        "id": 101,
+        "text": "/bitrix/templates/erkonproduct/includes/formHelp.php",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 102,
+        "text": "Центральный офис",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 103,
+        "text": "+7 (495) 419-29-82",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 104,
+        "text": "125252, г. Москва, ул. Авиаконструктора Микояна, 12",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 105,
+        "text": "Показать схему проезда",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 106,
+        "text": "Представительства",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 107,
+        "text": "СЗФО",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 108,
+        "text": "Санкт-Петербург, ул. Предпортовая, д.8, оф. 304-306",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 109,
+        "text": "+7 (812) 415-22-66 ,",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 110,
+        "text": "+7 (812) 415-22-25",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 111,
+        "text": "piter@erconproduct.ru",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 112,
+        "text": "УФО",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 113,
+        "text": "Екатеринбург, Никольский переулок, 1, пом. 35",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 114,
+        "text": "+7 (343) 379-28-22",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 115,
+        "text": "ekat@erconproduct.ru",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 116,
+        "text": "СФО И ДВФО",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 117,
+        "text": "Новосибирск, Толмачевское ш., 43/4, оф. 215",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 118,
+        "text": "+7 (383) 303-15-33 ,",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 119,
+        "text": "+7 (383) 303-19-17",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 120,
+        "text": "sfo@erconproduct.ru",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 121,
+        "text": "ПФО",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 122,
+        "text": "Саратов",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 123,
+        "text": "+7 (917) 216-4777",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 124,
+        "text": "pfo@erconproduct.ru",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 125,
+        "text": "ЮФО",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 126,
+        "text": "Краснодар",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 127,
+        "text": "+7 (988) 410-8398",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 128,
+        "text": "yug@erconproduct.ru",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 129,
+        "text": "ВЭД",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 130,
+        "text": "export@erconproduct.ru",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 131,
+        "text": "МАРКЕТИНГ",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 132,
+        "text": "meet@erconproduct.ru",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 133,
+        "text": "ЗАКУПКИ",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 134,
+        "text": "КОНДИТЕРСКИЕ НАЧИНКИ",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 135,
+        "text": "b2b@erconproduct.ru",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 136,
+        "text": "Будем рады вам помочь",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 137,
+        "text": "Как к Вам обращаться?",
+        "page_url": "https://erconproduct.ru/contacts/"
+      },
+      {
+        "id": 138,
+        "text": "Текст сообщения",
+        "page_url": "https://erconproduct.ru/contacts/"
+      }
+    ],
+    "phones": [
+      "+73433792822",
+      "+73833031533",
+      "+73833031917",
+      "+74954192982",
+      "+78007009807",
+      "+78124152225",
+      "+78124152266",
+      "+79172164777",
+      "+79884108398"
+    ],
+    "emails": [
+      "b2b@erconproduct.ru",
+      "ekat@erconproduct.ru",
+      "export@erconproduct.ru",
+      "info@erconproduct.ru",
+      "meet@erconproduct.ru",
+      "pfo@erconproduct.ru",
+      "piter@erconproduct.ru",
+      "sfo@erconproduct.ru",
+      "yug@erconproduct.ru"
+    ],
+    "inn": null
+  }
+}

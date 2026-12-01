@@ -1,0 +1,2182 @@
+{
+  "category": "мясо",
+  "region": "Краснодар",
+  "site": {
+    "domain": "centr-oborudovaniya.ru",
+    "site_url": "https://centr-oborudovaniya.ru/",
+    "source_url": "https://centr-oborudovaniya.ru",
+    "title": "ООО «Центр оборудования»",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "О компании",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 2,
+        "text": "Доставка и оплата",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 3,
+        "text": "Возврат и обмен",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 4,
+        "text": "Контакты",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 5,
+        "text": "Статьи",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 6,
+        "text": "Войти в кабинет",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 7,
+        "text": "Регионы РФ - Звонок бесплатный",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 8,
+        "text": "8 (800) 505-42-90",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 9,
+        "text": "Регионы РФ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 10,
+        "text": "Ваш город ?",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 11,
+        "text": "Да Выбрать другой город",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 12,
+        "text": "Выбрать город:",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 13,
+        "text": "Москва",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 14,
+        "text": "Краснодар",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 15,
+        "text": "Ростов-на-Дону",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 16,
+        "text": "Обратный звонок",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 17,
+        "text": "Каталог товаров",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 18,
+        "text": "0",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 19,
+        "text": "Корзина 0 0 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 20,
+        "text": "Готовые комплекты для бизнеса Назад Готовые комплекты для бизнеса Оборудование для ПВЗ Кофейные станции",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 21,
+        "text": "Назад",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 22,
+        "text": "Готовые комплекты для бизнеса",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 23,
+        "text": "Оборудование для ПВЗ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 24,
+        "text": "Кофейные станции",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 25,
+        "text": "РАСПРОДАЖА",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 26,
+        "text": "ПРОФЕССИОНАЛЬНАЯ СЕРИЯ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 27,
+        "text": "ИЗ ПИЩЕВОЙ СТАЛИ (AISI 304)",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 28,
+        "text": "ВАННЫ МОЕЧНЫЕ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 29,
+        "text": "Ванны для дефростации",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 30,
+        "text": "БАРНЫЕ СТАНЦИИ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 31,
+        "text": "Барное оборудование",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 32,
+        "text": "СТОЛЫ РАЗДЕЛОЧНЫЕ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 33,
+        "text": "СТОЛЫ-ТУМБЫ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 34,
+        "text": "СТОЛЫ ДЛЯ СБОРА ОТХОДОВ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 35,
+        "text": "Кондитерские столы",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 36,
+        "text": "СТЕЛЛАЖИ КУХОННЫЕ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 37,
+        "text": "СТЕЛЛАЖИ ДЛЯ СУШКИ ПОСУДЫ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 38,
+        "text": "СТЕЛЛАЖИ ДЛЯ СКЛАДА",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 39,
+        "text": "ПОЛКИ КУХОННЫЕ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 40,
+        "text": "ПОДСТАВКИ И ПОДТОВАРНИКИ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 41,
+        "text": "ТЕЛЕЖКИ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 42,
+        "text": "КРЮКИ, КОЛЬЦА, ПРОТИВНИ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 43,
+        "text": "ЗОНТЫ ВЕНТИЛЯЦИОННЫЕ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 44,
+        "text": "ГАСТРОЕМКОСТИ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 45,
+        "text": "УРНЫ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 46,
+        "text": "Кронштейны",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 47,
+        "text": "ШКАФЫ КУХОННЫЕ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 48,
+        "text": "СТЕЛЛАЖИ ДЛЯ СОЗРЕВАНИЯ СЫРА",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 49,
+        "text": "СТОЛЫ СОРТИРОВОЧНЫЕ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 50,
+        "text": "НЕРЖАВЕЮЩИЙ ЛИСТ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 51,
+        "text": "Показать ещё",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 52,
+        "text": "Распродажа!",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 53,
+        "text": "Перейти в каталог",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 54,
+        "text": "Цена со скидкой 25000 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 55,
+        "text": "Стол разделочный ПРОФ СРН-1000/600/870 ПС НЕРЖ ТР СВАРН",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 56,
+        "text": "Современный дизайн в итальянском стиле!",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 57,
+        "text": "Максимальная прочность!",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 58,
+        "text": "Легко чистится и обслуживается!",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 59,
+        "text": "Перейти к товару",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 60,
+        "text": "Нейтральное оборудование из нержавейки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 61,
+        "text": "с оперативной доставкой на ваш объект",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 62,
+        "text": "по выгодной цене",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 63,
+        "text": "Популярные категории",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 64,
+        "text": "Более 2 000 товаров",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 65,
+        "text": "в каталог",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 66,
+        "text": "ВАННЫ МОЕЧНЫЕ 45",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 67,
+        "text": "БАРНЫЕ СТАНЦИИ 2",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 68,
+        "text": "СТОЛЫ РАЗДЕЛОЧНЫЕ 40",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 69,
+        "text": "показать еще",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 70,
+        "text": "Новые поступления",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 71,
+        "text": "/",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 72,
+        "text": "Товар",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 73,
+        "text": "Цена",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 74,
+        "text": "Кол-во",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 75,
+        "text": "Быстрый просмотр",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 76,
+        "text": "Под заказ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 77,
+        "text": "Стол производственный разделочный без борта СРН(304/304)-1800х800х870 мм, каркас нержавеющая труба, полка",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 78,
+        "text": "ООО \"Центр оборудования\"",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 79,
+        "text": "Артикул: СРН(304/304)-1800/800/870 ПС НЕРЖ ТР СВАРНОЙ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 80,
+        "text": "Стол разделочный без борта , столешница: нерж. сталь марки AISI304, толщина 0,8 мм , ЛДСП; каркас сварной,нержавеющая труба 40х40 полка сплошная нерж. сталь AISI304 , толщиной 0,8 мм.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 81,
+        "text": "89 397 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 82,
+        "text": "Предзаказ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 83,
+        "text": "Количество :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 84,
+        "text": "Купить в 1 клик",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 85,
+        "text": "К сравнению",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 86,
+        "text": "Ростов-на-Дону в наличии",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 87,
+        "text": "Москва,доставка в ПВЗ 2дн",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 88,
+        "text": "г. Краснодар в наличии",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 89,
+        "text": "Ванна моечная односекционная ВМ-1/400*270 ОЦ ОТВ гл. 300 (500/400/870) на каркасе из оцинкованного уголка",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 90,
+        "text": "Артикул: ВМ-1/400*270 ОЦ ОТВ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 91,
+        "text": "Ванна моечная ВМ-1/400*270 ОЦ ОТВ.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 92,
+        "text": "Сварная чаша.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 93,
+        "text": "Нержавеющая сталь AISI 430.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 94,
+        "text": "Размер чаши 400х270 мм.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 95,
+        "text": "Оцинкованный каркас.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 96,
+        "text": "Отверстия под смеситель: 1.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 97,
+        "text": "Комплектацию и размеры уточняйте при заказе.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 98,
+        "text": "Глубина емкости, мм",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 99,
+        "text": "300",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 100,
+        "text": "Наличие борта",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 101,
+        "text": "без борта",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 102,
+        "text": "Длина, мм.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 103,
+        "text": "500",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 104,
+        "text": "Параметры",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 105,
+        "text": "В наличии 15",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 106,
+        "text": "7 700 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 107,
+        "text": "В корзину",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 108,
+        "text": "Ванна моечная односекционная ВМ-1/600*570 ОЦ ОТВ гл. 400 (700/700/870) на каркасе из оцинкованного уголка",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 109,
+        "text": "Артикул: ВМ-1/600*570 ОЦ ОТВ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 110,
+        "text": "Ванна моечная ВМ-1/600*570 ОЦ ОТВ.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 111,
+        "text": "Размер чаши 630х600 мм.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 112,
+        "text": "400",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 113,
+        "text": "700",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 114,
+        "text": "В наличии 12",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 115,
+        "text": "12 500 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 116,
+        "text": "Новинка",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 117,
+        "text": "Кронштейн оцинкованный ЭКОНОМ 370 х 450 х 50 мм, разборный",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 118,
+        "text": "Артикул: нет",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 119,
+        "text": "1 000 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 120,
+        "text": "Зонт вытяжной пристенный ЗВП-1000/800/350 НЕРЖ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 121,
+        "text": "Артикул: ЗВП-1000/800/350 НЕРЖ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 122,
+        "text": "Зонт вытяжной пристенный, выполнен из нерж. стали AISI 430, толщина металла 0,8 мм.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 123,
+        "text": "Отверстие диаметром 200 мм.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 124,
+        "text": "Жироулавливатель лабиринтный нерж.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 125,
+        "text": "Без электрики.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 126,
+        "text": "Без вентилятора.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 127,
+        "text": "Длина, мм",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 128,
+        "text": "1000",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 129,
+        "text": "Высота",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 130,
+        "text": "350",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 131,
+        "text": "Вариант установки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 132,
+        "text": "Пристенный",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 133,
+        "text": "Тип",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 134,
+        "text": "Вытяжной",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 135,
+        "text": "В наличии 2",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 136,
+        "text": "32 400 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 137,
+        "text": "30 780 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 138,
+        "text": "Пластина нержавеющая AISI304 1,5х200х200 шлифованная в пленке, в упаковке 5 шт",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 139,
+        "text": "В наличии 1",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 140,
+        "text": "2 700 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 141,
+        "text": "Пластина нержавеющая AISI304 1,5х300х300 шлифованная в пленке, в упаковке 5 шт",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 142,
+        "text": "4 800 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 143,
+        "text": "Лист нержавеющий AISI 430 0,8х1250х2500  2В+LPE (лазерная пленка)",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 144,
+        "text": "Лист нержавеющий, марка стали AISI 430, 0,8х1250х2500, 2B+LPE",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 145,
+        "text": "5 700 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 146,
+        "text": "Специальное предложение",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 147,
+        "text": "Срок изготовления 5-7 дн",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 148,
+        "text": "Усиленный стеллаж оцинкованный 2000/800/3000h, 4 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 149,
+        "text": "Усиленный складской оцинкованный стеллаж 2000/800/3000h, 4 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 150,
+        "text": "61 050 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 151,
+        "text": "Усиленный стеллаж оцинкованный 2000/1000/3000h, 4 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 152,
+        "text": "Усиленный складской оцинкованный стеллаж 2000/1000/3000h, 4 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 153,
+        "text": "77 137 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 154,
+        "text": "Рукомойник консольный цельнотянутый РКц",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 155,
+        "text": "Артикул: РКц",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 156,
+        "text": "Рукомойник настенный РКц.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 157,
+        "text": "Цельнотянутая чаша.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 158,
+        "text": "Размер чаши 300*240 мм.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 159,
+        "text": "Глубина 200 мм.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 160,
+        "text": "200",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 161,
+        "text": "с бортом",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 162,
+        "text": "370",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 163,
+        "text": "8 700 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 164,
+        "text": "Усиленный стеллаж оцинкованный 2000/600/3000h, 4 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 165,
+        "text": "Усиленный складской оцинкованный стеллаж 2000/600/3000h, 4 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 166,
+        "text": "53 212 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 167,
+        "text": "Усиленный стеллаж оцинкованный 2000/1000/2000h, 3 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 168,
+        "text": "Усиленный складской оцинкованный стеллаж 2000/1000/2000h, 3 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 169,
+        "text": "58 000 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 170,
+        "text": "Усиленный стеллаж оцинкованный 2000/800/2000h, 3 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 171,
+        "text": "Усиленный складской оцинкованный стеллаж 2000/800/2000h, 3 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 172,
+        "text": "48 000 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 173,
+        "text": "Усиленный стеллаж оцинкованный 2000/600/2000h, 3 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 174,
+        "text": "Усиленный складской оцинкованный стеллаж 2000/600/2000h, 3 полки",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 175,
+        "text": "42 000 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 176,
+        "text": "Стеллаж нерж. для созревания сыра AISI 304, 1800/750/2580 мм",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 177,
+        "text": "436 000 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 178,
+        "text": "407 000 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 179,
+        "text": "Барная станция 2000/700(830)/870 нержав. сталь, базовый комплект",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 180,
+        "text": "Барная станция 2000/700(830)/870 мм нерж. сталь AISI 430",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 181,
+        "text": "В наличии 7",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 182,
+        "text": "Рукомойник консольный сварной РК-400",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 183,
+        "text": "Артикул: РК-400",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 184,
+        "text": "Рукомойник настенный РК-400.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 185,
+        "text": "В наличии 37",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 186,
+        "text": "9 700 руб.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 187,
+        "text": "Закрыть",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 188,
+        "text": "Я выражаю согласие на передачу и обработку персональных данных в соответствии с Политикой конфиденциальности (согласно категориям и целям, поименованным в п. 4.2.2-4.2.3)",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 189,
+        "text": "Отзывы",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 190,
+        "text": "все отзывы",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 191,
+        "text": "Купили нейтральное оборудование из нержавейки несколько месяцев назад, и довольны покупкой.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 192,
+        "text": "Процесс заказа был быстрым и простым, а доставка произошла вовремя.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 193,
+        "text": "Сергей",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 194,
+        "text": "Я долго искал качественное нейтральное оборудование, и, наконец, нашел идеальный вариант из нержавейки!",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 195,
+        "text": "Мы использовали его каждодневно, и оно выдерживает все нагрузки.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 196,
+        "text": "Особенно радует, что такой материал не боится влаги и легко очищается от загрязнений.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 197,
+        "text": "Леонид",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 198,
+        "text": "Закажите нейтральное оборудование из нержавейки с оперативной доставкой",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 199,
+        "text": "Компания «Центр оборудования» предлагает широкий ассортимент нейтрального оборудования из нержавейки, идеального для профессиональных кухонь и предприятий общественного питания.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 200,
+        "text": "Если вы ищете, где купить нейтральное оборудование, вы обратились по адресу!",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 201,
+        "text": "Работаем на рынке с 2009 года, и за это время зарекомендовали себя как надежный производитель и поставщик, который предлагает качественные решения по конкурентным ценам.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 202,
+        "text": "В нашем интернет-магазине вы найдете все необходимые элементы нейтрального оборудования из нержавейки.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 203,
+        "text": "Располагаем большим складским запасом в городах Ростов-на-Дону и Краснодар, что позволяет нам быстро выполнять заказы и обеспечивать наших клиентов необходимыми товарами в любые сроки.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 204,
+        "text": "В Москве работает пункт выдачи заказов: перемещение товара в ПВЗ — от 2 до 5 дней (зависит от товара).",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 205,
+        "text": "Срок готовности заказа к выдаче подтверждает менеджер.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 206,
+        "text": "Все предложенное оборудование сертифицировано и соответствует высоким стандартам качества, что гарантирует его долгий срок службы и надежность в эксплуатации.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 207,
+        "text": "Мы понимаем потребности наших клиентов и стремимся обеспечить не только отличное качество, но и доступные цены.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 208,
+        "text": "Наша команда всегда готова предоставить консультации и помощь в выборе нейтрального оборудования, подходящего именно для ваших нужд.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 209,
+        "text": "Компания «Центр оборудования» - ваш надежный партнер в сфере поставок профессионального кухонного оборудования.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 210,
+        "text": "Выгодные цены",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 211,
+        "text": "на продукцию",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 212,
+        "text": "Доставка",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 213,
+        "text": "во все регионы",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 214,
+        "text": "Скидка до 5%",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 215,
+        "text": "на второй товар в заказе (применяется автоматически в корзине)",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 216,
+        "text": "Напишите нам в MAX: +79184964123",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 217,
+        "text": "ooo-co@mail.ru",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 218,
+        "text": "Как нас найти?",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 219,
+        "text": "© 2009 - 2026 Политика конфиденциальности",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 220,
+        "text": "Разработка интернет-магазина в megagroup.ru",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 221,
+        "text": "Войдите",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 222,
+        "text": "Чтобы делать покупки, пользоваться скидками и баллами",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 223,
+        "text": "Регистрация",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 224,
+        "text": "Войти",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 225,
+        "text": "Сравнение 0",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 226,
+        "text": "Главная",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 227,
+        "text": "Меню",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 228,
+        "text": "Корзина",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 229,
+        "text": "Поиск",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 230,
+        "text": "Кабинет",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 231,
+        "text": "Подбор по параметрам",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 232,
+        "text": "Цена (руб.)",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 233,
+        "text": ":",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 234,
+        "text": "от : до :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 235,
+        "text": "Название :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 236,
+        "text": "Артикул :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 237,
+        "text": "Текст :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 238,
+        "text": "Выберите категорию :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 239,
+        "text": "Все Готовые комплекты для бизнеса » Оборудование для ПВЗ » Кофейные станции РАСПРОДАЖА ПРОФЕССИОНАЛЬНАЯ СЕРИЯ ИЗ ПИЩЕВОЙ СТАЛИ (AISI 304) ВАННЫ МОЕЧНЫЕ Ванны для дефростации БАРНЫЕ СТАНЦИИ Барное оборудование СТОЛЫ РАЗДЕЛОЧНЫЕ СТОЛЫ-ТУМБЫ СТОЛЫ ДЛЯ СБОРА ОТХОДОВ Кондитерские столы СТЕЛЛАЖИ КУХОННЫЕ СТЕЛЛАЖИ ДЛЯ СУШКИ ПОСУДЫ СТЕЛЛАЖИ ДЛЯ СКЛАДА ПОЛКИ КУХОННЫЕ ПОДСТАВКИ И ПОДТОВАРНИКИ ТЕЛЕЖКИ КРЮКИ, КОЛЬЦА, ПРОТИВНИ ЗОНТЫ ВЕНТИЛЯЦИОННЫЕ ГАСТРОЕМКОСТИ УРНЫ Кронштейны ШКАФЫ КУХОННЫЕ СТЕЛЛАЖИ ДЛЯ СОЗРЕВАНИЯ СЫРА СТОЛЫ СОРТИРОВОЧНЫЕ НЕРЖАВЕЮЩИЙ ЛИСТ",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 240,
+        "text": "Производитель :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 241,
+        "text": "AIRHOT",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 242,
+        "text": "Brema",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 243,
+        "text": "GASTROMIX",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 244,
+        "text": "Выставочный образец :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 245,
+        "text": "Все да нет",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 246,
+        "text": "Ростов-на-Дону в наличии :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 247,
+        "text": "Москва,доставка в ПВЗ 2дн :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 248,
+        "text": "г. Краснодар в наличии :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 249,
+        "text": "Москва, доставка в ПВЗ 5д :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 250,
+        "text": "Под заказ :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 251,
+        "text": "Срок изготовления 2-3 дня :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 252,
+        "text": "поставка 2-3 дня :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 253,
+        "text": "количество ограничено :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 254,
+        "text": "Срок изготовления 5-7 дн :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 255,
+        "text": "Новинка :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 256,
+        "text": "Спецпредложение :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 257,
+        "text": "Результатов на странице :",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 258,
+        "text": "5 20 35 50 65 80 95",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 259,
+        "text": "Авторизация",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 260,
+        "text": "Забыли пароль?",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 261,
+        "text": "Также Вы можете войти через:",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 262,
+        "text": "Vkontakte",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 263,
+        "text": "г. Москва",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 264,
+        "text": "+7 (495) 414-17-73",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 265,
+        "text": "+7 (495) 137-55-93",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 266,
+        "text": "г. Краснодар",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 267,
+        "text": "+7 (861) 257-14-27",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 268,
+        "text": "+7 (861) 201-18-83",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 269,
+        "text": "+7 (918) 496-41-23",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 270,
+        "text": "г. Симферополь",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 271,
+        "text": "г. Ростов-на-Дону",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 272,
+        "text": "+7 (863) 322-67-11",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 273,
+        "text": "Напишите нам:",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 274,
+        "text": "Режим работы:",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 275,
+        "text": "Ростов-на-Дону \nПн-пт: с 09:00 до 17:00\nПерерыв с 13:00 до 14:00\n\nКраснодар \nПн-Чт: с 9:00 до 18:00\nПт: с 9:00 до 17:00\nБез перерыва\n\nМосква ПВЗ \nПн-Сб: с 9:00 до 18:00",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 276,
+        "text": "ООО «Центр оборудования» +7 (861) 257-14-27 +7 (861) 201-18-83 +7 (918) 496-41-23 +7 (495) 414-17-73 +7 (495) 137-55-93 +7 (863) 322-67-11 ooo-co@mail.ru",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 277,
+        "text": "Ростовское шоссе, д. 14/2, оф. 101 Краснодар",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 278,
+        "text": "ПВЗ: улица Адмирала Корнилова, дом 26  ТК Новая линия.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 279,
+        "text": "Логистический центр \"Славянский мир\".",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 280,
+        "text": "Терминал D. Москва",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 281,
+        "text": "Западный разъезд, 10 Ростов-на-Дону",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 282,
+        "text": "Этот сайт использует файлы cookie и метаданные.",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 283,
+        "text": "Продолжая просматривать его, вы соглашаетесь на использование нами файлов cookie и метаданных в соответствии с Политикой обработки файлов cookie",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 284,
+        "text": "Продолжить",
+        "page_url": "https://centr-oborudovaniya.ru"
+      },
+      {
+        "id": 285,
+        "text": "Главная / О компании О компании",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 286,
+        "text": "Нейтральное оборудование из нержавеющей стали для общепита",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 287,
+        "text": "Производство и поставка профессионального оборудования для ресторанов, кафе, пищевых производств и логистических центров.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 288,
+        "text": "Профессиональная кухн я - это не п ро красивые фасады.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 289,
+        "text": "Это про нагрузку.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 290,
+        "text": "Про скорость.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 291,
+        "text": "Про порядок.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 292,
+        "text": "Про ответственность.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 293,
+        "text": "Компания ООО \"Центр оборудования\" производит нейтральное и вспомогательное оборудование из нержавеющей стали для тех, кто работает по-настоящему: ресторанов, кафе, столовых, пищевых производств и логистических центров.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 294,
+        "text": "С 2009 года мы создаем решения, которые выдерживают реальную эксплуатацию и помогают бизнесу работать без сбоев.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 295,
+        "text": "ОСТАВИТЬ ЗАЯВКУ",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 296,
+        "text": "Основа любой кухни и склада — «нейтральное» оборудование",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 297,
+        "text": "Производственные столы.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 298,
+        "text": "Моечные ванны.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 299,
+        "text": "Стеллажи.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 300,
+        "text": "Вытяжные зонты.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 301,
+        "text": "Сортировочные столы.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 302,
+        "text": "Грузовые стеллажи.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 303,
+        "text": "Это то оборудование, о котором не говорят в рекламе.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 304,
+        "text": "Но именно оно держит весь процесс.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 305,
+        "text": "Если стол шатается — теряется скорость работы.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 306,
+        "text": "Если металл тонкий — конструкция не выдерживает нагрузку.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 307,
+        "text": "Если размеры не подходят — страдает логистика пространства.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 308,
+        "text": "Мы это понимаем.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 309,
+        "text": "Поэтому производим оборудование, рассчитанное на реальную работу, а не «витринный режим».",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 310,
+        "text": "Почему нержавеющая сталь — без компромиссов",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 311,
+        "text": "Мы производим оборудование из нержавеющей стали марок AISI 304 и AISI 430, подбирая материал под реальные условия эксплуатации.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 312,
+        "text": "AISI 304 - пищевая нержавеющая сталь для профессиональных кухонь и влажных средств.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 313,
+        "text": "AISI 430 - экономичное решение для сухих помещений и складских зон.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 314,
+        "text": "Такой подход позволяет клиентам выбрать между максимальной надежностью и оптимизацией бюджета без потери функциональности.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 315,
+        "text": "Толщина стали - то что определяет срок службы",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 316,
+        "text": "Толщина металла: где заканчивается экономия и начинается надежность",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 317,
+        "text": "Внешне оборудование может выглядеть одинаково.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 318,
+        "text": "Но его реальная прочность зависит от толщины стали.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 319,
+        "text": "Мы честно объясняем разницу, чтобы вы понимали, за что платите.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 320,
+        "text": "0,5–0,6 мм — слишком тонкий металл ( Мы с такой толщиной не работаем.)",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 321,
+        "text": "Используется в дешёвых решениях и «витринных» моделях.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 322,
+        "text": "Что происходит на практике:",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 323,
+        "text": "— даже небольшой удар оставляет вмятину — поверхность быстро деформируется — конструкция теряет жёсткость — существенно сокращается срок службы",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 324,
+        "text": "Такое оборудование подходит только для минимальной нагрузки и временных решений.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 325,
+        "text": "0,8 мм — стандартный минимум при поддержании хорошего качества",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 326,
+        "text": "Оптимальный вариант для бюджетных проектов.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 327,
+        "text": "Преимущества:",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 328,
+        "text": "— достаточная прочность для стандартной эксплуатации — разумный баланс цены и качества — подходит для большинства объектов общепита",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 329,
+        "text": "Это базовый уровень, с которого начинается надёжное оборудование.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 330,
+        "text": "1,2–1,5 мм — профессиональный уровень",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 331,
+        "text": "Выбор для высокой нагрузки и интенсивной эксплуатации.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 332,
+        "text": "— высокая устойчивость к ударам и деформациям — выдерживает тяжёлое оборудование и большие объёмы работы — сохраняет жёсткость конструкции годами — подходит для производств и логистических центров",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 333,
+        "text": "Это уровень, который выбирают те, кто считает стоимость бизнеса.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 334,
+        "text": "Как мы помогаем выбрать толщину",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 335,
+        "text": "Мы подбираем толщину металла под реальные условия работы:",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 336,
+        "text": "— умеренная нагрузка → 0,8 мм — интенсивная эксплуатация → 1,2–1,5 мм — временные или вспомогательные решения → возможны более тонкие варианты",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 337,
+        "text": "Наша задача — обеспечить срок службы и стабильность работы.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 338,
+        "text": "Решения для общепита и логистических центров",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 339,
+        "text": "Для предприятий общественного питания",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 340,
+        "text": "Мы производим профессиональное кухонное оборудование:",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 341,
+        "text": "— нейтральное оборудование из нержавеющей стали — производственные столы и моечные ванны — стеллажи и вытяжные зонты — решения по индивидуальным размерам",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 342,
+        "text": "Для логистических и распределительных центров",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 343,
+        "text": "Мы создаём оборудование, рассчитанное на высокую нагрузку:",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 344,
+        "text": "— сортировочные столы для складов — грузовые стеллажи повышенной прочности — рабочие зоны для упаковки и комплектации заказов — конструкции под индивидуальные логистические процессы",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 345,
+        "text": "Наши решения помогают ускорять обработку заказов, оптимизировать пространство и повышать безопасность сотрудников.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 346,
+        "text": "Индивидуальный подход.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 347,
+        "text": "Стандартная и профессиональная линейка",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 348,
+        "text": "Мы предлагаем два уровня решений:",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 349,
+        "text": "Стандартная линейка — оптимальный баланс цены и качества для большинства объектов.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 350,
+        "text": "Профессиональная линейка — усиленные конструкции для высокой интенсивности работы.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 351,
+        "text": "Если проект нестандартный — изготовим оборудование по индивидуальным размерам: под помещение, технологию и реальные задачи бизнеса.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 352,
+        "text": "Более 2 000 позиций в каталоге.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 353,
+        "text": "Склады в Москве, Краснодаре и Ростове-на-Дону.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 354,
+        "text": "Оперативная отгрузка и стабильное наличие.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 355,
+        "text": "Мы не просто поставщик оборудования.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 356,
+        "text": "Мы участвуем в запуске объектов, модернизации кухонь, оптимизации складов и расширении производств.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 357,
+        "text": "Нам важно, чтобы вы открылись вовремя и работали без перебоев.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 358,
+        "text": "Преимущества в цифрах",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 359,
+        "text": "15+ лет на рынке — работаем с 2009 года 3 склада — быстрая логистика по России 2 000+ позиций — широкий ассортимент в наличии до 5 дней — отгрузка стандартных позиций до 30% экономии — прямые поставки от производителя",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 360,
+        "text": "Для кого мы работаем",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 361,
+        "text": "Для тех, кто:",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 362,
+        "text": "— открывает ресторан или кафе — модернизирует действующую кухню — запускает пищевое производство — строит объект общественного питания с нуля — управляет логистическим или распределительным центром — оптимизирует складские процессы — масштабирует сеть заведений или складов",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 363,
+        "text": "Наш принцип Мы производим оборудование, которое служит.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 364,
+        "text": "ООО «Центр Оборудования» — надёжная основа рабочих процессов",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 365,
+        "text": "Будь то кухня ресторана или сортировочный центр, наш подход остаётся неизменным:",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 366,
+        "text": "— прочные конструкции — точные размеры — долговечные материалы — ориентация на реальные рабочие процессы",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 367,
+        "text": "Вы можете выбрать оборудование в каталоге или связаться с нами для консультации.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 368,
+        "text": "Мы поможем подобрать решение под ваш проект — спокойно, профессионально и по делу.",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 369,
+        "text": "г. Москва +7 (495) 414-17-73 +7 (495) 137-55-93 г. Краснодар +7 (861) 257-14-27 +7 (861) 201-18-83 +7 (918) 49-64-123",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 370,
+        "text": "г. Краснодар +7 (861) 257-14-27 +7 (861) 201-18-83 +7 (918) 49-64-123",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 371,
+        "text": "г. Москва, ПВЗ г. Краснодар, Ростовское шоссе, д. 14/2, офис 101",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 372,
+        "text": "ooo-сo@mail.ru ooo-co@mail.ru",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 373,
+        "text": "Оставить Online заявку на расчет",
+        "page_url": "https://centr-oborudovaniya.ru/about"
+      },
+      {
+        "id": 374,
+        "text": "Главная / Доставка и оплата Доставка и оплата",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 375,
+        "text": "ООО «Центр оборудования» отгружает заказы из Москвы, Краснодара и Ростова-на-Дону во все регионы Российской Федерации.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 376,
+        "text": "Большинство позиций готовы к отправке уже на следующий день после оформления.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 377,
+        "text": "Вся продукция крупногабаритная и обязательно упаковывается в жёсткую тару.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 378,
+        "text": "Из-за этого конечная стоимость доставки варьируется: она рассчитывается индивидуально после уточнения габаритов и адреса получателя.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 379,
+        "text": "Для ряда направлений предусмотрена льготная межтерминальная доставка — забрать заказ можно на терминале выбранной транспортной компании.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 380,
+        "text": "Самовывоз со складов компании",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 381,
+        "text": "Москва, улица Адмирала  Корнилова дом 26 ТК Новая Линия. Логистический центр «Славянский мир». Терминал D . Режим работы: Пн–Сб 09:00-18:00",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 382,
+        "text": "Москва, улица Адмирала  Корнилова дом 26",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 383,
+        "text": "ТК Новая Линия.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 384,
+        "text": "Логистический центр «Славянский мир».",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 385,
+        "text": "Терминал D . Режим работы: Пн–Сб 09:00-18:00",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 386,
+        "text": "Ростов-на-Дону, Западный разъезд, 10 Режим работы: Пн–Пт 09:00–17:00",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 387,
+        "text": "Краснодар, Ростовское шоссе, 14/2, офис 101 Режим работы: Пн–Чт 09:00–18:00, Пт 09:00–17:00, Сб–Вс выходной",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 388,
+        "text": "Доставка по Краснодару и краю",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 389,
+        "text": "Бесплатно по городу Краснодар собственным транспортом; срок до 7 дней и зависит от фактической загрузки.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 390,
+        "text": "В пределах Краснодарского края действует бесплатная доставка при сумме заказа от 120 000 ₽ (без разгрузочных работ).",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 391,
+        "text": "По необходимости отправляем наёмным транспортом (грузовое такси Яндекс.Такси). Срок 2–4 дня, стоимость 500 ₽ при условии, что вызов оформляет наш офис.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 392,
+        "text": "Доставка по России",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 393,
+        "text": "Отправка осуществляется за счёт заказчика транспортными компаниями «Деловые Линии», ПЭК, Нордвил или Новая линия.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 394,
+        "text": "Вы также можете забрать груз самовывозом со склада.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 395,
+        "text": "Калькулятор Слежение груза",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 396,
+        "text": "Пункты льготной выдачи заказов",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 397,
+        "text": "Для следующих городов доступна межтерминальная или адресная доставка с индивидуальной льготной стоимостью.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 398,
+        "text": "Обязательна жёсткая упаковка, сроки согласовываются дополнительно:",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 399,
+        "text": "Симферополь, Севастополь, Сочи (адресная доставка ТК НордВил), Екатеринбург, Махачкала, Казань, Астрахань, Волгоград, Нижний Новгород, Иваново, Вологда, Южно-Сахалинск, Самара, Саратов, Челябинск, Томск, Грозный (адресная доставка ТК), Уфа, Иркутск, Новосибирск, Хабаровск, Ярославль.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 400,
+        "text": "Способы оплаты",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 401,
+        "text": "Безналичный расчёт",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 402,
+        "text": "Выставляем счёт на оплату: после его подтверждения вы переводите средства на расчётный счёт компании.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 403,
+        "text": "Онлайн-платёж через Tinkoff (T-pay, SberPay, СБП)",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 404,
+        "text": "Для оплаты картой онлайн выбирайте Tinkoff, а далее вам предложит на выбор Т-pay, SberPay, СБП.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 405,
+        "text": "Оплата через Сбербанк",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 406,
+        "text": "Возможен как перевод по реквизитам, так и оплата по счёту в отделении или через Сбербанк-Онлайн.",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 407,
+        "text": "Наличный расчёт",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 408,
+        "text": "(только в Краснодаре, в офисе на Ростовском шоссе 14/2, оф. 101).",
+        "page_url": "https://centr-oborudovaniya.ru/dostavka-i-oplata"
+      },
+      {
+        "id": 409,
+        "text": "Главная / Контакты Контакты",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 410,
+        "text": "Контакты ООО «Центр оборудования»",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 411,
+        "text": "СКЛАД в Краснодаре:",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 412,
+        "text": "Адрес:",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 413,
+        "text": "г. Краснодар, Ростовское шоссе, д. 14/2, оф. 101",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 414,
+        "text": "Телефоны:",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 415,
+        "text": "+7 (861) 257-14-27 +7 (861) 201-18-83 +7 (918) 496-41-23",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 416,
+        "text": "E-mail:",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 417,
+        "text": "Режим работы склада:",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 418,
+        "text": "Пн-чт: с 09:00 до 18:00",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 419,
+        "text": "Пт: с 9:00 до 17:00",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 420,
+        "text": "Перерыв: офис без перерыва",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 421,
+        "text": "Пункт выдачи заказов в Москве:",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 422,
+        "text": "г. Москва, улица Адмирала Корнилова, дом 26",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 423,
+        "text": "ТК Новая линия.",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 424,
+        "text": "Терминал D.",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 425,
+        "text": "+7 (495) 414-17-73 +7 (495) 137-55-93",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 426,
+        "text": "резервная почта ooo-co.msk@mail.ru",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 427,
+        "text": "Пн-сб: с 09:00 до 18:00 Требуется согласование для отгрузки",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 428,
+        "text": "СКЛАД в Ростове-на-Дону:",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 429,
+        "text": "г. Ростов-на-Дону, Западный разъезд, 10",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 430,
+        "text": "Телефон:",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      },
+      {
+        "id": 431,
+        "text": "Пн-пт: с 09:00 до 17:00 Перерыв: с 13:00 до 14:00",
+        "page_url": "https://centr-oborudovaniya.ru/contacts"
+      }
+    ],
+    "phones": [
+      "+74951375593",
+      "+74954141773",
+      "+78005054290",
+      "+78612011883",
+      "+78612571427",
+      "+78633226711",
+      "+79184964123"
+    ],
+    "emails": [
+      "ooo-co.msk@mail.ru",
+      "ooo-co@mail.ru",
+      "ooo-сo@mail.ru"
+    ],
+    "inn": null
+  }
+}

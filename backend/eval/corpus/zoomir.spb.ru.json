@@ -1,0 +1,879 @@
+{
+  "category": "рыба",
+  "region": "Санкт-Петербург",
+  "site": {
+    "domain": "zoomir.spb.ru",
+    "site_url": "https://zoomir.spb.ru/",
+    "source_url": "https://zoomir.spb.ru",
+    "title": "ООО «ЗООМИР»",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "Компания «Зоомир»",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 2,
+        "text": "Производство зоокормов и зоотоваров",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 3,
+        "text": "Для грызунов и кроликов Хомяки Морские свинки Крысы и мыши Песчанки Шиншиллы Кролики Дегу",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 4,
+        "text": "Для грызунов и кроликов",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 5,
+        "text": "Хомяки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 6,
+        "text": "Морские свинки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 7,
+        "text": "Крысы и мыши",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 8,
+        "text": "Песчанки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 9,
+        "text": "Шиншиллы",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 10,
+        "text": "Кролики",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 11,
+        "text": "Дегу",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 12,
+        "text": "Для птиц Волнистые попугайчики Средние попугаи Крупные попугаи Канарейки Уличные и лесные птицы",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 13,
+        "text": "Для птиц",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 14,
+        "text": "Волнистые попугайчики",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 15,
+        "text": "Средние попугаи",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 16,
+        "text": "Крупные попугаи",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 17,
+        "text": "Канарейки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 18,
+        "text": "Уличные и лесные птицы",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 19,
+        "text": "Для рыб Аквариумные рыбки Прудовые рыбы",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 20,
+        "text": "Для рыб",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 21,
+        "text": "Аквариумные рыбки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 22,
+        "text": "Прудовые рыбы",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 23,
+        "text": "Для рептилий, земноводных и улиток Сухопутные черепахи Водяные черепахи Лягушки, ящерицы и тритоны Улитки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 24,
+        "text": "Для рептилий, земноводных и улиток",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 25,
+        "text": "Сухопутные черепахи",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 26,
+        "text": "Водяные черепахи",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 27,
+        "text": "Лягушки, ящерицы и тритоны",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 28,
+        "text": "Улитки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 29,
+        "text": "Для лошадей Лошади",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 30,
+        "text": "Для лошадей",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 31,
+        "text": "Лошади",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 32,
+        "text": "Где купить",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 33,
+        "text": "Поиск по сайту",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 34,
+        "text": "Компания О компании Слово директора",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 35,
+        "text": "Компания",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 36,
+        "text": "О компании",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 37,
+        "text": "Слово директора",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 38,
+        "text": "Каталог По торговым маркам По животным Новинки Акции Где купить",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 39,
+        "text": "Каталог",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 40,
+        "text": "По торговым маркам",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 41,
+        "text": "По животным",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 42,
+        "text": "Новинки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 43,
+        "text": "Акции",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 44,
+        "text": "Новости",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 45,
+        "text": "Оптовым клиентам Условия работы Прайс-лист Рекламные материалы",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 46,
+        "text": "Оптовым клиентам",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 47,
+        "text": "Условия работы",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 48,
+        "text": "Прайс-лист",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 49,
+        "text": "Рекламные материалы",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 50,
+        "text": "Выставки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 51,
+        "text": "Партнерство Акции в зоомагазинах Поддержка спорта Ленинградский зоопарк Юннаты Клуб друзей",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 52,
+        "text": "Партнерство",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 53,
+        "text": "Акции в зоомагазинах",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 54,
+        "text": "Поддержка спорта",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 55,
+        "text": "Ленинградский зоопарк",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 56,
+        "text": "Юннаты",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 57,
+        "text": "Клуб друзей",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 58,
+        "text": "Пресс-центр Статьи Пресса о нас Наши баннеры",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 59,
+        "text": "Пресс-центр",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 60,
+        "text": "Статьи",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 61,
+        "text": "Пресса о нас",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 62,
+        "text": "Наши баннеры",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 63,
+        "text": "Контакты",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 64,
+        "text": "Настоящие ПРАЗДНИЧНЫЕ ОБЕДЫ! Производятся по уникальным рецептурам и упаковываются в красочные полипропиленовые пакеты с прозрачным окном.",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 65,
+        "text": "Настоящие ПРАЗДНИЧНЫЕ ОБЕДЫ!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 66,
+        "text": "Производятся по уникальным рецептурам и упаковываются в красочные полипропиленовые пакеты с прозрачным окном.",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 67,
+        "text": "Каждой Тортиле по \"ТОРТИЛЕ\"! Любимые корма российских черепах!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 68,
+        "text": "Каждой Тортиле по \"ТОРТИЛЕ\"!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 69,
+        "text": "Любимые корма российских черепах!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 70,
+        "text": "Первые российские корма для рыб класса «премиум»!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 71,
+        "text": "AQUACONS - первые помощники аквариумиста! «Кондиционеры «AQUACONS» ® – эффективная помощь в решении большинства аквариумных проблем.",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 72,
+        "text": "AQUACONS - первые помощники аквариумиста!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 73,
+        "text": "«Кондиционеры «AQUACONS» ® – эффективная помощь в решении большинства аквариумных проблем.",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 74,
+        "text": "«ЗООМИР» ®",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 75,
+        "text": "«ГРЫЗУНЧИК» ®",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 76,
+        "text": "«Праздничный обед»",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 77,
+        "text": "«ТОРТИЛА» ®",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 78,
+        "text": "«ЗВЕРЮШКИ» ®",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 79,
+        "text": "«Веселый ПОПУГАЙ»",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 80,
+        "text": "«РЫБята» ®",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 81,
+        "text": "«Gran Gurman»",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 82,
+        "text": "«AQUACONS» ®",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 83,
+        "text": "ПаркЗоо 2026 2026-10-01 ПаркЗоо - грандиозное мероприятие зообизнеса!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 84,
+        "text": "2026-10-01",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 85,
+        "text": "ПаркЗоо 2026",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 86,
+        "text": "ПаркЗоо - грандиозное мероприятие зообизнеса!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 87,
+        "text": "Результаты проведения специальной оценки условий труда (СОУТ) 2026-06-29 Безопасность условий труда сотрудников - приоритет компании",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 88,
+        "text": "2026-06-29",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 89,
+        "text": "Результаты проведения специальной оценки условий труда (СОУТ)",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 90,
+        "text": "Безопасность условий труда сотрудников - приоритет компании",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 91,
+        "text": "30 лет - это только начало! 2026-05-07 Сегодня мы отмечаем значимую дату — 30 лет с момента основания нашей компании!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 92,
+        "text": "2026-05-07",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 93,
+        "text": "30 лет - это только начало!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 94,
+        "text": "Сегодня мы отмечаем значимую дату — 30 лет с момента основания нашей компании!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 95,
+        "text": "НОВИНКА! \"КоиКорм плавающие палочки для рыб\" 2026-05-04 Экструдированный корм для ежедневного кормления карпов КОИ, карасей и других прудовых рыб.",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 96,
+        "text": "2026-05-04",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 97,
+        "text": "НОВИНКА!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 98,
+        "text": "\"КоиКорм плавающие палочки для рыб\"",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 99,
+        "text": "Экструдированный корм для ежедневного кормления карпов КОИ, карасей и других прудовых рыб.",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 100,
+        "text": "НОВИНКА! \"Смесь семян и зерен\" для птиц и грызунов 2026-02-02 Базовый корм для грызунов, птиц и не только.",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 101,
+        "text": "2026-02-02",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 102,
+        "text": "\"Смесь семян и зерен\" для птиц и грызунов",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 103,
+        "text": "Базовый корм для грызунов, птиц и не только.",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 104,
+        "text": "\"КоиКорм - плавающие палочки для рыб\" корм для ежедневного кормления прудовых и аквариумных рыб",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 105,
+        "text": "\"КоиКорм - плавающие палочки для рыб\"",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 106,
+        "text": "корм для ежедневного кормления прудовых и аквариумных рыб",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 107,
+        "text": "Корм для эублефаров, других насекомоядных рептилий и амфибий Корм для эублефаров",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 108,
+        "text": "Корм для эублефаров, других насекомоядных рептилий и амфибий",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 109,
+        "text": "Корм для эублефаров",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 110,
+        "text": "Смесь семян и зерен корм для птиц и грызунов",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 111,
+        "text": "Смесь семян и зерен",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 112,
+        "text": "корм для птиц и грызунов",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 113,
+        "text": "ХРУСТЯЩИЕ ТРУБОЧКИ С МОРКОВЬЮ полезное лакомство для лошадей",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 114,
+        "text": "ХРУСТЯЩИЕ ТРУБОЧКИ С МОРКОВЬЮ",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 115,
+        "text": "полезное лакомство для лошадей",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 116,
+        "text": "Любимые РЫБята в новой форме Собери коллекцию наклеек!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 117,
+        "text": "Любимые РЫБята в новой форме",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 118,
+        "text": "Собери коллекцию наклеек!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 119,
+        "text": "25 новых сюрпризов",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 120,
+        "text": "Новые наклейки в обновленных ЗВЕРЮШКАХ",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 121,
+        "text": "Веселые попугайчики в новой форме Собери свою коллекцию!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 122,
+        "text": "Веселые попугайчики в новой форме",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 123,
+        "text": "Собери свою коллекцию!",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 124,
+        "text": "Ссылки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 125,
+        "text": "Каталог компании Скачать",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 126,
+        "text": "Прайс-лист Скачать",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 127,
+        "text": "Декларации Скачать",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 128,
+        "text": "Свидетельства на торговые марки Скачать",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 129,
+        "text": "Тел. (812) 200-00-35",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 130,
+        "text": "195030, г. Санкт-Петербург, ул. Электропультовцев, д. 7, лит. Д",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 131,
+        "text": "Поиск",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 132,
+        "text": "Наши торговые марки",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 133,
+        "text": "Наши зоокорма и зоотовары",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 134,
+        "text": "Мы в социальных сетях:",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 135,
+        "text": "Следите за нашими новостями в сети Вконтакте",
+        "page_url": "https://zoomir.spb.ru"
+      },
+      {
+        "id": 136,
+        "text": "Автоматизированная линия по производству зерносмесей",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 137,
+        "text": "Выставка \"ПаркЗоо 2024\"",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 138,
+        "text": "Награды Национального рейтинга зообизнеса \"Сила бренда 2023\"",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 139,
+        "text": "Склад сырья",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 140,
+        "text": "Экскурсия по производству",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 141,
+        "text": "Выставка «Зоосфера-2011»",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 142,
+        "text": "Коллектив в офисе компании",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 143,
+        "text": "На семинаре в гостях у компании",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 144,
+        "text": "Круглый стол с заводчиками",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 145,
+        "text": "Скачать видео .",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 146,
+        "text": "Фильм о компании «Зоомир»",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 147,
+        "text": "Компания ЗООМИР, основанная в 1996 году, является одним из крупнейших российских производителей зоотоваров и кормов для декоративных грызунов, птиц, аквариумных и прудовых рыб, черепах, рептилий и других домашних питомцев.",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 148,
+        "text": "ЗООМИР — это популярные и востребованные торговые марки: ЗООМИР ® , ГРЫЗУНЧИК ® , Праздничный обед , ТОРТИЛА ® , ЗВЕРЮШКИ ® , ВЕСЕЛЫЙ ПОПУГАЙ , РЫБята ® , AQUACONS ® и Gran Gurman .",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 149,
+        "text": "В 2006 году компания приобрела в собственность большой земельный участок с производственным комбинатом и просторными складскими и офисными помещениями общей площадью более 7500 кв.м., что позволило не только увеличить мощности предприятия, но также значительно модернизировать производство, внедрив новые автоматизированные линии и технологии.",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 150,
+        "text": "Наше предприятие продолжает динамично расти и развиваться, постоянно расширяет и совершенствует ассортимент выпускаемой продукции, который сейчас насчитывает более 250 наименований.",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 151,
+        "text": "Товары компании ЗООМИР можно смело назвать одними из самых популярных и востребованных на российском рынке.",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 152,
+        "text": "Покупателей привлекает, прежде всего, то, что сравнительно не дорогие корма ЗООМИР по качеству не уступают иностранным продуктам.",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 153,
+        "text": "Одним из важнейших принципов работы ЗООМИРа является забота о здоровье животных, поэтому при изготовлении кормов используются только отборные, качественные продукты.",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 154,
+        "text": "Все корма сертифицированы, проходят регулярный лабораторный и ветеринарный контроль, изготавливаются по научно-обоснованным рецептурам.",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 155,
+        "text": "Мы доставляем нашу продукцию на оптовые базы и в крупные зоомагазины по всей территории России, а также в страны Таможенного союза.",
+        "page_url": "https://zoomir.spb.ru/company/about/"
+      },
+      {
+        "id": 156,
+        "text": "Уважаемые коллеги!",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 157,
+        "text": "Компания ЗООМИР работает на российском рынке с 1996 года.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 158,
+        "text": "За это время мы стали крупнейшим производителем кормов для аквариумных рыб и декоративных грызунов в России.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 159,
+        "text": "Также мы производим корма и полезные лакомства для птиц, рептилий, земноводных и моллюсков, принадлежности по уходу за аквариумом и многое другое.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 160,
+        "text": "Наша компания зарегистрирована в Управлении ветеринарии Санкт-Петербурга .",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 161,
+        "text": "Вся продукция производится в соответствии с утвержденными технологическими регламентами.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 162,
+        "text": "Она проходит строгий контроль на производстве и в испытательном центре Ленинградской межобластной ветеринарной лаборатории.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 163,
+        "text": "Ее качество подтверждается сертификатами или декларациями соответствия.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 164,
+        "text": "УСЛОВИЯ РАБОТЫ:",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 165,
+        "text": "Наша компания открыта к сотрудничеству.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 166,
+        "text": "Мы распространяем товар собственным транспортом по Санкт-Петербургу.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 167,
+        "text": "В другие регионы товар отправляется транспортными компаниями.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 168,
+        "text": "С 2023 года ЗООМИР работает со странами Таможенного союза.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 169,
+        "text": "Все вопросы поставок и скидок обсуждаются непосредственно с менеджерами.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 170,
+        "text": "Получить прайс-лист на весь ассортимент наших товаров вы можете, позвонив нам по телефону (812) 200-00-35 или прислав запрос на наш e-mail: zoomir@zoomir.spb.ru .",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 171,
+        "text": "Товар отпускается упаковками, количество товара в упаковке указано в прайс-листе.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      },
+      {
+        "id": 172,
+        "text": "Оплата производится по безналичному расчету  в порядке предоплаты.",
+        "page_url": "https://zoomir.spb.ru/wholesale/terms/"
+      }
+    ],
+    "phones": [
+      "+78122000035"
+    ],
+    "emails": [
+      "zoomir@zoomir.spb.ru"
+    ],
+    "inn": null
+  }
+}

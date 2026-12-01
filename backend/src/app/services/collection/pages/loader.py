@@ -129,7 +129,10 @@ class HttpSiteLoader:
                             raise SiteFailedError(f"Страница недоступна: HTTP {response.status_code}")
                         response.raise_for_status()
                         return await _read_html(response), url
-                except (httpx.TimeoutException, httpx.NetworkError, httpx.HTTPStatusError) as error:
+                except UnicodeEncodeError as error:
+                    # httpx кодирует заголовки в ASCII: кириллическая cookie сайта ломает следующий запрос.
+                    raise SiteFailedError("Сайт выставил cookie, которую нельзя отправить") from error
+                except (httpx.TransportError, httpx.HTTPStatusError) as error:
                     if attempt == PAGE_RETRIES - 1:
                         raise SiteFailedError("Не удалось загрузить сайт") from error
                     await asyncio.sleep(PAGE_RETRY_DELAY_SECONDS * 2**attempt)

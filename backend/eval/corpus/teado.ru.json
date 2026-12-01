@@ -1,0 +1,20 @@
+{
+  "category": "кофе в зёрнах",
+  "region": "Москва",
+  "site": {
+    "domain": "teado.ru",
+    "site_url": "https://teado.ru/",
+    "source_url": "https://teado.ru/catalog/zernovoy-kofe-optom/",
+    "title": "Зерновой кофе оптом купить от производителя - Москва",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "проверка браузера против ботов",
+        "page_url": "https://teado.ru/catalog/zernovoy-kofe-optom/"
+      }
+    ],
+    "phones": [],
+    "emails": [],
+    "inn": null
+  }
+}

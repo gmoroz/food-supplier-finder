@@ -1,0 +1,2434 @@
+{
+  "category": "упаковка для еды",
+  "region": "Новосибирск",
+  "site": {
+    "domain": "uppa.pro",
+    "site_url": "https://uppa.pro/",
+    "source_url": "https://uppa.pro/",
+    "title": "UPPA — упаковка, пакеты, тара, одноразовая посуда и хозтовары...",
+    "fragments": [
+      {
+        "id": 1,
+        "text": "Интернет-магазин упаковочных материалов ООО \"ПТК Новопак\"",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 2,
+        "text": "+7 (383) 210-50-73",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 3,
+        "text": "zakaz@uppa.pro",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 4,
+        "text": "Войдите или Зарегистрируйтесь",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 5,
+        "text": "Главная",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 6,
+        "text": "Оплата и доставка",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 7,
+        "text": "Возврат товара",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 8,
+        "text": "О компании",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 9,
+        "text": "Каталог",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 10,
+        "text": "Контакты",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 11,
+        "text": "Основные категории",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 12,
+        "text": "Корзина пуста",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 13,
+        "text": "Хиты продаж",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 14,
+        "text": "Новинки",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 15,
+        "text": "Товары со скидкой",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 16,
+        "text": "Пакеты",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 17,
+        "text": "Пищевые контейнеры",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 18,
+        "text": "Тара",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 19,
+        "text": "Одноразовая посуда",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 20,
+        "text": "Пленка",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 21,
+        "text": "Липкая лента",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 22,
+        "text": "Гофротара",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 23,
+        "text": "Упаковочная лента",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 24,
+        "text": "Хозтовары/товары для дома",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 25,
+        "text": "Сумки, мешки, сетки",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 26,
+        "text": "СТМ",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 27,
+        "text": "Упаковка для хлеба и выпечки",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 28,
+        "text": "Упаковка для маркетплейсов",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 29,
+        "text": "Товары для торговли",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 30,
+        "text": "Канцтовары",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 31,
+        "text": "Товары для дачи и пикника",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 32,
+        "text": "Товары для праздника",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 33,
+        "text": "Инструменты для упаковывания",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 34,
+        "text": "Средства индивидуальной защиты",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 35,
+        "text": "Прочее",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 36,
+        "text": "Упаковка для доставки еды",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 37,
+        "text": "Упаковка для мяса и рыбы",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 38,
+        "text": "Полезные статьи",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 39,
+        "text": "Как красиво упаковать подарок без дорогой подарочной коробки: 7 идей",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 40,
+        "text": "Как упаковать товар для отправки на маркетплейсы: 5 готовых схем",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 41,
+        "text": "Как выбрать упаковку для заморозки урожая: пакеты, контейнеры или вакуум",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 42,
+        "text": "Эко-посуда для бизнеса: виды, сравнение и выбор",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 43,
+        "text": "Как снизить расходы на упаковку без потери качества?",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 44,
+        "text": "Упаковка, пакеты и расходные материалы для бизнеса и организаций",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 45,
+        "text": "Компания UPPA — производитель и поставщик упаковки, пакетов и расходных материалов для бизнеса, торговли и организаций.",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 46,
+        "text": "Мы более 20 лет работаем в сфере производства и поставок упаковочной продукции , предлагаем как товары собственного производства , так и качественную закупную продукцию от надёжных поставщиков .",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 47,
+        "text": "В интернет-магазине UPPA вы можете купить упаковку и расходные материалы со склада , а также заказать изготовление продукции по индивидуальным требованиям .",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 48,
+        "text": "Основные группы товаров",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 49,
+        "text": "Мы специализируемся на поставках упаковки и сопутствующих товаров для ежедневного и профессионального использования:",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 50,
+        "text": "Полиэтиленовые пакеты — фасовочные, упаковочные, хозяйственные",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 51,
+        "text": "Пакеты и мешки для мусора — для дома, бизнеса, клининга и учреждений",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 52,
+        "text": "Упаковка для еды и навынос — контейнеры, коробки, упаковка для доставки",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 53,
+        "text": "Одноразовая посуда и расходные материалы — для кафе, ресторанов и общепита",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 54,
+        "text": "Упаковка для торговли и магазинов — для розничных точек и магазинов у дома",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 55,
+        "text": "Хозяйственные и упаковочные товары для офиса и организаций",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 56,
+        "text": "Все товары, представленные в каталоге, есть в наличии и доступны к покупке без ожидания производства .",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 57,
+        "text": "Для кого мы поставляем продукцию",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 58,
+        "text": "Наша упаковка и расходные материалы подходят для:",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 59,
+        "text": "розничных магазинов и торговых точек",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 60,
+        "text": "небольших пищевых и непищевых производств",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 61,
+        "text": "служб доставки и курьерских компаний",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 62,
+        "text": "кафе, ресторанов и предприятий общепита, в том числе работающих навынос",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 63,
+        "text": "непродовольственных магазинов",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 64,
+        "text": "офисов и коммерческих организаций",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 65,
+        "text": "муниципальных учреждений: школ, детских садов, административных организаций",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 66,
+        "text": "Мы понимаем требования разных сфер и подбираем упаковку под конкретные задачи.",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 67,
+        "text": "Собственное производство и индивидуальные заказы",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 68,
+        "text": "UPPA — это не только интернет-магазин, но и производственная компания .",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 69,
+        "text": "Мы можем:",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 70,
+        "text": "изготовить пакеты и упаковку по техническому заданию клиента",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 71,
+        "text": "подобрать материалы, плотность и формат",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 72,
+        "text": "предложить оптимальное решение под ваш объём и бюджет",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 73,
+        "text": "Это особенно важно для бизнеса, которому нужна стабильная и повторяемая упаковка .",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 74,
+        "text": "Качество, логистика и сервис",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 75,
+        "text": "Мы гарантируем стабильное качество продукции за счёт:",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 76,
+        "text": "собственного производства",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 77,
+        "text": "опыта работы более 20 лет",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 78,
+        "text": "сотрудничества с проверенными поставщиками",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 79,
+        "text": "Доставка заказов:",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 80,
+        "text": "по Новосибирску и близлежащим районам — собственной логистикой",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 81,
+        "text": "по России — через транспортные компании",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 82,
+        "text": "За каждым клиентом закрепляется персональный менеджер , который оперативно отвечает на запросы и сопровождает заказ.",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 83,
+        "text": "Почему выбирают UPPA",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 84,
+        "text": "Собственное производство и закупная продукция",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 85,
+        "text": "Более 20 лет опыта",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 86,
+        "text": "Товары в наличии — можно купить сразу",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 87,
+        "text": "Изготовление по требованиям клиента",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 88,
+        "text": "Работа с бизнесом и учреждениями",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 89,
+        "text": "Доставка по Новосибирску и по России",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 90,
+        "text": "Персональный менеджер для каждого клиента",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 91,
+        "text": "UPPA — это надёжный поставщик упаковки и расходных материалов для бизнеса, торговли и организаций.",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 92,
+        "text": "Стреппинг лента ПП 15*0,8мм, 2000м Хит продаж",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 93,
+        "text": "5 087,85 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 94,
+        "text": "– +",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 95,
+        "text": "Стреппинг лента ПП 15*1,0мм, 1200м Хит продаж",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 96,
+        "text": "4 311,81 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 97,
+        "text": "Контейнер прямоугольный 500мл с крышкой 138*105 Хит продаж",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 98,
+        "text": "12,60 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 99,
+        "text": "Стреппинг лента ПП 19x1,0x1000м Хит продаж",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 100,
+        "text": "4 417,75 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 101,
+        "text": "Контейнер прямоугольный 250мл с крышкой 110*82мм Хит продаж",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 102,
+        "text": "4,88 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 103,
+        "text": "Стреппинг лента ПП 12x0,5, 3500м Хит продаж",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 104,
+        "text": "4 812,68 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 105,
+        "text": "Гофрокороб ( коробка картонная ) 200*185*130см №917 Новинка",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 106,
+        "text": "24,96 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 107,
+        "text": "Коробка под пиццу 330мм*330мм*40мм Новинка",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 108,
+        "text": "39,75 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 109,
+        "text": "Пленка полиэтиленовая 1с 3м*150мкм 80м Новинка",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 110,
+        "text": "80,61 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 111,
+        "text": "Коробка под пиццу 395мм*395мм*45мм Новинка",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 112,
+        "text": "60,50 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 113,
+        "text": "Набор «Пикник» с большой тарелкой (4 персоны) Новинка",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 114,
+        "text": "198,25 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 115,
+        "text": "Клейкая двухсторонняя лента 38мм*10м «Альфа» Новинка",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 116,
+        "text": "113,84 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 117,
+        "text": "Товары со скидками",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 118,
+        "text": "Грифели запасные BRAUBERG Black Jack 0,5мм HB 20шт – 30 %",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 119,
+        "text": "77,60 ₽ 54,32 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 120,
+        "text": "Контейнер круглый 200мл с крышкой – 30 %",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 121,
+        "text": "8,36 ₽ 5,85 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 122,
+        "text": "Краска штемпельная BRAUBERG 45мл – 30 %",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 123,
+        "text": "90,13 ₽ 63,09 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 124,
+        "text": "Степлер STAFF Basic №24/6, 26/6 – 30 %",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 125,
+        "text": "195,76 ₽ 137,03 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 126,
+        "text": "Конверт-пакеты ПЭ С4 (229*324мм) до 160л, Кому-Куда 124224 – 30 %",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 127,
+        "text": "273,27 ₽ 191,29 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 128,
+        "text": "Бумага для пишущих машин газетная А4 КОНДОПОГА – 30 %",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 129,
+        "text": "523,60 ₽ 366,52 ₽",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 130,
+        "text": "Подпишитесь на рассылку ...и будьте в курсе акций и спецпредложений",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 131,
+        "text": "Отправляя форму, вы даете согласие\n        на обработку персональных данных.",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 132,
+        "text": "г. Новосибирск, ул. Семьи Шамшиных, 18",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 133,
+        "text": "Информация О компании Новости Оплата и доставка Гарантии и возврат Как сделать заказ Статьи",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 134,
+        "text": "Новости",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 135,
+        "text": "Гарантии и возврат",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 136,
+        "text": "Как сделать заказ",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 137,
+        "text": "Статьи",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 138,
+        "text": "Оптом Ищем поставщиков Контакты",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 139,
+        "text": "Оптом",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 140,
+        "text": "Ищем поставщиков",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 141,
+        "text": "Документы Реквизиты Обработка персональных данных Политика конфиденциальности",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 142,
+        "text": "Реквизиты",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 143,
+        "text": "Обработка персональных данных",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 144,
+        "text": "Политика конфиденциальности",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 145,
+        "text": "ВКонтакте",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 146,
+        "text": "Одноклассники",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 147,
+        "text": "tg",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 148,
+        "text": "Принимаем к оплате",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 149,
+        "text": "2021–2026 © «UPPA» — Все права защищены.",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 150,
+        "text": "Платформа uniSiter",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 151,
+        "text": "0.43 с",
+        "page_url": "https://uppa.pro/"
+      },
+      {
+        "id": 152,
+        "text": "Варианты оплаты",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 153,
+        "text": "1. Наличными",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 154,
+        "text": "Оплата наличными возможна при получении заказа, а так же при самовывозе из  магазина.",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 155,
+        "text": "2. Банковской картой",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 156,
+        "text": "Все наши магазины и торговые представители принимают к оплате банковские карты.",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 157,
+        "text": "В случае оформления доставки необходимо сообщить, если планируете расчет банковской картой, тогда курьер приедет с мобильным терминалом.",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 158,
+        "text": "3. Оплата по счету для организаций",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 159,
+        "text": "Данный вид оплаты возможен для организаций.",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 160,
+        "text": "4. Онлайн оплата по QR-коду",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 161,
+        "text": "При оформлении заказа на сайте можно оплатить онлайн картой или через СБП",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 162,
+        "text": "Условия доставки",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 163,
+        "text": "Стоимость и зоны доставки представлены на карте.",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 164,
+        "text": "Можно забрать товары самовывозом из магазина бесплатно, при этом можно купить только то количество, которое есть в наличии в выбранном магазине.",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 165,
+        "text": "Внимание!",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 166,
+        "text": "Не приезжайте за товаром, пока не получите информации о его готовности к отгрузке!",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 167,
+        "text": "* Условия разгрузки и подъема на этаж обсуждаются индивидуально при оформлении заказа.",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 168,
+        "text": "** Могут быть особые условия для доставки объемных товаров - пузырьковой пленки, контейнеров, ведер, угля.",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 169,
+        "text": "0.28 с",
+        "page_url": "https://uppa.pro/pages/oplata-dostavka/"
+      },
+      {
+        "id": 170,
+        "text": "О компании UPPA",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 171,
+        "text": "Компания UPPA — это производитель и поставщик упаковки, пакетов и расходных материалов для бизнеса, торговли и организаций.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 172,
+        "text": "Мы более 20 лет работаем в сфере производства и поставок упаковочной продукции , помогая клиентам решать повседневные и профессиональные задачи, связанные с упаковкой, хранением и логистикой.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 173,
+        "text": "За годы работы мы выстроили устойчивые производственные и партнёрские процессы, что позволяет нам предлагать качественную продукцию, стабильные поставки и индивидуальный подход к каждому клиенту.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 174,
+        "text": "Чем мы занимаемся",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 175,
+        "text": "Основное направление деятельности UPPA — производство и поставка упаковки и сопутствующих товаров для бизнеса и организаций.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 176,
+        "text": "Мы предлагаем как продукцию собственного производства , так и закупные товары от проверенных поставщиков , которые соответствуют требованиям по качеству и практичности.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 177,
+        "text": "В нашем ассортименте представлены:",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 178,
+        "text": "полиэтиленовые пакеты",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 179,
+        "text": "пакеты и мешки для мусора",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 180,
+        "text": "упаковка для еды и навынос",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 181,
+        "text": "одноразовая посуда и расходные материалы",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 182,
+        "text": "упаковка для торговли, магазинов и офисов",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 183,
+        "text": "Все товары, размещённые на сайте, есть в наличии и доступны к покупке , без длительного ожидания.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 184,
+        "text": "Собственное производство и индивидуальные решения",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 185,
+        "text": "Наличие собственного производства позволяет нам:",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 186,
+        "text": "контролировать качество продукции",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 187,
+        "text": "оперативно выполнять заказы",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 188,
+        "text": "изготавливать упаковку по индивидуальным требованиям клиента",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 189,
+        "text": "Мы работаем с техническими заданиями, подбираем материалы, плотность, формат и предлагаем решения, которые подходят под конкретные бизнес-процессы.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 190,
+        "text": "Это особенно важно для компаний, которым нужна стабильная и повторяемая упаковка.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 191,
+        "text": "Наши клиенты",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 192,
+        "text": "Мы сотрудничаем с компаниями и организациями из разных сфер:",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 193,
+        "text": "розничные магазины и магазины у дома",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 194,
+        "text": "небольшие пищевые и непищевые производства",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 195,
+        "text": "службы доставки и курьерские компании",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 196,
+        "text": "кафе, рестораны и предприятия общепита, в том числе работающие навынос",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 197,
+        "text": "непродовольственные магазины",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 198,
+        "text": "офисы и коммерческие организации",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 199,
+        "text": "муниципальные учреждения: школы, детские сады, административные структуры",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 200,
+        "text": "Мы понимаем специфику работы каждого сегмента и предлагаем практичные решения без лишних сложностей.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 201,
+        "text": "Качество и партнёрство",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 202,
+        "text": "Качество продукции — один из ключевых приоритетов UPPA.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 203,
+        "text": "Мы используем проверенное сырьё, соблюдаем производственные стандарты и сотрудничаем с надёжными поставщиками, что позволяет поддерживать стабильный уровень качества на протяжении многих лет.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 204,
+        "text": "Для нас важно не просто продать товар, а стать долгосрочным партнёром , которому можно доверять.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 205,
+        "text": "Доставка и логистика",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 206,
+        "text": "Мы организуем удобную доставку заказов:",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 207,
+        "text": "по всей России — через транспортные компании",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 208,
+        "text": "Это позволяет нам работать как с локальными клиентами, так и с организациями в других регионах.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 209,
+        "text": "Сервис и работа с клиентами",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 210,
+        "text": "Каждому клиенту UPPA назначается персональный менеджер , который:",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 211,
+        "text": "помогает с подбором продукции",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 212,
+        "text": "оперативно отвечает на запросы",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 213,
+        "text": "сопровождает заказ на всех этапах",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 214,
+        "text": "Мы ценим время наших клиентов и стремимся делать процесс сотрудничества максимально понятным и удобным.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 215,
+        "text": "Более 20 лет опыта в производстве и поставках упаковки",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 216,
+        "text": "Товары в наличии и под заказ",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 217,
+        "text": "Доставка по региону и России",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 218,
+        "text": "Индивидуальный подход и персональный менеджер",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 219,
+        "text": "UPPA — это надёжная компания в сфере упаковки и расходных материалов, ориентированная на долгосрочное и взаимовыгодное сотрудничество.",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 220,
+        "text": "_________________________________________________________________________________________________________________________________________________________________________",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 221,
+        "text": "Мы на маркетплейсах",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 222,
+        "text": "0.23 с",
+        "page_url": "https://uppa.pro/pages/about/"
+      },
+      {
+        "id": 223,
+        "text": "Вы можете связаться с нами:",
+        "page_url": "https://uppa.pro/pages/contacts/"
+      },
+      {
+        "id": 224,
+        "text": "по телефону: +7 383 210 50 73",
+        "page_url": "https://uppa.pro/pages/contacts/"
+      },
+      {
+        "id": 225,
+        "text": "по электронной почте: zakaz@uppa.pro",
+        "page_url": "https://uppa.pro/pages/contacts/"
+      },
+      {
+        "id": 226,
+        "text": "Офис:",
+        "page_url": "https://uppa.pro/pages/contacts/"
+      },
+      {
+        "id": 227,
+        "text": "г. Новосибирск, Бизнес центр НЛК, ​Станционная улица, 30а, ​421 офис;",
+        "page_url": "https://uppa.pro/pages/contacts/"
+      },
+      {
+        "id": 228,
+        "text": "4 этаж",
+        "page_url": "https://uppa.pro/pages/contacts/"
+      },
+      {
+        "id": 229,
+        "text": "​ Склад:",
+        "page_url": "https://uppa.pro/pages/contacts/"
+      },
+      {
+        "id": 230,
+        "text": "г. Новосибирск, ул. Сибсельмашевская, 26в к1",
+        "page_url": "https://uppa.pro/pages/contacts/"
+      },
+      {
+        "id": 231,
+        "text": "0.25 с",
+        "page_url": "https://uppa.pro/pages/contacts/"
+      },
+      {
+        "id": 232,
+        "text": "Каталог / Упаковка для доставки еды",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 233,
+        "text": "по умолчанию по наименованию ▲ по наименованию ▼ по цене ▲ по цене ▼",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 234,
+        "text": "Сортировать:",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 235,
+        "text": "Ланч-бокс без секций 195*150*70мм",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 236,
+        "text": "9,95 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 237,
+        "text": "Пакет бумажный с ручкой крафт 280x240x140",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 238,
+        "text": "20,10 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 239,
+        "text": "Пищевая стрейч-пленка ПЭ 450ммx200м",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 240,
+        "text": "222,00 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 241,
+        "text": "Пищевая стрейч-пленка ПЭ 300ммx200м",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 242,
+        "text": "249,08 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 243,
+        "text": "Соусник 30мл d50 с неразъемной крышкой",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 244,
+        "text": "2,25 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 245,
+        "text": "Пищевая ПВХ пленка «Лекси» 450*900*9 мкм Хит продаж",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 246,
+        "text": "2 630,78 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 247,
+        "text": "Соусник 50мл d60 с неразъемной крышкой",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 248,
+        "text": "2,00 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 249,
+        "text": "Клейкая лента «Nova Roll» 48мм*66м 45 мкм прозрачная",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 250,
+        "text": "79,72 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 251,
+        "text": "Пищевая ПВХ пленка «Лекси» 350x900x9 мкм",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 252,
+        "text": "2 044,46 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 253,
+        "text": "Пищевая ПВХ пленка «Лекси» 400x900x9 мкм",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 254,
+        "text": "2 327,39 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 255,
+        "text": "Пищевая стрейч-пленка ПЭ 300x100м",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 256,
+        "text": "126,43 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 257,
+        "text": "Пищевая стрейч-пленка ПЭ 450x200м",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 258,
+        "text": "302,82 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 259,
+        "text": "Пищевая стрейч-пленка ПЭ 450ммx250м",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 260,
+        "text": "495,17 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 261,
+        "text": "145,89 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 262,
+        "text": "Пакет бумажный 240*120*80",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 263,
+        "text": "4,16 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 264,
+        "text": "Пакет бумажный 320*160*95",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 265,
+        "text": "5,54 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 266,
+        "text": "Соусник 80мл d69 с неразъемной крышкой",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 267,
+        "text": "3,78 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 268,
+        "text": "Контейнер К-144 750мл без крышки",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 269,
+        "text": "12,08 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 270,
+        "text": "Контейнер прямоугольный 750мл с крышкой 179*132",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 271,
+        "text": "14,11 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 272,
+        "text": "Дно для контейнера Т-450Д Подробнее",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 273,
+        "text": "Крышка для контейнера Т-450КМ",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 274,
+        "text": "191,01 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 275,
+        "text": "Дно для контейнера Т-480Д Подробнее",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 276,
+        "text": "Контейнер Ланч-бокс К-230 700мл",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 277,
+        "text": "21,48 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 278,
+        "text": "Контейнер ПК 2110 600мл",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 279,
+        "text": "8,06 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 280,
+        "text": "Контейнер ПК 2115 1550мл",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 281,
+        "text": "11,56 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 282,
+        "text": "Контейнер ПК 2120 1600мл",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 283,
+        "text": "15,74 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 284,
+        "text": "Крышка круглая К-115К прозрачная",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 285,
+        "text": "2,53 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 286,
+        "text": "Контейнер для торта квадратный Т-150К КРЫШКА",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 287,
+        "text": "18,20 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 288,
+        "text": "Контейнер 230мл круглый М-195 без крышки",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 289,
+        "text": "3,73 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 290,
+        "text": "Контейнер РП-6 750мл Хит продаж",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 291,
+        "text": "7,85 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 292,
+        "text": "Контейнер РП-9В 1350мл Хит продаж",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 293,
+        "text": "11,27 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 294,
+        "text": "Стретч-пленка 500мм*23мкм 17,2кг М1 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 295,
+        "text": "6 256,64 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 296,
+        "text": "ДНО для контейнера Т-150ДШ Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 297,
+        "text": "17,39 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 298,
+        "text": "Пищевая ПВХ пленка «Лекси» 450*600*8 мкм Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 299,
+        "text": "1 753,86 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 300,
+        "text": "Клейкая лента 48мм*66м 45мкм зеленая Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 301,
+        "text": "93,60 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 302,
+        "text": "Клейкая лента 48мм*66м 45мкм красная Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 303,
+        "text": "Клейкая лента 48мм*66м 45мкм синяя Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 304,
+        "text": "Клейкая лента 48мм*66м 45мкм оранжевая Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 305,
+        "text": "Соусник 30мл d50 с неразъемной крышкой Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 306,
+        "text": "1,59 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 307,
+        "text": "Соусник 50мл d60 с неразъемной крышкой Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 308,
+        "text": "2,04 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 309,
+        "text": "Соусник 80мл d69 с неразъемной крышкой Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 310,
+        "text": "3,06 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 311,
+        "text": "Салатник OPSALAD 800 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 312,
+        "text": "28,00 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 313,
+        "text": "Салатник РоссСалат 800 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 314,
+        "text": "21,35 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 315,
+        "text": "Коробка под пиццу 250мм*250м*40мм Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 316,
+        "text": "27,04 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 317,
+        "text": "Контейнер прямоугольный без крышки 500мл 186*132*37 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 318,
+        "text": "5,45 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 319,
+        "text": "Контейнер прямоугольный без крышки 750мл 186*132*46 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 320,
+        "text": "6,02 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 321,
+        "text": "Контейнер прямоугольный без крышки 1000мл 186*132*64 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 322,
+        "text": "7,31 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 323,
+        "text": "6,75 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 324,
+        "text": "Крышка прямоугольная 186*132 500-2000мл прозрачная Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 325,
+        "text": "3,51 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 326,
+        "text": "Контейнер China Pack 500мл c круглым дном Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 327,
+        "text": "10,36 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 328,
+        "text": "Контейнер China Pack 750мл c круглым дном Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 329,
+        "text": "12,40 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 330,
+        "text": "12,34 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 331,
+        "text": "Упаковка для бургера BURGER M «OSQ» Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 332,
+        "text": "10,17 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 333,
+        "text": "Упаковка для бургера BURGER XL «OSQ» Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 334,
+        "text": "20,35 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 335,
+        "text": "Контейнер для снеков Fast Food Box S Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 336,
+        "text": "9,09 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 337,
+        "text": "Контейнер для снеков FAST FOOD BOX L Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 338,
+        "text": "12,14 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 339,
+        "text": "Упаковка для сэндвичей SANDWICH 40 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 340,
+        "text": "12,38 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 341,
+        "text": "Упаковка для сэндвичей SANDWICH 50 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 342,
+        "text": "12,75 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 343,
+        "text": "Лоток для фаст-фуда TRAY 550 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 344,
+        "text": "8,09 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 345,
+        "text": "Упаковка для сэндвичей SANDWICH 60 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 346,
+        "text": "Упаковка для сэндвичей SANDWICH 70 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 347,
+        "text": "13,29 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 348,
+        "text": "Упаковка для бургера BURGER L Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 349,
+        "text": "12,92 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 350,
+        "text": "Упаковка для картофеля фри FRY L Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 351,
+        "text": "6,89 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 352,
+        "text": "Крышка для контейнеров C-12/12 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 353,
+        "text": "4,39 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 354,
+        "text": "Коробка под пиццу 310мм*310мм*40мм Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 355,
+        "text": "41,12 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 356,
+        "text": "Стретч-пленка 500ммx20мкм 2кг первичная белая",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 357,
+        "text": "600,21 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 358,
+        "text": "Салатник 400мл OneClick 400 без крышки Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 359,
+        "text": "11,14 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 360,
+        "text": "12,61 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 361,
+        "text": "Крышка OneClick 400 плоская Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 362,
+        "text": "6,29 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 363,
+        "text": "Крышка OneClick 400 высокая Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 364,
+        "text": "7,89 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 365,
+        "text": "Салатник 500мл OneClick 500 без крышки Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 366,
+        "text": "12,49 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 367,
+        "text": "Крышка OneClick 500 высокая Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 368,
+        "text": "10,74 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 369,
+        "text": "Салатник 550мл OneClick 550 без крышки Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 370,
+        "text": "16,22 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 371,
+        "text": "Крышка OneClick 550 плоская Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 372,
+        "text": "10,52 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 373,
+        "text": "Салатник 800мл OneClick 800 без крышки Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 374,
+        "text": "17,19 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 375,
+        "text": "Салатник 800мл OneClick 800 2-секции без крышки Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 376,
+        "text": "24,56 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 377,
+        "text": "27,42 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 378,
+        "text": "Крышка OneClick 800 2-секции плоская Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 379,
+        "text": "13,13 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 380,
+        "text": "Салатник 1000мл OneClick 1000 без крышки Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 381,
+        "text": "19,88 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 382,
+        "text": "21,63 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 383,
+        "text": "Крышка OneClick 1000 плоская Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 384,
+        "text": "14,65 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 385,
+        "text": "Салатник 1200мл OneClick 1200 2-секции без крышки",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 386,
+        "text": "28,51 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 387,
+        "text": "Крышка OneClick 1200 2-секции плоская Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 388,
+        "text": "15,89 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 389,
+        "text": "Контейнер с крышкой 350мл OneBox 350 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 390,
+        "text": "11,64 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 391,
+        "text": "Контейнер с крышкой 1000мл OneBox 1000 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 392,
+        "text": "23,24 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 393,
+        "text": "28,74 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 394,
+        "text": "Контейнер с крышкой 1500мл OneBox 1500 Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 395,
+        "text": "41,63 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 396,
+        "text": "Контейнер круглый 380мл OneBowl 380 без крышки Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 397,
+        "text": "9,89 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 398,
+        "text": "11,91 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 399,
+        "text": "Контейнер круглый 520мл OneBowl 520 без крышки Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 400,
+        "text": "12,17 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 401,
+        "text": "14,60 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 402,
+        "text": "Контейнер круглый 760мл OneBowl 760 без крышки Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 403,
+        "text": "14,18 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 404,
+        "text": "Крышка круглая OneBowl к контейнеру 760мл Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 405,
+        "text": "Коробка под пиццу 310мм*310мм*40мм",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 406,
+        "text": "40,60 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 407,
+        "text": "Крышка PP d144 для контейнеров супница Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 408,
+        "text": "5,12 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 409,
+        "text": "Контейнер супница 500мл d144 без крышки Новинка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 410,
+        "text": "Контейнер для сэндвичей РС-1/11 (ТТ)",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 411,
+        "text": "10,09 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 412,
+        "text": "ДНО контейнера для суши С-25 (Т) 236*164*26мм",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 413,
+        "text": "15,52 ₽",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 414,
+        "text": "Страница 1 из 2: | 1 | 2 |",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 415,
+        "text": "Упаковка для доставки еды — это ключевой элемент сервиса, который влияет на качество блюда, внешний вид и впечатление клиента.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 416,
+        "text": "Даже хорошая еда может потерять ценность, если она доедет холодной, размокшей или поврежденной.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 417,
+        "text": "В UPPA можно подобрать упаковку для доставки под формат кухни, тип блюд и условия логистики — от базовых решений до комплексной упаковки под доставку и самовывоз.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 418,
+        "text": "Какие задачи решает упаковка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 419,
+        "text": "При доставке еда проходит путь от кухни до клиента, и упаковка должна выдержать этот процесс.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 420,
+        "text": "сохранение температуры блюда;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 421,
+        "text": "предотвращение протечек;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 422,
+        "text": "защита от внешних воздействий;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 423,
+        "text": "сохранение внешнего вида;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 424,
+        "text": "удобство для клиента при получении.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 425,
+        "text": "Неправильная упаковка приводит к возвратам, плохим отзывам и потере клиентов.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 426,
+        "text": "Какая упаковка используется",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 427,
+        "text": "Основа доставки.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 428,
+        "text": "Используются для горячих и холодных блюд.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 429,
+        "text": "Важно учитывать герметичность и устойчивость к температуре.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 430,
+        "text": "Пакеты для доставки",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 431,
+        "text": "Используются для комплектации заказа и передачи клиенту.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 432,
+        "text": "Могут быть пластиковыми или бумажными, с ручками.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 433,
+        "text": "Пищевые пленки",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 434,
+        "text": "Применяются для дополнительной герметизации и защиты от протечек.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 435,
+        "text": "Бумажная упаковка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 436,
+        "text": "Подходит для бургеров, выпечки, снеков и еды навынос.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 437,
+        "text": "«Дышит» и сохраняет текстуру продукта.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 438,
+        "text": "Стрейч-пленка",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 439,
+        "text": "Используется для фиксации упаковки и предотвращения вскрытия.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 440,
+        "text": "Скотч и расходники",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 441,
+        "text": "Применяются для фиксации упаковки и дополнительной защиты заказа.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 442,
+        "text": "Как выбрать упаковку для доставки еды",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 443,
+        "text": "1. Тип блюд",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 444,
+        "text": "горячие блюда — важна термостойкость и герметичность;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 445,
+        "text": "супы и соусы — обязательна защита от протечек;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 446,
+        "text": "сухие продукты — можно использовать более простую упаковку;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 447,
+        "text": "выпечка — важна вентиляция.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 448,
+        "text": "2. Время доставки",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 449,
+        "text": "Чем дольше доставка, тем выше требования к упаковке.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 450,
+        "text": "Для длительных доставок важно удержание температуры и формы блюда.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 451,
+        "text": "3. Формат бизнеса",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 452,
+        "text": "Для ресторанов и кафе важна презентация, для dark kitchen — скорость и экономичность.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 453,
+        "text": "4. Герметичность",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 454,
+        "text": "Если блюдо может протекать, упаковка должна быть полностью герметичной или иметь дополнительную защиту.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 455,
+        "text": "5. Внешний вид",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 456,
+        "text": "Упаковка — часть бренда.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 457,
+        "text": "Аккуратная подача повышает лояльность клиента и влияет на повторные заказы.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 458,
+        "text": "Преимущества правильной упаковки",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 459,
+        "text": "сохранение качества блюда;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 460,
+        "text": "уменьшение возвратов;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 461,
+        "text": "повышение удовлетворенности клиентов;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 462,
+        "text": "удобство доставки;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 463,
+        "text": "усиление бренда.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 464,
+        "text": "Для доставки еды упаковка — это часть продукта, а не просто расходник.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 465,
+        "text": "FAQ",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 466,
+        "text": "Какую упаковку выбрать для доставки горячей еды?",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 467,
+        "text": "Используются термостойкие контейнеры с крышками и дополнительная герметизация.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 468,
+        "text": "Как избежать протечек?",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 469,
+        "text": "Использовать герметичные контейнеры и дополнительно фиксировать упаковку пленкой или скотчем.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 470,
+        "text": "Что лучше для доставки: бумажная или пластиковая упаковка?",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 471,
+        "text": "Зависит от блюда: для горячих и жидких лучше пластик, для сухих и выпечки — бумага.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 472,
+        "text": "Как улучшить внешний вид доставки?",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 473,
+        "text": "Использовать аккуратную упаковку, брендированные пакеты и чистую подачу заказа.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 474,
+        "text": "Можно ли подобрать упаковку под конкретное меню?",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 475,
+        "text": "Да, упаковка подбирается под формат блюд, логистику и объем заказов.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 476,
+        "text": "Почему выбирают нас",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 477,
+        "text": "подбираем упаковку под формат доставки;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 478,
+        "text": "учитываем тип блюд и логистику;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 479,
+        "text": "есть решения для ресторанов, кафе и dark kitchen;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 480,
+        "text": "работаем с HoReCa и B2B-клиентами;",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 481,
+        "text": "есть продукция в наличии и под заказ.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 482,
+        "text": "Если вам нужна упаковка для доставки еды, мы поможем подобрать решение, которое сохранит качество блюд и улучшит впечатление клиента.",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      },
+      {
+        "id": 483,
+        "text": "0.73 с",
+        "page_url": "https://uppa.pro/shop/upakovka-dlya-dostavki-edi/"
+      }
+    ],
+    "phones": [
+      "+73832105073"
+    ],
+    "emails": [
+      "zakaz@uppa.pro"
+    ],
+    "inn": null
+  }
+}
