@@ -1,0 +1,18 @@
+{
+  "description": "Контракт ожидания CPU одной cgroup за интервал: единственное описание формулы для load-aware-clock.sh, load-aware-timeouts.js и load_aware_pytest_timeout.py. Часы работают внутри процесса своего рантайма (bash без интерпретатора, таймеры Node, SIGALRM pytest), поэтому реализация есть в каждом; на векторах cases шаблон проверяет все три (make load-aware-cpu-wait-check в scaffold-cubes).",
+  "inputs": "Дельты за интервал в микросекундах: wall — монотонные часы, some — PSI some total из cpu.pressure, throttled — throttled_usec, usage — usage_usec из cpu.stat. Отрицательная дельта some, throttled или usage считается 0.",
+  "rationale": "throttled_usec — сумма интервалов cfs_rq по CPU (fair.c, unthrottle_cfs_rq) и на нескольких CPU больше wall, поэтому потолок throttle — время вне CPU (wall - usage). PSI some не видит весь простой квоты: throttle_cfs_rq_work снимает задачу с rq как DEQUEUE_SLEEP. some и throttle пересекаются, поэтому max, а не сумма.",
+  "wait_usec": "max(some, min(throttled, max(0, wall - usage)))",
+  "live_usec": "max(0, wall - wait_usec)",
+  "cases": [
+    {"name": "без нагрузки", "wall_usec": 1000000, "some_usec": 0, "throttled_usec": 0, "usage_usec": 0, "live_usec": 1000000},
+    {"name": "только PSI some", "wall_usec": 1000000, "some_usec": 300000, "throttled_usec": 0, "usage_usec": 500000, "live_usec": 700000},
+    {"name": "throttle меньше времени вне CPU", "wall_usec": 1000000, "some_usec": 0, "throttled_usec": 400000, "usage_usec": 500000, "live_usec": 600000},
+    {"name": "throttle по нескольким CPU больше времени вне CPU", "wall_usec": 1000000, "some_usec": 0, "throttled_usec": 3000000, "usage_usec": 700000, "live_usec": 700000},
+    {"name": "usage по нескольким CPU больше wall", "wall_usec": 1000000, "some_usec": 0, "throttled_usec": 800000, "usage_usec": 2500000, "live_usec": 1000000},
+    {"name": "some и throttle пересекаются, берётся throttle", "wall_usec": 1000000, "some_usec": 200000, "throttled_usec": 600000, "usage_usec": 300000, "live_usec": 400000},
+    {"name": "some и throttle пересекаются, берётся some", "wall_usec": 1000000, "some_usec": 650000, "throttled_usec": 100000, "usage_usec": 200000, "live_usec": 350000},
+    {"name": "ожидание больше wall", "wall_usec": 1000000, "some_usec": 1500000, "throttled_usec": 0, "usage_usec": 0, "live_usec": 0},
+    {"name": "отрицательные дельты", "wall_usec": 1000000, "some_usec": -50000, "throttled_usec": -10000, "usage_usec": -20000, "live_usec": 1000000}
+  ]
+}

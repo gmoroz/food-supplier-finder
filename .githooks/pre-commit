@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Корень рабочего дерева для git-команд кубиков из подкаталогов: в linked worktree git передаёт
+# хуку GIT_DIR без GIT_WORK_TREE, и корнем становится каталог запуска команды.
+# Локальное git-окружение не передаётся сторонним инструментам.
+source "$(git rev-parse --show-toplevel)/scripts/git_hook_env.sh"
+# Признак коммита для проверок кубиков: сверяется индекс коммита, а не рабочее дерево.
+export PROJECT_GIT_HOOK=pre-commit
+
+# make pre-commit-check форматирует рабочее дерево, а коммит берёт индекс: правку форматера
+# добавляет автор, иначе в коммит уйдёт неотформатированная версия. Сравниваются хеши
+# незастейдженных файлов до и после.
+unstaged_snapshot() {
+    # Содержимое submodule не входит в коммит родителя, форматер родителя gitlink не меняет.
+    git diff --name-only --diff-filter=d --ignore-submodules=all -z | xargs -0 -r sha256sum -- | sort
+}
+
+before="$(unstaged_snapshot)"
+make pre-commit-check
+changed="$(comm -13 <(printf '%s\n' "$before") <(unstaged_snapshot) | cut -c 67-)"
+if [ -n "$changed" ]; then
+    printf 'pre-commit: форматер изменил файлы. Проверь git diff, добавь их через git add и повтори коммит:\n' >&2
+    printf '%s\n' "$changed" >&2
+    exit 1
+fi

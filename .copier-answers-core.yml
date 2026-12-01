@@ -1,0 +1,5 @@
+# Changes here will be overwritten by Copier
+_commit: 0.10.0-71-g732c726
+_src_path: git+file:///home/user/Documents/projects/scaffold-cubes
+layer: core
+project_name: food-supplier-finder

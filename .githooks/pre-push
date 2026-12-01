@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Корень рабочего дерева для git-команд из подкаталогов: в linked worktree git передаёт хуку
+# GIT_DIR без GIT_WORK_TREE, и корнем становится каталог запуска команды.
+# Локальное git-окружение не передаётся сторонним инструментам.
+source "$(git rev-parse --show-toplevel)/scripts/git_hook_env.sh"
+
+marker="$(git rev-parse --git-dir)/full-check-ok"
+if [ ! -f "$marker" ]; then
+    printf 'pre-push: нет маркера full-check. Выполни make push.\n' >&2
+    exit 1
+fi
+
+push_refs=""
+while read -r local_ref local_sha remote_ref remote_sha; do
+    push_refs+="$local_ref $local_sha $remote_ref $remote_sha"$'\n'
+    case "$local_sha" in
+        0000000000000000000000000000000000000000) continue ;;
+    esac
+    if [ "$(< "$marker")" != "$local_sha" ]; then
+        printf 'pre-push: full-check выполнен не для отправляемого SHA. Выполни make push.\n' >&2
+        exit 1
+    fi
+done
+
+# Проверки кубиков сверяют отправляемые коммиты с тем, что уже лежит в remote.
+PROJECT_PUSH_REMOTE="$1" PROJECT_PUSH_REFS="$push_refs" make --no-print-directory pre-push-check
+
+exit 0
