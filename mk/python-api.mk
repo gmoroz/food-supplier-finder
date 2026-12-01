@@ -80,7 +80,7 @@ python-api-lint: python-api-dockerfile-lint ## Статические прове
 	$(PYTHON_API_UV) deptry src
 	$(PYTHON_API_UV) pylint --disable=all --enable=too-many-lines --max-module-lines=400 src migrations scripts
 	$(PYTHON_API_UV) pylint --disable=all --enable=too-many-lines --max-module-lines=800 tests
-	uvx jscpd==5.4.1 --min-lines 10 --min-tokens 50 --threshold 0 --ignore-pattern '$(PYTHON_API_JSCPD_IGNORE)' "$(PYTHON_API_DIR)"
+	uvx jscpd==5.4.1 --format python --min-lines 10 --min-tokens 50 --threshold 0 --fail-on-empty --ignore-pattern '$(PYTHON_API_JSCPD_IGNORE)' "$(PYTHON_API_DIR)"
 
 python-api-dockerfile-lint: ## Проверить Dockerfile backend
 	docker run --rm -v "$(CURDIR)/$(PYTHON_API_DIR):/work:ro" "$(PYTHON_API_HADOLINT_IMAGE)" \

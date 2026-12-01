@@ -9,7 +9,7 @@ ci-test_TEST_PATHS += .github mk/ci.mk .copier-answers-ci.yml
 
 .PHONY: ci-lint ci-test
 
-ci-test: ## Проверить диагностику Docker и выбор uv в workflow
+ci-test: ## Проверить диагностику Docker, выбор uv в workflow и правила инструкции
 	@bash .github/scripts/test_ci.sh
 
 ci-lint: ## Проверить GitHub Actions workflow: actionlint, zizmor и контракт

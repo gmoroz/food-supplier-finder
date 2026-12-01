@@ -85,6 +85,8 @@ help: ## Показать доступные команды
 install: copy-main-env $(INSTALL_TARGETS) ## Подключить git hooks и локальные exclude инструментов
 	@# Запись только при другом значении: в серверном зеркале rr .git только для чтения, а full-check зовёт install.
 	@[ "$$(git config --get core.hooksPath)" = .githooks ] || git config core.hooksPath .githooks
+	@# Без ключа rr кладёт .env главного дерева в серверное зеркало worktree, и copy-main-env не убирает из него хост-порты главного дерева.
+	@[ "$$(git config --get rr.worktreeEnvFromMain)" = false ] || git config rr.worktreeEnvFromMain false
 	@# noglob: шаблон *.review/ иначе раскрылся бы в каталоги ревью корня вместо записи как есть.
 	@set -euo pipefail -o noglob; \
 	exclude_file="$$(git rev-parse --git-path info/exclude)"; \

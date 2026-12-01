@@ -27,6 +27,7 @@ FastAPI-бэкенд проекта: HTTP API на Postgres с OpenAPI-конт�
 - В файлах routes.py запрещены response_model= и голый Depends(, иначе схема ответа задаётся второй раз рядом с аннотацией возврата и расходится с ней, а зависимость в обход Annotated-алиаса из dependencies.py не подменяется в тестах через dependency_overrides.
 - Файл роутов — только routes.py, не router.py, иначе правило про response_model= и Depends( для routes.py не покрывает новый файл, и поиск роутов по имени его пропускает.
 - Ошибки — подклассы ServiceError из `backend/src/app/services/exceptions.py`; тело ответа {error_code, message} собирает `backend/src/app/api/error_handlers.py`.
+- Логи модулей app — через logging.getLogger(__name__). Логирование процесса настраивает lifespan в `backend/src/app/main.py`: записи app от INFO уходят в stderr с временем, уровнем и именем логгера и в make python-api-run, и в контейнере. Формат и уровни меняй там же, а не вторым basicConfig в другом модуле: lifespan пропускает настройку, если у root уже есть обработчик, и второе место молча отключит первое.
 - Константы — в `backend/src/app/const/`, enum — в `backend/src/app/enums.py`.
 - Тесты: `backend/tests/unit/` без Postgres, `backend/tests/integration/` с тестовой БД.
 - client из `backend/tests/fixtures/database.py` изолирует тест savepoint-транзакцией. Для гонок используй transaction_client из `backend/tests/fixtures/transactions.py`: каждый запрос проходит настоящую транзакцию, данные очищаются между тестами.

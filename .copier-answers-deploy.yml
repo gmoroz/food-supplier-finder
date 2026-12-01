@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier
-_commit: 0.10.0-73-g709a84d
+_commit: 0.10.0-78-ga3c570d
 _src_path: git+file:///home/user/Documents/projects/scaffold-cubes
 demo: false
 deploy_backend: python-api

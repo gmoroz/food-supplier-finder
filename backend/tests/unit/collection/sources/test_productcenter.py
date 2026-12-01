@@ -14,7 +14,7 @@ async def test_productcenter_real_search_and_card_returns_manufacturer_site() ->
         requests.append(request)
         if request.url.path == "/search/":
             return httpx.Response(200, content=(fixtures / "productcenter.html").read_bytes())
-        if request.url.path == "/producers/24792/miasnaia-dinastiia":
+        if request.url.path == "/producers/14996/proizvoditiel-polufabrikatov-pokrovskiie-produkty":
             return httpx.Response(200, content=(fixtures / "productcenter_card.html").read_bytes())
         if request.url.path == "/producers/27774/miasnoi-graf":
             return httpx.Response(200, content=(fixtures / "productcenter_no_site.html").read_bytes())
@@ -24,9 +24,9 @@ async def test_productcenter_real_search_and_card_returns_manufacturer_site() ->
         candidates = await ProductCenterSource(client).find("мясо", "Краснодар")
 
     assert any(
-        candidate.domain == "md-meat.ru"
+        candidate.domain == "pokprod.ru"
         and candidate.origin == CandidateOrigin.PRODUCTCENTER
-        and candidate.title == "Мясная династия"
+        and candidate.title == "Производитель полуфабрикатов «Покровские Продукты»"
         for candidate in candidates
     )
     assert len(candidates) == 1
@@ -49,17 +49,20 @@ async def test_productcenter_product_cards_request_producer_ids_only() -> None:
 
     assert sorted(card_paths) == sorted(
         [
-            "/producers/12512/kompaniia-miaso-sibiri",
-            "/producers/24792/miasnaia-dinastiia",
+            "/producers/12535/ptitsiefabrika-primorskaia",
+            "/producers/14399/ooo-tsientr-oborudovaniia",
+            "/producers/14414/proizvoditiel-polufabrikatov-lavrus",
+            "/producers/14996/proizvoditiel-polufabrikatov-pokrovskiie-produkty",
+            "/producers/18100/ooo-acari-ciar",
+            "/producers/20491/top-vinier",
+            "/producers/21866/naba-company",
+            "/producers/27236/optmarkiet",
             "/producers/27774/miasnoi-graf",
-            "/producers/33062/ooo-mit-star",
-            "/producers/33284/ooo-mielant",
-            "/producers/33409/mpz-kompur",
-            "/producers/34392/ooo-rusmitkonsierv-tm-rus-meat",
-            "/producers/35898/ooo-atliet",
-            "/producers/4737/ooo-novouralskii-miasnoi-dvor",
-            "/producers/6145/vkusnotorg",
-            "/producers/8825/borisogliebskii-miasokonsiervnyi-kombinat",
-            "/producers/9862/miasnoi-dom-karlinskii",
+            "/producers/29591/ip-khachatrian-ogannies-sokratovich",
+            "/producers/296/ooo-pishchievyie-tiekhnologii",
+            "/producers/34812/7-v-rst",
+            "/producers/38941/dikiie-traditsii",
+            "/producers/39425/gastronomia1778",
+            "/producers/39630/kulinar-i-fiermier",
         ]
     )

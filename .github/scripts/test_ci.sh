@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Регрессии локального lint и выбора uv по answers, без запуска GitHub Actions.
+# Регрессии локального lint, выбора uv по answers и правил инструкции, без запуска GitHub Actions.
 set -euo pipefail
 
 script="$(realpath "$0")"
@@ -51,9 +51,25 @@ case "${1:-all}" in
             done
         done
         ;;
+    agents_rules)
+        # Запрет каталога целиком останавливал агента перед собственным workflow проекта.
+        agents=".github/AGENTS.md"
+        for stale in 'Единственный workflow' '`.github/workflows/` не править'; do
+            if grep -Fq -- "$stale" "$agents"; then
+                printf 'ci-test: %s запрещает workflow проекта: %s\n' "$agents" "$stale" >&2
+                exit 1
+            fi
+        done
+        for rule in '`.github/workflows/check.yml` не править' 'Свой workflow проект кладёт рядом новым файлом'; do
+            if ! grep -Fq -- "$rule" "$agents"; then
+                printf 'ci-test: в %s нет правила: %s\n' "$agents" "$rule" >&2
+                exit 1
+            fi
+        done
+        ;;
     all)
         failed=0
-        for scenario in missing_docker uv_answers; do
+        for scenario in missing_docker uv_answers agents_rules; do
             if bash "$script" "$scenario"; then
                 printf 'ci-test: %s OK\n' "$scenario"
             else

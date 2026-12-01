@@ -1,5 +1,6 @@
 """FastAPI-приложение."""
 
+import logging
 import stat
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
@@ -24,6 +25,7 @@ from app.api.error_handlers import (
 )
 from app.config import settings
 from app.const.http import API_PREFIX, SECURITY_HEADERS
+from app.const.logs import LOG_FORMAT
 from app.schemas.common import ErrorRead
 from app.services.collection.collector import CollectionPipeline
 from app.services.collection.extraction import LlmFactExtractor
@@ -105,7 +107,12 @@ def create_app() -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_application: FastAPI) -> AsyncIterator[None]:
-        """Отказать в старте, если задан STATIC_DIR без index.html."""
+        """Настроить логи процесса сервера и отказать в старте, если задан STATIC_DIR без index.html."""
+        # uvicorn и gunicorn настраивают только свои логгеры: без обработчика у root INFO модулей app теряется,
+        # а WARNING печатается без времени и уровня. Уже настроенный root (pytest, конфиг проекта) не трогается.
+        if not logging.getLogger().handlers:
+            logging.basicConfig(format=LOG_FORMAT)
+            logging.getLogger("app").setLevel(logging.INFO)
         if static_dir is not None and not await run_in_threadpool((static_dir / "index.html").is_file):
             raise RuntimeError(f"STATIC_DIR '{static_dir}' не содержит index.html")
         async with httpx.AsyncClient() as client:
