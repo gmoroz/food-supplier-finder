@@ -70,19 +70,34 @@ async def extract_site(site: SiteContent, category: str, region: str, output: Pa
         output.write_text(json.dumps(responses, ensure_ascii=False, indent=2) + "\n")
 
 
+def interval(estimate: tuple[float, float, float] | None) -> str:
+    """Записать долю с 95% интервалом Уилсона: `0.82 [0.75; 0.87]`, без данных — прочерк."""
+    if estimate is None:
+        return "-"
+    value, low, high = estimate
+    return f"{value:.2f} [{low:.2f}; {high:.2f}]"
+
+
 def display(report: Report, repeat: int, failures: list[str]) -> None:
     """Напечатать метрики повтора и перечень отказов."""
     LOGGER.info("Повтор %d; отказов: %d", repeat, len(failures))
     for failure in failures:
         LOGGER.info("Отказ: %s", failure)
-    LOGGER.info("| Метрика | Значение |\n|---|---:|")
+    LOGGER.info("| Вердикт | Точность |\n|---|---:|")
     for field, accuracy in report.accuracy.items():
-        LOGGER.info("| %s accuracy | %s |", field, accuracy)
-    LOGGER.info("| Дословность | %s |", report.verbatim)
+        LOGGER.info("| %s | %s |", field, "-" if accuracy is None else f"{accuracy:.2f}")
+    LOGGER.info("Дословность значений: %s", "-" if report.verbatim is None else f"{report.verbatim:.2f}")
+    LOGGER.info("| Факт | TP / FP / FN | Precision (95%% CI) | Recall (95%% CI) |\n|---|---|---|---|")
     for field, counts in [*report.fields.items(), ("total", report.total)]:
-        LOGGER.info("| %s: TP / FP / FN | %d / %d / %d |", field, counts.tp, counts.fp, counts.fn)
-        LOGGER.info("| %s: precision (95%% CI) | %s |", field, counts.precision())
-        LOGGER.info("| %s: recall (95%% CI) | %s |", field, counts.recall())
+        LOGGER.info(
+            "| %s | %d / %d / %d | %s | %s |",
+            field,
+            counts.tp,
+            counts.fp,
+            counts.fn,
+            interval(counts.precision()),
+            interval(counts.recall()),
+        )
     LOGGER.info("Матрица category_match (эталон -> прогноз): %s", report.matrix)
 
 
@@ -106,18 +121,18 @@ def display_spread(reports: list[Report]) -> None:
         values = [report.accuracy[field] for report in reports]
         present = [value for value in values if value is not None]
         if present:
-            LOGGER.info("Разброс %s: %s - %s", field, min(present), max(present))
+            LOGGER.info("Разброс %s: %.2f - %.2f", field, min(present), max(present))
     verbatim_values = [report.verbatim for report in reports]
     verbatim = [value for value in verbatim_values if value is not None]
     if verbatim:
-        LOGGER.info("Разброс дословности: %s - %s", min(verbatim), max(verbatim))
+        LOGGER.info("Разброс дословности: %.2f - %.2f", min(verbatim), max(verbatim))
     for field in [*FACT_FIELDS, "total"]:
         counts = [report.total if field == "total" else report.fields[field] for report in reports]
         for metric in ("precision", "recall"):
             intervals = [count.precision() if metric == "precision" else count.recall() for count in counts]
             metric_values = [interval[0] for interval in intervals if interval is not None]
             if metric_values:
-                LOGGER.info("Разброс %s %s: %s - %s", field, metric, min(metric_values), max(metric_values))
+                LOGGER.info("Разброс %s %s: %.2f - %.2f", field, metric, min(metric_values), max(metric_values))
 
 
 async def run(split: str, repeats: int) -> None:
@@ -160,6 +175,8 @@ def main() -> None:
     if args.repeats < 1:
         parser.error("repeats должен быть больше нуля")
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    # Строка на каждый запрос к LLM заслоняет таблицу метрик.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     asyncio.run(run(args.split, args.repeats))
 
 

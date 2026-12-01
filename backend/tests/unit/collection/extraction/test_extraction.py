@@ -3,7 +3,7 @@ from urllib.parse import quote
 
 import httpx
 import pytest
-from pydantic import SecretStr
+from pydantic import SecretStr, ValidationError
 
 from app.enums import CategoryMatch, RegionMatch, SupplierType
 from app.schemas.collection import Fragment, SiteContent
@@ -11,6 +11,7 @@ from app.services.collection.errors import SiteFailedError, SourceRejectedError
 from app.services.collection.extraction import LlmFactExtractor
 from app.services.collection.extraction.evidence import check_answer, fact_from_answer
 from app.services.collection.extraction.models import Answer, ExtractionReply
+from app.services.collection.extraction.prompt import EXTRACTION_RULES
 
 
 def site() -> SiteContent:
@@ -73,7 +74,9 @@ async def test_extract_valid_request_and_source() -> None:
     assert len(calls) == 1
     assert "мясо" in json.dumps(calls[0], ensure_ascii=False)
     assert "Москва" in json.dumps(calls[0], ensure_ascii=False)
-    assert '"fragments": [номера подтверждающих фрагментов]}.' in str(calls[0])
+    prompt = calls[0]["messages"][0]["content"]  # type: ignore[index]
+    assert prompt.startswith(EXTRACTION_RULES)
+    assert "<fragments>\n[1] Мясо оптом от 50 кг, цена 1 000 руб.\n</fragments>" in prompt
     assert calls[0]["response_format"] == {
         "type": "json_schema",
         "json_schema": {"name": "extraction_reply", "strict": True, "schema": ExtractionReply.model_json_schema()},
@@ -205,6 +208,14 @@ async def test_extract_invalid_json_is_site_failure() -> None:
             await LlmFactExtractor(client, "https://llm.example/v1", SecretStr("key"), "model").extract(
                 site(), "мясо", "Москва"
             )
+
+
+@pytest.mark.parametrize("verdict", ["category_match", "region_match", "supplier_type"])
+def test_reply_verdict_null_rejected(verdict: str) -> None:
+    payload = answers()
+    payload[verdict] = {"value": None, "fragments": []}
+    with pytest.raises(ValidationError):
+        ExtractionReply.model_validate(payload)
 
 
 def test_evidence_invariant_rejects_missing_numbers_and_ids() -> None:

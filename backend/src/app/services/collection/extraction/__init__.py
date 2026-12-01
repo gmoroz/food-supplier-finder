@@ -18,6 +18,7 @@ from app.schemas.collection import Fact, SiteContent, SupplierFacts
 from app.services.collection.errors import SiteFailedError, SourceRejectedError
 from app.services.collection.extraction.evidence import check_answer, fact_from_answer
 from app.services.collection.extraction.models import Answer, ExtractionReply
+from app.services.collection.extraction.prompt import EXTRACTION_RULES
 
 
 class Message(BaseModel):
@@ -89,15 +90,9 @@ class LlmFactExtractor:
         """Извлечь факты сайта по категории и региону, проверив фрагменты."""
         fragments = {fragment.id: fragment for fragment in site.fragments}
         prompt = (
-            "Извлеки данные только из фрагментов сайта. Не подбирай похожее значение: если данных нет, value=null. "
-            "Верни JSON с полями category_match (yes, partial, no), region_match (in_region, delivers, other_region, "
-            "unknown), supplier_type (manufacturer, distributor, wholesaler, unknown), а также "
-            f'{", ".join(FACT_FIELDS)}. Для каждого поля верни объект {{"value": значение или null, '
-            '"fragments": [номера подтверждающих фрагментов]}. '
-            "Для category_match=no, region_match=unknown и supplier_type=unknown допустим пустой список fragments; "
-            "для остальных непустых значений укажи существующие номера. "
-            f"Категория: {category}. Регион: {region}. Фрагменты:\n"
+            f"{EXTRACTION_RULES}\nЗапрос закупщика: категория «{category}», регион «{region}».\n<fragments>\n"
             + "\n".join(f"[{fragment.id}] {fragment.text}" for fragment in site.fragments)
+            + "\n</fragments>"
         )
         accepted: dict[str, Answer[str]] = {}
         pending = {"category_match", "region_match", "supplier_type", *FACT_FIELDS}
@@ -108,7 +103,7 @@ class LlmFactExtractor:
             rejected: dict[str, str] = {}
             for field in pending:
                 answer = Answer[str].model_validate(values[field])
-                if (answer.value is None and field != "category_match") or (
+                if answer.value is None or (
                     field in UNCONFIRMABLE_VERDICTS
                     and answer.value == UNCONFIRMABLE_VERDICTS[field]
                     and not answer.fragments
@@ -116,8 +111,6 @@ class LlmFactExtractor:
                     accepted[field] = answer
                     continue
                 reason = check_answer(answer, fragments, check_numbers=field in FACT_FIELDS)
-                if answer.value is None:
-                    reason = "нет ответа о категории"
                 if reason:
                     rejected[field] = reason
                 else:

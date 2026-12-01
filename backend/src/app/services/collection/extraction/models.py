@@ -12,12 +12,21 @@ class Answer[Value](BaseModel):
     fragments: list[int]
 
 
+class Verdict[Value](BaseModel):
+    """Ответ-вердикт: значение обязательно, иначе пустая категория роняет весь сайт."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    value: Value
+    fragments: list[int]
+
+
 class ExtractionReply(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    category_match: Answer[CategoryMatch]
-    region_match: Answer[RegionMatch]
-    supplier_type: Answer[SupplierType]
+    category_match: Verdict[CategoryMatch]
+    region_match: Verdict[RegionMatch]
+    supplier_type: Verdict[SupplierType]
     name: Answer[str]
     offering: Answer[str]
     city: Answer[str]
