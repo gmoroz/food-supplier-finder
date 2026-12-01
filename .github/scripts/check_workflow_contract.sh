@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Инвариант check.yml: make install/full-check и CARGO_INCREMENTAL; без обходов CI.
+# Инвариант check.yml: make install/full-check; без обходов CI.
 set -euo pipefail
 
 check_yml=".github/workflows/check.yml"
 if [ ! -f "$check_yml" ]; then
-	printf 'Нет %s: workflow кубика ci обязателен\n' "$check_yml" >&2
+	printf 'Нет %s: workflow ci обязателен\n' "$check_yml" >&2
 	exit 1
 fi
 
@@ -20,11 +20,6 @@ require_run_step() {
 
 require_run_step 'make install'
 require_run_step 'make full-check'
-
-if ! grep -qE -- '^[[:space:]]*CARGO_INCREMENTAL[[:space:]]*:' "$check_yml"; then
-	printf '%s: нет ключа CARGO_INCREMENTAL\n' "$check_yml" >&2
-	exit 1
-fi
 
 workflows=$(git ls-files --cached --others --exclude-standard -- \
 	'.github/workflows/*.yml' '.github/workflows/*.yaml')

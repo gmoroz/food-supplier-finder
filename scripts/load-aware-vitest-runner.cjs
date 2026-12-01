@@ -4,7 +4,7 @@ const { clearTimeout: clearNativeTimeout, setTimeout: setNativeTimeout } = requi
 const { createLoadAwareTimers } = require("./load-aware-timers.cjs");
 
 /**
- * Фабрика runner Vitest: TestRunner и vi передаёт shim кубика (там резолвится vitest).
+ * Фабрика runner Vitest: TestRunner и vi передаёт shim тестового проекта (там резолвится vitest).
  * Параметры preload URL: timeout (тест), hookTimeout (хук, по умолчанию = timeout).
  */
 const STATE_SYMBOL = Symbol.for("scaffold-cubes.load-aware-timeouts");
@@ -92,7 +92,7 @@ function installLoadAwarePreload(shimUrl) {
 
 /**
  * Собирает класс runner Vitest на переданном TestRunner.
- * Параметр: модуль vitest кубика ({ TestRunner, vi }).
+ * Параметр: модуль vitest проекта ({ TestRunner, vi }).
  * Возврат: класс runner.
  */
 function createLoadAwareRunner(vitest) {

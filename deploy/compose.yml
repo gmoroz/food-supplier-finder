@@ -1,6 +1,4 @@
 # Имя проекта и тег образа задаёт make (DEPLOY_PROJECT / DEPLOY_IMAGE):
-# `_external_data.core_answers` пустеет при copier update (рендер в temp без
-# .copier-answers-core.yml), поэтому сюда не подставляем Jinja-имя и не пишем name:
 # без -p два проекта на одном хосте делили бы один compose-проект.
 
 services:

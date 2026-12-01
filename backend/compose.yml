@@ -1,4 +1,4 @@
-# Имя compose-проекта передаёт make (-p): copier update не знает project_name.
+# Имя compose-проекта передаёт make через -p.
 services:
   db:
     image: postgres:17.11-alpine3.24

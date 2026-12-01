@@ -3,8 +3,8 @@ TREE_ENV_KEYS += frontend/.env:PORT
 FORMAT_TARGETS += react-spa-format
 LINT_TARGETS += react-spa-lint
 TEST_TARGETS += react-spa-test
-ROOT_ALLOWED += frontend .copier-answers-react-spa.yml
-react-spa-test_TEST_PATHS += frontend mk/react-spa.mk .copier-answers-react-spa.yml
+ROOT_ALLOWED += frontend
+react-spa-test_TEST_PATHS += frontend mk/react-spa.mk
 
 
 REACT_SPA_DIR := frontend

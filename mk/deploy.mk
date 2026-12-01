@@ -5,11 +5,8 @@ DEPLOY_SHELLCHECK_IMAGE := koalaman/shellcheck@sha256:61862eba1fcf09a484ebcc6fee
 
 DEPLOY_DIR := deploy
 DEPLOY_BACKEND := python-api
-DEPLOY_SPA_ANSWERS := .copier-answers-react-spa.yml
-DEPLOY_BACKEND_ANSWERS := .copier-answers-$(DEPLOY_BACKEND).yml
-DEPLOY_CORE_ANSWERS := .copier-answers-core.yml
-
-DEPLOY_BACKEND_KEY := python_api_dir
+DEPLOY_BACKEND_DIR := backend
+DEPLOY_SPA_DIR := frontend
 
 
 # Эфемерные секреты только для deploy-smoke / deploy-lint; в .env.example не лежат.
@@ -18,28 +15,17 @@ SMOKE_SECRET_KEY := smoke-secret-key-ephemeral-32chars
 SMOKE_ACCESS_KEY := smoke-access-key-ephemeral-32chars
 DEPLOY_COMPOSE := docker compose -f "$(DEPLOY_DIR)/compose.yml" --project-directory "$(DEPLOY_DIR)"
 
-# project_name и каталоги — из answers при make, не через Jinja
-# `_external_data`. copier update рендерит old/new copy в пустой temp
-# (copier/_main.py:_apply_update), поэтому `.copier-answers-core.yml` там
-# отсутствует -> MissingFileWarning и пустое имя (`DEPLOY_PROJECT := -deploy`).
-# !include также не сливает _external_data между questions.yml.
-# read_answer и PROJECT_NAME задаёт корневой Makefile (core).
-ifeq ($(strip $(PROJECT_NAME)),)
-$(error deploy: пустой project_name в $(DEPLOY_CORE_ANSWERS))
-endif
 DEPLOY_IMAGE := $(PROJECT_NAME)-deploy-$(PROJECT_TREE_ID):local
 DEPLOY_BACKEND_IMAGE := $(PROJECT_NAME)-deploy-backend-$(PROJECT_TREE_ID):local
 DEPLOY_PROJECT := $(PROJECT_NAME)-deploy
 SMOKE_PROJECT := $(PROJECT_NAME)-smoke-$(PROJECT_TREE_ID)
-DEPLOY_BACKEND_DIR := $(call read_answer,$(DEPLOY_BACKEND_ANSWERS),$(DEPLOY_BACKEND_KEY))
-DEPLOY_SPA_DIR := $(call read_answer,$(DEPLOY_SPA_ANSWERS),react_spa_dir)
 
 LINT_TARGETS += deploy-lint
 TEST_TARGETS += deploy-test deploy-smoke
-deploy-test_TEST_PATHS += $(DEPLOY_DIR) mk/deploy.mk .copier-answers-deploy.yml
+deploy-test_TEST_PATHS += $(DEPLOY_DIR) mk/deploy.mk
 # Smoke собирает образ из бэкенда и SPA и поднимает их вместе.
 deploy-smoke_TEST_PATHS += $(deploy-test_TEST_PATHS) $(DEPLOY_BACKEND_DIR) $(DEPLOY_SPA_DIR) contract
-ROOT_ALLOWED += deploy .copier-answers-deploy.yml
+ROOT_ALLOWED += deploy
 
 .PHONY: deploy-lint deploy-build deploy-init-env deploy-up deploy-down deploy-smoke deploy-test
 
@@ -66,36 +52,9 @@ deploy-lint: ## Проверить Dockerfile, shell-скрипты и схем�
 	DEPLOY_IMAGE="$(DEPLOY_IMAGE)" COMPOSE_ENV_FILE="$$lint_env" \
 		$(DEPLOY_COMPOSE) -p "$(DEPLOY_PROJECT)-lint" --env-file "$$lint_env" config -q
 
-ifeq ($(call read_answer,$(DEPLOY_SPA_ANSWERS),use_api_client),true)
-deploy-build: react-spa-install
-endif
-# Без демо у rust-api нет SQL-запросов и каталога .sqlx: Dockerfile бэкенда копирует его всегда, поэтому в контекст кладётся пустой.
 deploy-build: ## Собрать образ бэкенда и положить поверх него SPA
 	@set -euo pipefail; \
-	if [ -z "$(DEPLOY_BACKEND_DIR)" ] || [ -z "$(DEPLOY_SPA_DIR)" ]; then \
-		printf 'deploy-build: не найден каталог бэкенда (%s) или SPA (%s)\n' \
-			"$(DEPLOY_BACKEND_ANSWERS)" "$(DEPLOY_SPA_ANSWERS)" >&2; \
-		exit 1; \
-	fi; \
-	if [ "$(DEPLOY_BACKEND)" = rust-api ]; then \
-		context_dir="$$(mktemp -d)"; \
-		trap 'rm -rf "$$context_dir"' EXIT; \
-		mkdir -p "$$context_dir/workspace"; \
-		cp Cargo.lock "$$context_dir/workspace/Cargo.lock"; \
-		while IFS= read -r manifest; do \
-			mkdir -p "$$context_dir/workspace/$$(dirname "$$manifest")"; \
-			cp "$$manifest" "$$context_dir/workspace/$$manifest"; \
-		done < <(find . -path './target' -prune -o -name Cargo.toml -print); \
-		cp -a "$(DEPLOY_BACKEND_DIR)/src" "$$context_dir/src"; \
-		cp -a "$(DEPLOY_BACKEND_DIR)/migrations" "$$context_dir/migrations"; \
-		if [ -d "$(DEPLOY_BACKEND_DIR)/.sqlx" ]; then cp -a "$(DEPLOY_BACKEND_DIR)/.sqlx" "$$context_dir/.sqlx"; else mkdir "$$context_dir/.sqlx"; fi; \
-		docker build -f "$(CURDIR)/$(DEPLOY_BACKEND_DIR)/Dockerfile" \
-			--build-arg "RUST_API_DIR=$(DEPLOY_BACKEND_DIR)" \
-			--build-arg "RUST_WORKSPACE_MEMBERS=$(RUST_WORKSPACE_MEMBERS)" \
-			-t "$(DEPLOY_BACKEND_IMAGE)" "$$context_dir"; \
-	else \
-		docker build -f "$(DEPLOY_BACKEND_DIR)/Dockerfile" -t "$(DEPLOY_BACKEND_IMAGE)" "$(DEPLOY_BACKEND_DIR)"; \
-	fi; \
+	docker build -f "$(DEPLOY_BACKEND_DIR)/Dockerfile" -t "$(DEPLOY_BACKEND_IMAGE)" "$(DEPLOY_BACKEND_DIR)"; \
 	docker build -f "$(DEPLOY_DIR)/Dockerfile" \
 		--build-arg "BACKEND_IMAGE=$(DEPLOY_BACKEND_IMAGE)" \
 		-t "$(DEPLOY_IMAGE)" "$(DEPLOY_SPA_DIR)"

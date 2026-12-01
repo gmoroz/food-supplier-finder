@@ -36,7 +36,7 @@ for spec in "$@"; do
 	target="${spec%%=*}"
 	paths="${spec#*=}"
 	if [ -z "${paths//[[:space:]]/}" ]; then
-		report "цель $target не объявляет пути: задай ${target}_TEST_PATHS в mk/ кубика или проекта"
+		report "цель $target не объявляет пути: задай ${target}_TEST_PATHS в mk/ проекта"
 		exit 1
 	fi
 	targets+=("$target")

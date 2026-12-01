@@ -2,15 +2,14 @@
 
 React SPA проекта на Vite: страницы и компоненты, HTTP-сервисы к API бэкенда, dev-proxy на его порт. Команды — через корневой make.
 
-Демо отключено; порядок возврата демо — в `docs/development.md`. Экраны проекта — поиск поставщиков (`/`) и шорт-лист (`/shortlist`), маршруты заданы в `frontend/src/app.tsx`.
+Экраны проекта — поиск поставщиков (`/`) и шорт-лист (`/shortlist`), маршруты заданы в `frontend/src/app.tsx`.
 
 ## Связи
 
 - Цели слоя — `mk/react-spa.mk`: react-spa-init-env, react-spa-install, react-spa-format, react-spa-lint, react-spa-test, react-spa-build; агрегатные цели и порядок работы — в `docs/development.md`, инварианты проекта — в `docs/invariants.md`.
 - HTTP-слой ходит в API бэкенда по /api/v1 и /health: dev-proxy Vite берёт PORT бэкенда из его .env (см. `frontend/vite.config.ts`).
-- API-клиент из OpenAPI выключен (use_api_client=false): типы ответов описаны локально в сервисах. Чтобы включить, перегенерируй слой с use_api_client=true при наличии contract/openapi.json.
+- Типы ответов описаны локально в сервисах.
 - Радиус разлёта: смена API бэкенда требует ручной правки типов и вызовов в `frontend/src/services/`.
-- Смена пинов в шаблоне: перегенерируй слой, в `frontend/` выполни pnpm install --lockfile-only и перенеси `frontend/pnpm-lock.yaml` в шаблон.
 
 ## Где что менять
 

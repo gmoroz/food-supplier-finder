@@ -18,9 +18,6 @@ jobs:
       group: full-check-${{ github.ref }}
       cancel-in-progress: true
     env:
-      # Меньше incremental-артефактов в target. CI=true уже выставляет GitHub Actions —
-      # rust-api-test по нему сносит debug/llvm-cov-target, чтобы уложиться в 14 GB SSD.
-      CARGO_INCREMENTAL: "0"
       # CI гоняет все тесты: выбор по изменённому коду нужен локально, а в поверхностном checkout нет основной ветки.
       TEST_ALL: "1"
     steps:
@@ -29,31 +26,11 @@ jobs:
         with:
           persist-credentials: false
 
-      # uv нужен только проектам с Python-конфигурацией.
-      # Её задают answers, включая gdtoolkit у godot-rust без pyproject.toml.
       - name: Install uv
-        if: hashFiles('.copier-answers-python-*.yml', '.copier-answers-pyo3-ext*.yml', '.copier-answers-godot-rust*.yml') != ''
         uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
         with:
           version: "0.12.20"
 
-      # rustup читает rust-toolchain.toml только вверх от cwd, не из подкаталогов.
-      - name: Install Rust toolchain
-        if: hashFiles('**/rust-toolchain.toml') != ''
-        run: |
-          set -euo pipefail
-          found=0
-          while IFS= read -r -d '' manifest; do
-            found=1
-            dir=$(dirname -- "$manifest")
-            (cd -- "$dir" && rustup show active-toolchain)
-          done < <(git ls-files -z -- ':(glob)**/rust-toolchain.toml')
-          if [ "$found" -eq 0 ]; then
-            printf 'rust-toolchain.toml не найден в git\n' >&2
-            exit 1
-          fi
-
-      # Версии Node/pnpm читаются из package.json; шаг пропускается без Node-кубика.
       - name: Read Node toolchain
         id: node-toolchain
         if: hashFiles('**/package.json') != ''
@@ -102,7 +79,7 @@ jobs:
         with:
           version: ${{ steps.node-toolchain.outputs.pnpm_version }}
 
-      # Тот же make install, что и локально; compose-сервисы поднимают цели кубиков.
+      # Тот же make install, что и локально; compose-сервисы поднимают цели слоёв.
       - name: Install dependencies
         run: make install
 

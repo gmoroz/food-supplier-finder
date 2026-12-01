@@ -83,7 +83,7 @@ case "${0##*/}" in
 esac
 
 deploy_dir="${1:?каталог deploy}"
-backend="${2:?кубик бэкенда}"
+backend="${2:?тип бэкенда}"
 script="$(realpath "$0")"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT

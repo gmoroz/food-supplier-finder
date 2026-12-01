@@ -3,9 +3,9 @@ CI_ACTIONLINT_IMAGE := rhysd/actionlint@sha256:9d36088643581e728c969f35141f88139
 CI_ZIZMOR_IMAGE := ghcr.io/zizmorcore/zizmor@sha256:863026d54f91271b10b60b67ad8054cb37120167e162482597db102b3026a284
 
 LINT_TARGETS += ci-lint
-ROOT_ALLOWED += .github .copier-answers-ci.yml
+ROOT_ALLOWED += .github
 TEST_TARGETS += ci-test
-ci-test_TEST_PATHS += .github mk/ci.mk .copier-answers-ci.yml
+ci-test_TEST_PATHS += .github mk/ci.mk
 
 .PHONY: ci-lint ci-test
 

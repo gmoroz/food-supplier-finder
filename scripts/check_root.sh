@@ -18,7 +18,7 @@ is_allowed() {
     return 1
 }
 
-# Каталог кубика может быть вложенным (apps/cli): тогда разрешён только он, а не весь apps.
+# Каталог слоя может быть вложенным (apps/cli): тогда разрешён только он, а не весь apps.
 has_nested_allowed() {
     local entry="$1"
     local allowed_entry

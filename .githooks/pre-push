@@ -24,7 +24,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     fi
 done
 
-# Проверки кубиков сверяют отправляемые коммиты с тем, что уже лежит в remote.
+# Проверки проекта сверяют отправляемые коммиты с тем, что уже лежит в remote.
 PROJECT_PUSH_REMOTE="$1" PROJECT_PUSH_REFS="$push_refs" make --no-print-directory pre-push-check
 
 exit 0

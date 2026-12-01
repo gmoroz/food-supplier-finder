@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-# Живой бюджет всего прогона nextest: 150 с, затем SIGTERM группе и через 10 с SIGKILL.
-# 10 с — grace-period nextest по умолчанию. Per-test бюджет задаёт wrapper в nextest.toml.
-set -euo pipefail
-
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec bash "${here}/load-aware-timeout" -k 10s 150s -- "$@"

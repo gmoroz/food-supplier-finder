@@ -2,7 +2,7 @@
 
 Один production-образ: выбранный бэкенд отдаёт API и собранный SPA. Каталог статики задаёт переменная STATIC_DIR.
 
-Демо отключено: smoke проверяет `GET /health`, отдачу SPA и JSON-ответ 404 на неизвестный маршрут API. Вернуть демо — механизмом демо проекта (`docs/development.md`).
+Smoke проверяет `GET /health`, отдачу SPA и JSON-ответ 404 на неизвестный маршрут API.
 
 ## Что где менять
 
@@ -16,14 +16,14 @@
 
 ## Связи
 
-- `mk/deploy.mk` читает каталоги бэкенда и SPA из `.copier-answers-react-spa.yml` и `.copier-answers-python-api.yml`, а имя проекта — из `.copier-answers-core.yml`: значения берутся при make, не через Jinja.
-- `make deploy-build` собирает образ по Dockerfile бэкенда и кладёт поверх собранный SPA; при включённом API-клиенте (use_api_client=true) сперва устанавливает зависимости SPA и генерирует типы.
+- `mk/deploy.mk` задаёт каталоги бэкенда и SPA, а корневой `Makefile` — имя проекта.
+- `make deploy-build` собирает образ по Dockerfile бэкенда и кладёт поверх собранный SPA.
 - `make deploy-smoke` зависит от `make python-api-test` и `make e2e-test-complete`.
 
 ## Правила
 
 - Хост-порты только на 127.0.0.1: APP_HOST_PORT (app) и POSTGRES_HOST_PORT (Postgres) из `deploy/.env` (случайные, пишет `make deploy-init-env`), иначе приложение и Postgres открыты в локальной сети машины.
-- `make deploy-down` останавливает проект и не удаляет том postgres_data. Полный снос томов: `docker compose -p <project_name>-deploy down -v --remove-orphans`, где project_name из `.copier-answers-core.yml` (то же имя проекта, что даёт make).
+- `make deploy-down` останавливает проект и не удаляет том postgres_data. Полный снос томов: `docker compose -p <project_name>-deploy down -v --remove-orphans`, где project_name задаёт корневой `Makefile`.
 - `make deploy-smoke` поднимает отдельный compose-проект: Docker назначает ему свободные хост-порты с эфемерными секретами (не из боевого .env), а в конце удаляются только его контейнеры, тома и образы; боевой `deploy/.env`, тома и образы не затрагиваются. Имя smoke-проекта — `<project_name>-smoke-<hash пути корня>`, образы — `<project_name>-smoke-<hash>:local` и `<project_name>-smoke-backend-<hash>:local`: у каждого git worktree свои.
 - Сборку бэкенда не дублировать в `deploy/`: её делает Dockerfile бэкенда, и вторая сборка разойдётся с первой.
 - Конфигурация приложения — только через переменные окружения. Секреты в образ не записывать: иначе они остаются в его слоях.

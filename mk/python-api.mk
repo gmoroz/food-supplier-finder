@@ -11,12 +11,8 @@ TREE_ENV_KEYS += $(PYTHON_API_DIR)/.env:POSTGRES_PORT,POSTGRES_TEST_PORT,PORT,DB
 FORMAT_TARGETS += python-api-format
 LINT_TARGETS += python-api-lint python-api-check-openapi
 TEST_TARGETS += python-api-test
-ifneq ($(call read_answer,.copier-answers-python-api.yml,demo),)
-DEMO_MIGRATION_DIRS += python-api:$(PYTHON_API_DIR)/migrations/versions
-DEMO_RESET_TARGETS += python-api-reset-dev-db
-endif
-python-api-test_TEST_PATHS += $(PYTHON_API_DIR) contract mk/python-api.mk .copier-answers-python-api.yml
-ROOT_ALLOWED += backend .copier-answers-python-api.yml contract
+python-api-test_TEST_PATHS += $(PYTHON_API_DIR) contract mk/python-api.mk
+ROOT_ALLOWED += backend contract
 
 .PHONY: python-api-install python-api-init-env python-api-free-ports python-api-format python-api-lint python-api-test \
 	python-api-test-unit python-api-db-up python-api-db-down python-api-export-openapi \
@@ -44,9 +40,6 @@ python-api-db-up: ## Поднять только dev-Postgres
 		exit 1; \
 	}
 	$(PYTHON_API_COMPOSE) --env-file "$(PYTHON_API_ROOT)/.env" up -d --wait --wait-timeout 360 db
-
-python-api-reset-dev-db:
-	@bash scripts/reset_dev_db.sh "$(PROJECT_NAME)-python-api-$(PROJECT_TREE_ID)" db
 
 python-api-db-down: ## Остановить только dev-Postgres; том сохраняется
 	$(PYTHON_API_COMPOSE) --env-file "$(PYTHON_API_ROOT)/.env" rm --stop --force db
