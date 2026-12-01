@@ -3,6 +3,7 @@
 from collections.abc import AsyncIterator
 from typing import Protocol
 
+from app.enums import CandidateOrigin
 from app.schemas.collection import (
     Candidate,
     CollectionEvent,
@@ -13,6 +14,8 @@ from app.schemas.collection import (
 
 
 class CandidateSource(Protocol):
+    origin: CandidateOrigin
+
     async def find(self, category: str, region: str) -> list[list[Candidate]]:
         """Найти упорядоченные группы кандидатов по категории и региону."""
         ...

@@ -27,6 +27,7 @@ async def _event(search_id: UUID, event: CollectionEvent) -> None:
         search.updated_at = now
         if isinstance(event, CandidatesFound):
             search.sites_total = event.total
+            search.unavailable_sources = event.unavailable_sources
         else:
             search.sites_processed += 1
             if event.outcome == SiteOutcome.SUPPLIER and event.card is not None:

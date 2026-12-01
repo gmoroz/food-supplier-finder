@@ -17,6 +17,8 @@ from app.services.collection.errors import NoCandidatesError, SiteFailedError, S
 
 
 class Source:
+    origin = CandidateOrigin.YANDEX
+
     async def find(self, category: str, region: str) -> list[list[Candidate]]:
         return [
             [Candidate(url="https://example.com", domain="example.com", title="Пример", origin=CandidateOrigin.YANDEX)]
@@ -62,11 +64,15 @@ class Registry:
 
 
 class RejectedSource:
+    origin = CandidateOrigin.YANDEX
+
     async def find(self, category: str, region: str) -> list[list[Candidate]]:
         raise SourceRejectedError("отказ")
 
 
 class EmptySource:
+    origin = CandidateOrigin.YANDEX
+
     async def find(self, category: str, region: str) -> list[list[Candidate]]:
         return [[]]
 
@@ -74,7 +80,7 @@ class EmptySource:
 async def test_collect_one_rejected_source_uses_other() -> None:
     pipeline = CollectionPipeline([RejectedSource(), Source()], Loader(), Extractor(), Registry())
     events = [event async for event in pipeline.collect("мясо", "Москва")]
-    assert events[0] == CandidatesFound(total=1)
+    assert events[0] == CandidatesFound(total=1, unavailable_sources=[CandidateOrigin.YANDEX])
     assert len(events) == 2
 
 
@@ -102,6 +108,8 @@ async def test_collect_supplier_emits_count_and_card() -> None:
 
 
 class ManySources:
+    origin = CandidateOrigin.YANDEX
+
     def __init__(self, count: int) -> None:
         self.count = count
 

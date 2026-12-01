@@ -12,7 +12,7 @@ from app.const.searches import (
     REGION_MAX_LENGTH,
     REGION_MIN_LENGTH,
 )
-from app.enums import FailureReason, SearchStatus
+from app.enums import CandidateOrigin, FailureReason, SearchStatus
 from app.schemas.collection import SupplierCard
 
 
@@ -59,6 +59,7 @@ class SearchRead(BaseModel):
     region: str
     status: SearchStatus
     failure: SearchFailure | None
+    unavailable_sources: list[CandidateOrigin]
     created_at: datetime
     finished_at: datetime | None
     can_refresh: bool

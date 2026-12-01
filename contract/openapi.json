@@ -678,6 +678,14 @@
   },
   "components": {
     "schemas": {
+      "CandidateOrigin": {
+        "type": "string",
+        "enum": [
+          "yandex",
+          "productcenter"
+        ],
+        "title": "CandidateOrigin"
+      },
       "CategoryMatch": {
         "type": "string",
         "enum": [
@@ -1008,6 +1016,13 @@
               }
             ]
           },
+          "unavailable_sources": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateOrigin"
+            },
+            "type": "array",
+            "title": "Unavailable Sources"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -1059,6 +1074,7 @@
           "region",
           "status",
           "failure",
+          "unavailable_sources",
           "created_at",
           "finished_at",
           "can_refresh",

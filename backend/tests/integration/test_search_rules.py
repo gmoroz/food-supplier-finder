@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from app.config import settings
 from app.database.models.searches import Search
-from app.enums import FailureReason, SearchStatus
+from app.enums import CandidateOrigin, FailureReason, SearchStatus
 from app.schemas.collection import CandidatesFound, CollectionEvent
 from app.services.searches.collection import stop_collections
 from tests.fixtures.searches import configure_search
@@ -116,6 +116,47 @@ async def test_recent_failed_retry_has_retry_after(
     assert response.json() == {"error_code": "retry_too_early", "message": "Повтор пока недоступен. Попробуйте позже."}
     assert int(response.headers["Retry-After"]) > 0
     assert collector.calls == 0
+
+
+@pytest.mark.parametrize("refresh", [False, True])
+async def test_incomplete_done_recent_retry_waits(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch, refresh: bool
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    search = await _seed(db_session, SearchStatus.DONE, timedelta(seconds=2))
+    search.unavailable_sources = [CandidateOrigin.YANDEX]
+    await db_session.flush()
+    current = await client.get(f"/api/v1/searches/{search.id}", headers={"X-Access-Key": "valid"})
+    assert current.json()["can_refresh"] is True
+    response = await client.post(
+        "/api/v1/searches",
+        headers={"X-Access-Key": "valid"},
+        json={"category": "молоко", "region": "Москва", "refresh": refresh},
+    )
+    assert response.status_code == 429
+    assert response.json()["error_code"] == "retry_too_early"
+    assert int(response.headers["Retry-After"]) > 0
+    assert collector.calls == 0
+
+
+@pytest.mark.parametrize("refresh", [False, True])
+async def test_incomplete_done_after_pause_creates_search(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch, refresh: bool
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    search = await _seed(db_session, SearchStatus.DONE, timedelta(minutes=2))
+    search.unavailable_sources = [CandidateOrigin.YANDEX]
+    await db_session.flush()
+    response = await client.post(
+        "/api/v1/searches",
+        headers={"X-Access-Key": "valid"},
+        json={"category": "молоко", "region": "Москва", "refresh": refresh},
+    )
+    assert response.status_code == 200
+    assert response.json()["id"] != str(search.id)
+    assert response.json()["status"] == "running"
 
 
 async def test_daily_limit_prevents_collection(

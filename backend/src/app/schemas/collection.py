@@ -103,6 +103,7 @@ class SupplierCard(BaseModel):
 
 class CandidatesFound(BaseModel):
     total: int
+    unavailable_sources: list[CandidateOrigin] = []
 
 
 class SiteProcessed(BaseModel):

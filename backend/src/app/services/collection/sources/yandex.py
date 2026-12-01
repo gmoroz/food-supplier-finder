@@ -22,6 +22,8 @@ from app.services.collection.errors import SourceRejectedError, SourceUnavailabl
 class YandexSource:
     """Получает результаты четырёх поисковых запросов Yandex Search API."""
 
+    origin = CandidateOrigin.YANDEX
+
     def __init__(
         self,
         client: httpx.AsyncClient,

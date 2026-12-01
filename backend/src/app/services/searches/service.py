@@ -43,14 +43,23 @@ class SearchService:
         if running is not None:
             return await self._read(running, key, now), False
         done = next((search for search in history if search.status == SearchStatus.DONE), None)
-        if done is not None and not payload.refresh and now - done.created_at < timedelta(hours=CACHE_TTL_HOURS):
-            return await self._read(done, key, now), False
-        if done is not None and payload.refresh and now - done.created_at < timedelta(minutes=REFRESH_MIN_AGE_MINUTES):
-            raise ServiceError(429, ErrorCode.REFRESH_TOO_EARLY, "Обновление пока недоступно. Попробуйте позже.")
         if (
-            history
-            and history[0].status == SearchStatus.FAILED
-            and history[0].failure_reason != FailureReason.SOURCE_REJECTED
+            done is not None
+            and not done.unavailable_sources
+            and not payload.refresh
+            and now - done.created_at < timedelta(hours=CACHE_TTL_HOURS)
+        ):
+            return await self._read(done, key, now), False
+        if (
+            done is not None
+            and not done.unavailable_sources
+            and payload.refresh
+            and now - done.created_at < timedelta(minutes=REFRESH_MIN_AGE_MINUTES)
+        ):
+            raise ServiceError(429, ErrorCode.REFRESH_TOO_EARLY, "Обновление пока недоступно. Попробуйте позже.")
+        if history and (
+            (history[0].status == SearchStatus.FAILED and history[0].failure_reason != FailureReason.SOURCE_REJECTED)
+            or (history[0].status == SearchStatus.DONE and history[0].unavailable_sources)
         ):
             seconds = _retry_seconds(history[0], now)
             if seconds:
@@ -130,10 +139,14 @@ class SearchService:
             region=search.region,
             status=SearchStatus(search.status),
             failure=failure,
+            unavailable_sources=search.unavailable_sources,
             created_at=search.created_at,
             finished_at=search.finished_at,
             can_refresh=search.status == SearchStatus.DONE
-            and now - search.created_at >= timedelta(minutes=REFRESH_MIN_AGE_MINUTES),
+            and (
+                bool(search.unavailable_sources)
+                or now - search.created_at >= timedelta(minutes=REFRESH_MIN_AGE_MINUTES)
+            ),
             progress=SearchProgress(
                 sites_total=search.sites_total,
                 sites_processed=search.sites_processed,

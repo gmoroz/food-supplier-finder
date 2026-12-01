@@ -61,6 +61,8 @@ def _parse_producer_card(html: bytes, title: str) -> Candidate | None:
 class ProductCenterSource:
     """Получает сайты производителей из каталога ProductCenter."""
 
+    origin = CandidateOrigin.PRODUCTCENTER
+
     def __init__(self, client: httpx.AsyncClient) -> None:
         self.client = client
 

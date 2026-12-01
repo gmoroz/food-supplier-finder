@@ -14,6 +14,10 @@ from app.config import settings
 from app.database.models.searches import Search
 from app.database.session import engine
 from app.main import create_app
+from app.schemas.collection import Candidate
+from app.services.collection.errors import SourceRejectedError, SourceUnavailableError
+from app.services.collection.sources.productcenter import ProductCenterSource
+from app.services.collection.sources.yandex import YandexSource
 
 
 def llm_response(request: httpx.Request) -> httpx.Response:
@@ -90,8 +94,7 @@ async def pipeline_client(
         await connection.execute(delete(Search))
 
 
-async def test_search_pipeline_returns_partial_results(pipeline_client: tuple[AsyncClient, list[str]]) -> None:
-    client, calls = pipeline_client
+async def _completed_search(client: AsyncClient) -> httpx.Response:
     response = await client.post(
         "/api/v1/searches", headers={"X-Access-Key": "valid"}, json={"category": "мясо", "region": "Москва"}
     )
@@ -101,10 +104,15 @@ async def test_search_pipeline_returns_partial_results(pipeline_client: tuple[As
         while True:
             current = await client.get(f"/api/v1/searches/{search_id}", headers={"X-Access-Key": "valid"})
             if current.json()["status"] != "running":
-                break
+                return current
             await asyncio.sleep(0.01)
-    search = current.json()
+
+
+async def test_search_pipeline_returns_partial_results(pipeline_client: tuple[AsyncClient, list[str]]) -> None:
+    client, calls = pipeline_client
+    search = (await _completed_search(client)).json()
     assert search["status"] == "done"
+    assert search["unavailable_sources"] == []
     assert search["progress"] == {
         "sites_total": 3,
         "sites_processed": 3,
@@ -117,6 +125,34 @@ async def test_search_pipeline_returns_partial_results(pipeline_client: tuple[As
     assert search["suppliers"][0]["legal"]["inn"] == "7707083893"
     assert any("productcenter.ru" in url for url in calls)
     assert any("searchapi.api.cloud.yandex.net" in url for url in calls)
+
+
+@pytest.mark.parametrize("error_type", [SourceRejectedError, SourceUnavailableError])
+async def test_search_reports_unavailable_yandex(
+    pipeline_client: tuple[AsyncClient, list[str]], monkeypatch: pytest.MonkeyPatch, error_type: type[Exception]
+) -> None:
+    async def unavailable(self: YandexSource, category: str, region: str) -> list[list[Candidate]]:
+        raise error_type("Yandex unavailable")
+
+    monkeypatch.setattr(YandexSource, "find", unavailable)
+    client, _ = pipeline_client
+    current = await _completed_search(client)
+    assert current.json()["status"] == "done"
+    assert current.json()["unavailable_sources"] == ["yandex"]
+
+
+async def test_search_all_sources_rejected_reports_failed_sources(
+    pipeline_client: tuple[AsyncClient, list[str]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def unavailable(self: object, category: str, region: str) -> list[list[Candidate]]:
+        raise SourceRejectedError("unavailable")
+
+    monkeypatch.setattr(YandexSource, "find", unavailable)
+    monkeypatch.setattr(ProductCenterSource, "find", unavailable)
+    client, _ = pipeline_client
+    current = await _completed_search(client)
+    assert current.json()["status"] == "failed"
+    assert current.json()["unavailable_sources"] == ["yandex", "productcenter"]
 
 
 async def test_search_denied_and_over_limit_make_no_external_calls(

@@ -5,7 +5,7 @@ import logging
 from collections.abc import AsyncIterator
 
 from app.const.searches import SITE_CONCURRENCY, SITE_TIMEOUT_SECONDS
-from app.enums import CategoryMatch, SiteOutcome
+from app.enums import CandidateOrigin, CategoryMatch, SiteOutcome
 from app.schemas.collection import Candidate, CandidatesFound, CollectionEvent, SiteProcessed, SupplierCard
 from app.services.collection.errors import (
     NoCandidatesError,
@@ -33,8 +33,12 @@ class CollectionPipeline:
 
     async def collect(self, category: str, region: str) -> AsyncIterator[CollectionEvent]:
         """Вернуть число кандидатов и события по мере обработки сайтов."""
-        selected = await self._candidates(category, region)
-        yield CandidatesFound(total=len(selected))
+        selected, unavailable_sources, rejected = await self._candidates(category, region)
+        yield CandidatesFound(total=len(selected), unavailable_sources=unavailable_sources)
+        if not selected:
+            if rejected == len(self.sources):
+                raise SourceRejectedError("Все источники отклонили запрос")
+            raise NoCandidatesError("Кандидаты не найдены")
         remaining = iter(selected)
         pending: set[asyncio.Task[SiteProcessed]] = set()
         try:
@@ -53,28 +57,26 @@ class CollectionPipeline:
                 task.cancel()
             await asyncio.gather(*pending, return_exceptions=True)
 
-    async def _candidates(self, category: str, region: str) -> list[Candidate]:
+    async def _candidates(self, category: str, region: str) -> tuple[list[Candidate], list[CandidateOrigin], int]:
         replies = await asyncio.gather(
             *(source.find(category, region) for source in self.sources), return_exceptions=True
         )
         groups: list[list[Candidate]] = []
         rejected = 0
-        for reply in replies:
+        unavailable_sources: list[CandidateOrigin] = []
+        for source, reply in zip(self.sources, replies, strict=True):
             if isinstance(reply, SourceRejectedError):
                 logger.warning("Источник кандидатов отклонил запрос: %s", reply)
                 rejected += 1
+                unavailable_sources.append(source.origin)
             elif isinstance(reply, SourceUnavailableError):
                 logger.warning("Источник кандидатов недоступен: %s", reply)
+                unavailable_sources.append(source.origin)
             elif isinstance(reply, BaseException):
                 raise reply
             else:
                 groups.extend(reply)
-        selected = select_candidates(groups)
-        if not selected:
-            if rejected == len(self.sources):
-                raise SourceRejectedError("Все источники отклонили запрос")
-            raise NoCandidatesError("Кандидаты не найдены")
-        return selected
+        return select_candidates(groups), unavailable_sources, rejected
 
     async def _site(self, candidate: Candidate, category: str, region: str) -> SiteProcessed:
         try:
