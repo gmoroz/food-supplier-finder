@@ -3,8 +3,9 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.const.http import REGION_NOT_IN_DIRECTORY_MESSAGE
 from app.const.searches import (
     CATEGORY_MAX_LENGTH,
     CATEGORY_MIN_LENGTH,
@@ -14,6 +15,7 @@ from app.const.searches import (
 )
 from app.enums import CandidateOrigin, FailureReason, SearchStatus
 from app.schemas.collection import SupplierCard
+from app.schemas.regions import normalize_region, region_names
 
 
 class SearchCreate(BaseModel):
@@ -24,6 +26,17 @@ class SearchCreate(BaseModel):
     category: str = Field(min_length=CATEGORY_MIN_LENGTH, max_length=CATEGORY_MAX_LENGTH)
     region: str = Field(min_length=REGION_MIN_LENGTH, max_length=REGION_MAX_LENGTH)
     refresh: bool = False
+
+    @field_validator("region", mode="before")
+    @classmethod
+    def canonical_region(_cls, value: object) -> object:
+        """Вернуть каноническое название региона value из справочника."""
+        if not isinstance(value, str):
+            return value
+        canonical = region_names().get(normalize_region(value))
+        if canonical is None:
+            raise ValueError(REGION_NOT_IN_DIRECTORY_MESSAGE)
+        return canonical
 
 
 class SearchFailure(BaseModel):

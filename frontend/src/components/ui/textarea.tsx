@@ -7,7 +7,7 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
     <textarea
       data-slot="textarea"
       className={cn(
-        "min-h-24 rounded-md border border-border bg-background p-2 text-foreground",
+        "min-h-24 rounded-md border border-input bg-card p-2 text-foreground",
         className,
       )}
       {...props}

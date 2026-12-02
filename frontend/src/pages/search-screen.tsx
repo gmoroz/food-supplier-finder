@@ -1,8 +1,18 @@
-import { Button, Glass, Input, Progress, SegmentedControl, Switch } from "glisse";
+import { Button } from "../components/ui/button";
+import { Card } from "../components/ui/card";
+import { Input } from "../components/ui/input";
+import { Progress } from "../components/ui/progress";
+import { Switch } from "../components/ui/switch";
+import { Alert } from "../components/ui/alert";
 import { SupplierTable } from "../components/supplier-table";
 import { useState } from "react";
 import { SupplierCard } from "../components/supplier-card";
-import type { Search, SearchCreate } from "../services/search";
+import { RegionCombobox } from "../components/region-combobox";
+import { SupplierViewSelector, type SupplierView } from "../components/supplier-view-selector";
+import { findRegion, REGION_SELECTION_ERROR } from "../lib/regions";
+import { searchSchema } from "../lib/schemas";
+import type { Search } from "../services/search";
+import { z } from "zod";
 import { useSearch } from "./use-search";
 
 const examples = [
@@ -11,88 +21,160 @@ const examples = [
   ["упаковка для доставки еды", "Москва"],
 ] as const;
 
-function SearchForm({
-  start,
-  validation,
-  pending,
-  authorized,
+function SearchExamples({
+  disabled,
+  onSelect,
 }: {
-  start: (values: SearchCreate) => void;
-  validation: string;
-  pending: boolean;
-  authorized: boolean;
+  disabled: boolean;
+  onSelect: (category: string, region: string) => void;
 }) {
+  return (
+    <div className="flex flex-wrap gap-2" aria-label="Примеры поиска">
+      {examples.map(([category, region]) => (
+        <Button
+          type="button"
+          variant="outline"
+          className="h-auto min-h-8 max-w-full py-1 whitespace-normal"
+          key={category}
+          disabled={disabled}
+          onClick={() => {
+            onSelect(category, region);
+          }}
+        >
+          {category} / {region}
+        </Button>
+      ))}
+    </div>
+  );
+}
+
+function RegionsError({ retry }: { retry: () => void }) {
+  return (
+    <Alert variant="destructive" className="gap-2">
+      <p>Не удалось загрузить список регионов.</p>
+      <Button className="w-fit" variant="outline" type="button" onClick={retry}>
+        Повторить
+      </Button>
+    </Alert>
+  );
+}
+
+function CategoryField({
+  value,
+  error,
+  onChange,
+}: {
+  value: string;
+  error: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="grid min-w-0 gap-2">
+      <label className="text-sm font-medium" htmlFor="search-category">
+        Категория
+      </label>
+      <Input
+        id="search-category"
+        value={value}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? "category-error" : undefined}
+        onChange={(event) => {
+          onChange(event.target.value);
+        }}
+        placeholder="Например, говядина"
+      />
+      {error ? (
+        <p id="category-error" role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function SearchForm({ state }: { state: ReturnType<typeof useSearch> }) {
   const [category, setCategory] = useState("");
   const [region, setRegion] = useState("");
+  const [categoryError, setCategoryError] = useState("");
+  const [regionError, setRegionError] = useState("");
+  const { regions, create, start } = state;
+  const directory = regions.data ?? [];
+  const pending = create.isPending;
+
+  function submit(category: string, region: string) {
+    const parsed = searchSchema.safeParse({ category, region });
+    const errors = parsed.success ? undefined : z.treeifyError(parsed.error).properties;
+    const match = findRegion(directory, region);
+    setCategoryError(errors?.category?.errors[0] ?? "");
+    const regionMessages = [match ? "" : REGION_SELECTION_ERROR, ...(errors?.region?.errors ?? [])];
+    setRegionError(regionMessages.filter(Boolean).join(". "));
+    if (!parsed.success || !match) return;
+    setRegion(match.name);
+    start({ ...parsed.data, region: match.name, refresh: false });
+  }
+
   return (
     <>
-      <Glass variant="regular" className="rounded-2xl p-5">
+      <Card className="p-4 sm:p-5">
         <form
           className="grid min-w-0 gap-4"
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            start({ category, region, refresh: false });
+            create.reset();
+            submit(category, region);
           }}
         >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="grid min-w-0 gap-2">
-              Категория
-              <Input
-                value={category}
-                onValueChange={setCategory}
-                placeholder="Например, говядина"
-              />
-            </label>
-            <label className="grid min-w-0 gap-2">
-              Город или регион
-              <Input value={region} onValueChange={setRegion} placeholder="Например, Казань" />
-            </label>
+          <div className="grid items-start gap-4 sm:grid-cols-2">
+            <CategoryField
+              value={category}
+              error={categoryError}
+              onChange={(value) => {
+                setCategory(value);
+                setCategoryError("");
+              }}
+            />
+            <RegionCombobox
+              regions={directory}
+              disabled={!regions.data}
+              value={region}
+              onChange={(value) => {
+                setRegion(value);
+                setRegionError("");
+                if (state.regionRejection) create.reset();
+              }}
+              error={regionError || state.regionRejection}
+            />
           </div>
-          {validation ? <p role="alert">{validation}</p> : null}
-          <div>
-            <Button type="submit" variant="filled" loading={pending}>
-              Найти поставщиков
-            </Button>
-          </div>
-        </form>
-      </Glass>
-      <div className="flex flex-wrap gap-2" aria-label="Примеры поиска">
-        {examples.map(([exampleCategory, exampleRegion]) => (
-          <Button
-            className="max-w-full whitespace-normal"
-            key={exampleCategory}
-            disabled={pending || !authorized}
-            onClick={() => {
-              setCategory(exampleCategory);
-              setRegion(exampleRegion);
-              start({ category: exampleCategory, region: exampleRegion, refresh: false });
-            }}
-          >
-            {exampleCategory} / {exampleRegion}
+          {regions.isError ? (
+            <RegionsError
+              retry={() => {
+                void regions.refetch();
+              }}
+            />
+          ) : regions.isPending ? (
+            <p role="status" className="text-sm text-muted-foreground">
+              Загружаем справочник регионов…
+            </p>
+          ) : null}
+          <Button className="w-fit" size="lg" type="submit" disabled={pending || !regions.data}>
+            Найти поставщиков
           </Button>
-        ))}
-      </div>
+        </form>
+      </Card>
+      <SearchExamples
+        disabled={pending || !regions.data}
+        onSelect={(category, region) => {
+          setCategory(category);
+          submit(category, region);
+        }}
+      />
     </>
   );
 }
 
-function ViewSelector({ view, onChange }: { view: string; onChange: (view: string) => void }) {
-  return (
-    <SegmentedControl
-      aria-label="Вид выдачи"
-      value={view}
-      onValueChange={onChange}
-      items={[
-        { value: "cards", label: "Карточки" },
-        { value: "table", label: "Таблица" },
-      ]}
-    />
-  );
-}
-
 function SupplierList({ search }: { search: Search }) {
-  const [view, setView] = useState("cards");
+  const [view, setView] = useState<SupplierView>("cards");
   const [filters, setFilters] = useState({
     region: false,
     price: false,
@@ -150,7 +232,7 @@ function SupplierList({ search }: { search: Search }) {
           </Button>
         </div>
       ) : null}
-      {search.suppliers.length > 0 ? <ViewSelector view={view} onChange={setView} /> : null}
+      {search.suppliers.length > 0 ? <SupplierViewSelector view={view} onChange={setView} /> : null}
       {view === "table" ? (
         <SupplierTable suppliers={visible} />
       ) : (
@@ -164,10 +246,54 @@ function SupplierList({ search }: { search: Search }) {
   );
 }
 
-function SearchResult({ search }: { search: Search }) {
+const sourceNames: Record<Search["unavailable_sources"][number], string> = {
+  yandex: "Яндекс Поиск",
+  productcenter: "ProductCenter",
+};
+
+function RetrySearch({
+  search,
+  state,
+  label,
+}: {
+  search: Search;
+  state: ReturnType<typeof useSearch>;
+  label: string;
+}) {
+  return (
+    <Button
+      className="w-fit"
+      variant="outline"
+      disabled={state.remaining > 0 || state.create.isPending}
+      onClick={() => {
+        state.start({ category: search.category, region: search.region, refresh: false });
+      }}
+    >
+      {state.remaining > 0 ? `Повторить через ${String(state.remaining)} с` : label}
+    </Button>
+  );
+}
+
+function isIncomplete(search: Search) {
+  return search.status === "done" && search.unavailable_sources.length > 0;
+}
+
+function SearchResult({ search, state }: { search: Search; state: ReturnType<typeof useSearch> }) {
   const progress = search.progress;
   return (
     <section className="min-w-0 space-y-4" aria-label="Результаты поиска">
+      {isIncomplete(search) ? (
+        <Alert className="gap-2 border-input bg-muted p-4">
+          <p className="font-medium">
+            Результат неполный:{" "}
+            {search.unavailable_sources.length === 1
+              ? "не ответил источник"
+              : "не ответили источники"}{" "}
+            {search.unavailable_sources.map((source) => sourceNames[source]).join(", ")}
+          </p>
+          <RetrySearch search={search} state={state} label="Повторить поиск" />
+        </Alert>
+      ) : null}
       {search.status === "running" ? (
         <div>
           <p>
@@ -195,6 +321,43 @@ function SearchResult({ search }: { search: Search }) {
   );
 }
 
+function CurrentResult({
+  current,
+  state,
+}: {
+  current: Search;
+  state: ReturnType<typeof useSearch>;
+}) {
+  return (
+    <>
+      {current.status === "failed" ? (
+        <Alert variant="destructive" className="gap-2">
+          <p>
+            {current.failure?.retryable
+              ? "Не удалось выполнить поиск."
+              : "Сервис временно недоступен."}
+          </p>
+          {current.failure?.retryable ? (
+            <RetrySearch search={current} state={state} label="Повторить" />
+          ) : null}
+        </Alert>
+      ) : null}
+      <SearchResult search={current} state={state} />
+      {current.can_refresh && !isIncomplete(current) ? (
+        <Button
+          className="w-fit"
+          disabled={state.create.isPending}
+          onClick={() => {
+            state.start({ category: current.category, region: current.region, refresh: true });
+          }}
+        >
+          Обновить
+        </Button>
+      ) : null}
+    </>
+  );
+}
+
 function SearchOutput({
   state,
   authorized,
@@ -206,7 +369,7 @@ function SearchOutput({
   const error = state.create.error ?? state.search.error;
   return (
     <>
-      {error ? (
+      {error && !state.regionRejection && !state.retryLimited ? (
         <p role="alert">
           {error instanceof Error
             ? error.message
@@ -214,44 +377,11 @@ function SearchOutput({
         </p>
       ) : null}
       {state.search.isLoading && state.id && authorized ? <p>Загружаем результат…</p> : null}
-      {current?.status === "failed" ? (
-        <div role="alert">
-          <p>
-            {current.failure?.retryable
-              ? "Не удалось выполнить поиск."
-              : "Сервис временно недоступен."}
-          </p>
-          {current.failure?.retryable ? (
-            <Button
-              disabled={state.remaining > 0 || state.create.isPending}
-              onClick={() => {
-                state.start({ category: current.category, region: current.region, refresh: false });
-              }}
-            >
-              {state.remaining > 0 ? `Повторить через ${String(state.remaining)} с` : "Повторить"}
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
-      {current ? (
-        <>
-          <SearchResult search={current} />
-          {current.can_refresh ? (
-            <Button
-              disabled={state.create.isPending}
-              onClick={() => {
-                state.start({ category: current.category, region: current.region, refresh: true });
-              }}
-            >
-              Обновить
-            </Button>
-          ) : null}
-        </>
-      ) : null}
+      {current ? <CurrentResult current={current} state={state} /> : null}
       {state.previous.data ? (
         <section>
           <h2 className="mb-4 text-xl font-semibold">Прошлый результат</h2>
-          <SearchResult search={state.previous.data} />
+          <SearchResult search={state.previous.data} state={state} />
         </section>
       ) : state.previous.isError ? (
         <p role="alert">Не удалось загрузить прошлый результат.</p>
@@ -270,12 +400,7 @@ export function SearchScreen({ accessKey }: { accessKey: string }) {
           <h1 className="text-3xl font-semibold">Найдите поставщиков</h1>
           <p className="mt-2">Категория и регион помогут найти подходящие компании.</p>
         </div>
-        <SearchForm
-          start={state.start}
-          validation={state.validation}
-          pending={state.create.isPending}
-          authorized={Boolean(accessKey)}
-        />
+        <SearchForm state={state} />
         <SearchOutput state={state} authorized={Boolean(accessKey)} />
       </main>
     </>

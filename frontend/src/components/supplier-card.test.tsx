@@ -1,18 +1,55 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { renderScreen } from "../test/render-screen";
 import { describe, expect, it } from "vitest";
 import { supplier } from "../test/supplier-fixture";
 import { SupplierCard } from "./supplier-card";
+import { formatLegalName, formatPhone } from "../lib/supplier-format";
 
 describe("карточка поставщика", () => {
+  it("показывает восемь значений отдельно от их источников", () => {
+    const fields = [
+      ["price", "Цена"],
+      ["min_order", "Минимальный заказ"],
+      ["delivery", "Доставка"],
+      ["offering", "Поставляет"],
+      ["city", "Город"],
+      ["work_region", "Регион работы"],
+      ["address", "Адрес"],
+      ["documents", "Документы"],
+    ] as const;
+    const facts = fields.map(([field, label]) => ({
+      field,
+      label,
+      value: `Значение: ${label}`,
+      evidence_text: label,
+      source_url: `https://supplier.example/${field}#:~:text=${encodeURIComponent(label)}`,
+    }));
+    renderScreen(
+      <SupplierCard
+        supplier={{ ...supplier, ...Object.fromEntries(facts.map((fact) => [fact.field, fact])) }}
+      />,
+    );
+    for (const { value, label, source_url: url } of facts) {
+      expect(screen.getByText(value)).toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: value })).not.toBeInTheDocument();
+      const link = screen.getByRole("link", { name: `Источник: ${label} — Поставщик` });
+      expect(link).not.toContainElement(screen.getByText(value));
+      expect(link).toHaveTextContent(/^Источник$/);
+      expect(link).toHaveAttribute("href", url);
+      expect(link).toHaveAttribute("target", "_blank");
+    }
+  });
   it("показывает доказательства, контакты, рейтинг и отсутствующие сведения", () => {
     renderScreen(<SupplierCard supplier={supplier} />);
-    expect(screen.getByRole("link", { name: "Говядина" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Источник: Поставляет — Поставщик" })).toHaveAttribute(
       "href",
       supplier.offering?.source_url,
     );
-    expect(screen.getByRole("link", { name: "Говядина" })).toHaveAttribute("target", "_blank");
-    expect(screen.getByRole("link", { name: "+79990000000" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Источник: Поставляет — Поставщик" })).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+    expect(screen.getByRole("link", { name: "+7 999 000-00-00" })).toHaveAttribute(
       "href",
       "tel:+79990000000",
     );
@@ -23,8 +60,58 @@ describe("карточка поставщика", () => {
     expect(screen.getByText("Рейтинг: 55 / 100")).toBeInTheDocument();
     expect(screen.getByText("В вашем регионе")).toBeInTheDocument();
     expect(screen.getByText("ИНН на сайте не указан")).toBeInTheDocument();
-    expect(screen.getAllByText("не нашли на сайте — уточните у поставщика")).toHaveLength(7);
+    const missing = screen.getAllByText("не нашли на сайте — уточните у поставщика");
+    expect(missing).toHaveLength(7);
+    const definitions = screen
+      .getAllByRole("definition")
+      .filter((definition) =>
+        within(definition).queryByText("не нашли на сайте — уточните у поставщика"),
+      );
+    expect(definitions).toHaveLength(7);
+    for (const definition of definitions)
+      expect(within(definition).queryByRole("link")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText("Разбивка рейтинга"));
     expect(screen.getByText("Релевантность: 20")).toBeInTheDocument();
+  });
+  it("раскрывает контакты и располагает юрлицо перед заметкой", () => {
+    const phones = Array.from(
+      { length: 14 },
+      (_, index) => `+799900000${String(index).padStart(2, "0")}`,
+    );
+    const emails = Array.from({ length: 10 }, (_, index) => `supplier${String(index)}@example.com`);
+    renderScreen(<SupplierCard supplier={{ ...supplier, phones, emails }} />);
+    const contacts = screen.getByRole("region", { name: "Контакты" });
+    expect(
+      within(contacts)
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("href")?.startsWith("tel:")),
+    ).toHaveLength(1);
+    expect(
+      within(contacts)
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("href")?.startsWith("mailto:")),
+    ).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Все контакты: 14 телефонов, 10 почт" }));
+    expect(
+      within(contacts)
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("href")?.startsWith("tel:")),
+    ).toHaveLength(14);
+    expect(
+      within(contacts)
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("href")?.startsWith("mailto:")),
+    ).toHaveLength(10);
+    expect(screen.getByRole("button", { name: "Скрыть контакты" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    const legal = screen.getByRole("region", { name: "Юрлицо" });
+    expect(contacts.compareDocumentPosition(legal) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      legal.compareDocumentPosition(screen.getByRole("button", { name: "Добавить заметку" })) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
   it("показывает действующее юрлицо и год регистрации", () => {
     renderScreen(
@@ -34,13 +121,17 @@ describe("карточка поставщика", () => {
           legal: {
             inn: "123",
             status: "active",
-            legal_name: "ООО Пример",
+            legal_name: "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ Пример",
             registered_on: "2012-01-01",
           },
         }}
       />,
     );
-    expect(screen.getByText(/действует.*ООО Пример.*2012 года/)).toBeInTheDocument();
+    expect(screen.getByText(/действует/)).toBeInTheDocument();
+    expect(screen.getByTitle("ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ Пример")).toHaveTextContent(
+      "ООО Пример",
+    );
+    expect(screen.getByText(/2012 года/)).toBeInTheDocument();
   });
   it("показывает неактивное юрлицо", () => {
     renderScreen(
@@ -52,6 +143,79 @@ describe("карточка поставщика", () => {
       />,
     );
     expect(screen.getByText(/не действует/)).toBeInTheDocument();
+  });
+  it("показывает пустую заметку свернутой и открывает сфокусированный редактор", () => {
+    renderScreen(<SupplierCard supplier={supplier} />);
+    fireEvent.click(screen.getByRole("button", { name: "Добавить заметку" }));
+    expect(screen.getByLabelText("Заметка")).toHaveFocus();
+    expect(screen.getByText("0 / 2000")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Сохранить" })).toBeInTheDocument();
+  });
+  it("сохраняет черновик заметки при сворачивании редактора", () => {
+    renderScreen(<SupplierCard supplier={supplier} />);
+    fireEvent.click(screen.getByRole("button", { name: "Добавить заметку" }));
+    fireEvent.change(screen.getByLabelText("Заметка"), { target: { value: "Позвонить завтра" } });
+    fireEvent.click(screen.getByRole("button", { name: "Свернуть редактор заметки" }));
+    expect(screen.getByRole("button", { name: "Добавить заметку" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Добавить заметку" }));
+    expect(screen.getByLabelText("Заметка")).toHaveValue("Позвонить завтра");
+  });
+  it("показывает сохраненную заметку текстом и предлагает ее изменить", () => {
+    renderScreen(<SupplierCard supplier={{ ...supplier, note: "Уточнить условия" }} />);
+    expect(screen.getByText("Уточнить условия")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Заметка")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Изменить" }));
+    expect(screen.getByLabelText("Заметка")).toHaveValue("Уточнить условия");
+  });
+  it("сокращает организационно-правовую форму только в начале названия", () => {
+    const names = [
+      ["ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ Пример", "ООО Пример"],
+      ["Акционерное общество Пример", "АО Пример"],
+      ["Публичное акционерное общество Пример", "ПАО Пример"],
+      ["ЗАКРЫТОЕ АКЦИОНЕРНОЕ ОБЩЕСТВО Пример", "ЗАО Пример"],
+      ["Индивидуальный предприниматель Иванов Иван", "ИП Иванов Иван"],
+      [
+        "Пример общество с ограниченной ответственностью",
+        "Пример общество с ограниченной ответственностью",
+      ],
+    ] as const;
+    for (const [fullName, expected] of names) expect(formatLegalName(fullName)).toBe(expected);
+  });
+  it("форматирует только российские номера из одиннадцати цифр", () => {
+    expect(formatPhone("+74957928008")).toBe("+7 495 792-80-08");
+    expect(formatPhone("+7999000000")).toBe("+7999000000");
+    expect(formatPhone("84957928008")).toBe("84957928008");
+  });
+  it("подписывает раскрытые группы контактов и сохраняет исходные адреса ссылок", () => {
+    const phone = "+74957928008";
+    renderScreen(
+      <SupplierCard
+        supplier={{
+          ...supplier,
+          phones: [phone, "+79990000000"],
+          emails: ["info@supplier.example", "sales@supplier.example"],
+        }}
+      />,
+    );
+    const contacts = screen.getByRole("region", { name: "Контакты" });
+    fireEvent.click(screen.getByRole("button", { name: "Все контакты: 2 телефона, 2 почты" }));
+    expect(within(contacts).getByText("Телефоны")).toBeInTheDocument();
+    expect(within(contacts).getByText("Почта")).toBeInTheDocument();
+    expect(within(contacts).getByRole("link", { name: "+7 495 792-80-08" })).toHaveAttribute(
+      "href",
+      `tel:${phone}`,
+    );
+    expect(within(contacts).getByRole("link", { name: "Сайт" })).toHaveAttribute(
+      "href",
+      supplier.site_url,
+    );
+    expect(within(contacts).getByRole("link", { name: "Где нашли" })).toHaveAttribute(
+      "href",
+      supplier.source_url,
+    );
+    expect(within(contacts).getByRole("group", { name: "Телефоны и почта" })).toHaveClass(
+      "md:grid-cols-2",
+    );
   });
   it("показывает неудачную проверку юрлица", () => {
     renderScreen(

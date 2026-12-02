@@ -1,10 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
+import { SupplierCard } from "../components/supplier-card";
 import { SupplierTable } from "../components/supplier-table";
+import { SupplierViewSelector, type SupplierView } from "../components/supplier-view-selector";
+import { useState } from "react";
 import { getShortlist } from "../services/search";
 
 /** Показывает сохранённых поставщиков. */
 export function ShortlistPage({ accessKey }: { accessKey: string }) {
+  const [view, setView] = useState<SupplierView>("cards");
   const shortlist = useQuery({
     queryKey: ["shortlist", accessKey],
     queryFn: ({ signal }) => getShortlist(signal),
@@ -25,7 +29,18 @@ export function ShortlistPage({ accessKey }: { accessKey: string }) {
           .
         </p>
       ) : null}
-      {shortlist.data?.length ? <SupplierTable suppliers={shortlist.data} notes /> : null}
+      {shortlist.data?.length ? (
+        <>
+          <SupplierViewSelector view={view} onChange={setView} />
+          {view === "table" ? (
+            <SupplierTable suppliers={shortlist.data} notes />
+          ) : (
+            shortlist.data.map((supplier) => (
+              <SupplierCard key={supplier.domain} supplier={supplier} />
+            ))
+          )}
+        </>
+      ) : null}
     </main>
   );
 }

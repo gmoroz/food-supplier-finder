@@ -45,6 +45,28 @@ async def test_loader_loads_same_domain_pages_and_extracts_contacts() -> None:
     assert site.emails == ["info@example.ru"]
 
 
+async def test_loader_role_and_personal_emails_role_emails_first() -> None:
+    html = (
+        "<p>Отдел продаж.</p>"
+        "<p>a.gusev@supplier.ru b.petrov@supplier.ru zakaz@supplier.ru sales2@supplier.ru info@supplier.ru</p>"
+    )
+    candidate = Candidate(url="https://supplier.ru/", domain="supplier.ru", title="", origin=CandidateOrigin.YANDEX)
+    async with httpx.AsyncClient(
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, text=html, headers={"content-type": "text/html"})
+        )
+    ) as client:
+        site = await HttpSiteLoader(client).load(candidate)
+
+    assert site.emails == [
+        "info@supplier.ru",
+        "sales2@supplier.ru",
+        "zakaz@supplier.ru",
+        "a.gusev@supplier.ru",
+        "b.petrov@supplier.ru",
+    ]
+
+
 async def test_loader_non_html_site_fails() -> None:
     candidate = Candidate(url="https://supplier.ru/", domain="supplier.ru", title="", origin=CandidateOrigin.YANDEX)
     async with httpx.AsyncClient(

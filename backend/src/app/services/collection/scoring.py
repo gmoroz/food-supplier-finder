@@ -40,6 +40,7 @@ def score_supplier(site: SiteContent, facts: SupplierFacts, legal: LegalEntity |
         explanation.append(
             f"юрлицо действует с {legal.registered_on.year} года" if legal.registered_on else "юрлицо действует"
         )
+    why = ", ".join(explanation) or "нет подтверждённых преимуществ"
     return Score(
         relevance=relevance,
         region=region,
@@ -48,5 +49,5 @@ def score_supplier(site: SiteContent, facts: SupplierFacts, legal: LegalEntity |
         legal=legal_score,
         documents=documents,
         total=relevance + region + contacts + terms + legal_score + documents,
-        why=", ".join(explanation) or "нет подтверждённых преимуществ",
+        why=why[0].upper() + why[1:],
     )

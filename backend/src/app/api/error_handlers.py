@@ -13,6 +13,7 @@ from starlette.routing import Match
 from app.const.http import (
     INTERNAL_ERROR_MESSAGE,
     METHOD_NOT_ALLOWED_MESSAGE,
+    REGION_NOT_IN_DIRECTORY_MESSAGE,
     ROUTE_NOT_FOUND_MESSAGE,
     SECURITY_HEADERS,
     VALIDATION_ERROR_MESSAGE,
@@ -90,9 +91,15 @@ async def validation_error_handler(_request: Request, error: Exception) -> JSONR
     """Преобразовать ошибку Pydantic в единый JSON-ответ."""
     if not isinstance(error, RequestValidationError):
         raise error
+    message = VALIDATION_ERROR_MESSAGE
+    if any(
+        entry["type"] == "value_error" and str(entry.get("ctx", {}).get("error")) == REGION_NOT_IN_DIRECTORY_MESSAGE
+        for entry in error.errors()
+    ):
+        message = REGION_NOT_IN_DIRECTORY_MESSAGE
     return JSONResponse(
         status_code=422,
-        content={"error_code": ErrorCode.VALIDATION_ERROR, "message": VALIDATION_ERROR_MESSAGE},
+        content={"error_code": ErrorCode.VALIDATION_ERROR, "message": message},
     )
 
 

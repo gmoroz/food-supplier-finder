@@ -47,7 +47,7 @@ def test_score_full_supplier_matches_weights_and_explains() -> None:
         5,
         100,
     )
-    assert score.why == "в вашем регионе, есть цена и минимальный заказ, юрлицо действует с 2012 года"
+    assert score.why == "В вашем регионе, есть цена и минимальный заказ, юрлицо действует с 2012 года"
     assert score_supplier(site, facts, legal) == score
 
 
@@ -82,7 +82,7 @@ def test_score_empty_facts_and_region_order() -> None:
     in_region = score_supplier(site, facts.model_copy(update={"region_match": RegionMatch.IN_REGION}), None)
 
     assert score.total == 0
-    assert score.why == "нет подтверждённых преимуществ"
+    assert score.why == "Нет подтверждённых преимуществ"
     assert in_region.total == 25
     assert in_region.total > score.total
 

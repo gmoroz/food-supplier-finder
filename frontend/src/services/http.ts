@@ -3,12 +3,24 @@ export class ApiError extends Error {
   readonly errorCode: string;
   readonly field: string | undefined;
 
-  constructor(status: number, errorCode: string, message: string, field?: string) {
+  readonly retryAfterSeconds: number | undefined;
+
+  constructor(
+    status: number,
+    errorCode: string,
+    message: string,
+    field?: string,
+    retryAfter?: string | null,
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.errorCode = errorCode;
     this.field = field;
+    if (retryAfter && /^\d+$/.test(retryAfter)) {
+      const seconds = Number(retryAfter);
+      if (Number.isSafeInteger(seconds)) this.retryAfterSeconds = seconds;
+    }
   }
 }
 
@@ -41,6 +53,7 @@ export async function apiResult<T>(
         isErrorPayload(payload) && "field" in payload && typeof payload.field === "string"
           ? payload.field
           : undefined,
+        response.response.headers.get("Retry-After"),
       );
     }
     if (response.data === undefined) {

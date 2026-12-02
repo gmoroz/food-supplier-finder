@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Button, Switch } from "glisse";
+import { Button } from "./ui/button";
+import { Switch } from "./ui/switch";
 import { useState } from "react";
 import { saveNote, setShortlist } from "../services/search";
 import type { Search, Supplier } from "../services/search";
@@ -59,38 +60,79 @@ export function ShortlistToggle({ supplier }: { supplier: Supplier }) {
 }
 
 /** Редактирует и сохраняет заметку поставщика. */
-export function SupplierNote({ supplier }: { supplier: Supplier }) {
+export function SupplierNote({
+  supplier,
+  compact = false,
+}: {
+  supplier: Supplier;
+  compact?: boolean;
+}) {
   const [text, setText] = useState(supplier.note ?? "");
+  const [isEditing, setIsEditing] = useState(!compact);
   const update = useUpdateSupplier();
   const mutation = useMutation({
     mutationFn: (savedText: string) => saveNote(supplier.domain, savedText),
     onSuccess: (_, savedText) => {
       update(supplier, { note: savedText || null });
+      if (compact) setIsEditing(false);
     },
   });
   return (
     <div className="grid gap-2">
-      <label className="grid gap-1">
-        Заметка
-        <Textarea
-          maxLength={2000}
-          disabled={mutation.isPending}
-          value={text}
-          onChange={(event) => {
-            setText(event.target.value);
-            mutation.reset();
+      {compact && supplier.note ? <p className="whitespace-pre-wrap">{supplier.note}</p> : null}
+      {isEditing ? (
+        <>
+          <label className="grid gap-1">
+            Заметка
+            <Textarea
+              autoFocus
+              maxLength={2000}
+              disabled={mutation.isPending}
+              value={text}
+              onChange={(event) => {
+                setText(event.target.value);
+                mutation.reset();
+              }}
+            />
+          </label>
+          <span className="text-sm text-muted-foreground">{text.length} / 2000</span>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              onClick={() => {
+                mutation.mutate(text);
+              }}
+              type="button"
+              className="w-fit"
+              disabled={mutation.isPending}
+            >
+              Сохранить
+            </Button>
+            {compact ? (
+              <Button
+                onClick={() => {
+                  setIsEditing(false);
+                }}
+                type="button"
+                variant="outline"
+                disabled={mutation.isPending}
+              >
+                Свернуть редактор заметки
+              </Button>
+            ) : null}
+          </div>
+        </>
+      ) : (
+        <Button
+          onClick={() => {
+            setIsEditing(true);
           }}
-        />
-      </label>
-      <span>{text.length} / 2000</span>
-      <Button
-        onClick={() => {
-          mutation.mutate(text);
-        }}
-        loading={mutation.isPending}
-      >
-        Сохранить
-      </Button>
+          type="button"
+          variant="outline"
+          className="w-fit"
+        >
+          {supplier.note ? "Изменить" : "Добавить заметку"}
+        </Button>
+      )}
       {mutation.isSuccess ? <p>Сохранено</p> : null}
       {mutation.isError ? <p role="alert">{mutation.error.message}</p> : null}
     </div>

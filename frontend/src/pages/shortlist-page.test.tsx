@@ -24,7 +24,14 @@ it("открывает шорт-лист и снимает отметку", asyn
     ),
   );
   renderScreen(<App />, "/shortlist");
-  expect(await screen.findByRole("link", { name: "Поставщик" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Поставщик" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Сайт" })).toHaveAttribute("href", supplier.site_url);
+  fireEvent.click(screen.getByRole("radio", { name: "Таблица" }));
+  expect(screen.getByRole("table")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Поставщик" })).toHaveAttribute(
+    "href",
+    supplier.site_url,
+  );
   fireEvent.click(screen.getByRole("switch", { name: /шорт-лист/i }));
   expect(await screen.findByText(/шорт-лист пуст/i)).toBeInTheDocument();
 });
@@ -55,12 +62,25 @@ it("показывает действующие веса из ответа", asy
   localStorage.setItem("access-key", "key");
   vi.stubGlobal(
     "fetch",
-    vi.fn().mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          weights: { relevance: 47, region: 2, contacts: 3, terms: 4, legal: 5, documents: 6 },
-        }),
-        { headers: { "Content-Type": "application/json" } },
+    vi.fn().mockImplementation((request: Request) =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify(
+            request.url.endsWith("/regions")
+              ? []
+              : {
+                  weights: {
+                    relevance: 47,
+                    region: 2,
+                    contacts: 3,
+                    terms: 4,
+                    legal: 5,
+                    documents: 6,
+                  },
+                },
+          ),
+          { headers: { "Content-Type": "application/json" } },
+        ),
       ),
     ),
   );
@@ -93,6 +113,7 @@ it("сохраняет и удаляет заметку, сохраняя тек
     .mockResolvedValueOnce(new Response(null, { status: 204 }));
   vi.stubGlobal("fetch", fetchMock);
   renderScreen(<App />, "/shortlist");
+  fireEvent.click(await screen.findByRole("button", { name: "Добавить заметку" }));
   const note = await screen.findByRole("textbox", { name: "Заметка" });
   expect(note).toHaveAttribute("maxlength", "2000");
   fireEvent.change(note, { target: { value: "Текст" } });
@@ -101,11 +122,13 @@ it("сохраняет и удаляет заметку, сохраняя тек
   const request = fetchMock.mock.calls[1]?.[0] as Request;
   expect(request.method).toBe("PUT");
   expect(await request.clone().json()).toEqual({ text: "Текст" });
-  fireEvent.change(note, { target: { value: "Новый текст" } });
+  fireEvent.click(screen.getByRole("button", { name: "Изменить" }));
+  const editedNote = await screen.findByRole("textbox", { name: "Заметка" });
+  fireEvent.change(editedNote, { target: { value: "Новый текст" } });
   fireEvent.click(screen.getByRole("button", { name: "Сохранить" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Ошибка сохранения");
-  expect(note).toHaveValue("Новый текст");
-  fireEvent.change(note, { target: { value: "" } });
+  expect(editedNote).toHaveValue("Новый текст");
+  fireEvent.change(editedNote, { target: { value: "" } });
   fireEvent.click(screen.getByRole("button", { name: "Сохранить" }));
   expect(await screen.findByText("Сохранено")).toBeInTheDocument();
   const deletion = fetchMock.mock.calls[3]?.[0] as Request;

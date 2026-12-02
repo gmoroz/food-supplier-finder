@@ -7,7 +7,7 @@ from uuid import uuid4
 
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import delete
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from app.config import settings
@@ -50,6 +50,61 @@ async def _seed(
     session.add(search)
     await session.flush()
     return search
+
+
+async def test_unknown_region_does_not_create_search(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    response = await client.post(
+        "/api/v1/searches",
+        headers={"X-Access-Key": "valid"},
+        json={"category": "молоко", "region": "мдаоуаолдца"},
+    )
+    assert response.status_code == 422
+    assert response.json() == {"error_code": "validation_error", "message": "Выберите город или регион из списка"}
+    assert await db_session.scalar(select(func.count()).select_from(Search)) == 0
+    assert collector.calls == 0
+
+
+@pytest.mark.parametrize(
+    ("entered", "canonical"),
+    [
+        ("екатеринбург", "Екатеринбург"),
+        (" Екатеринбург ", "Екатеринбург"),
+        ("Свердловская область", "Свердловская область"),
+    ],
+)
+async def test_valid_region_is_stored_canonically(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch, entered: str, canonical: str
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    response = await client.post(
+        "/api/v1/searches", headers={"X-Access-Key": "valid"}, json={"category": "молоко", "region": entered}
+    )
+    assert response.status_code == 200
+    search = await db_session.get(Search, response.json()["id"])
+    assert search is not None
+    assert search.region == canonical
+
+
+async def test_regions_require_key_and_return_sorted_options(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    configure_search(client, monkeypatch, WaitingCollector())
+    unauthorized = await client.get("/api/v1/regions")
+    response = await client.get("/api/v1/regions", headers={"X-Access-Key": "valid"})
+    assert unauthorized.status_code == 401
+    assert response.status_code == 200
+    options = response.json()
+    assert {"name": "Екатеринбург", "region": "Свердловская область"} in options
+    assert {"name": "Казань", "region": "Республика Татарстан"} in options
+    assert [option for option in options if option["name"] == "Москва"] == [{"name": "Москва", "region": None}]
+    assert options == sorted(
+        options, key=lambda option: (option["name"].casefold().replace("ё", "е"), option["region"] or "")
+    )
 
 
 @pytest.mark.parametrize("status", [SearchStatus.RUNNING, SearchStatus.DONE])

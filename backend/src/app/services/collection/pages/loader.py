@@ -1,4 +1,5 @@
 import asyncio
+import re
 from urllib.parse import urldefrag, urljoin, urlsplit
 
 import httpx
@@ -9,6 +10,7 @@ from app.const.pages import (
     PAGE_RETRIES,
     PAGE_RETRY_DELAY_SECONDS,
     PAGE_TIMEOUT_SECONDS,
+    ROLE_EMAIL_NAMES,
 )
 from app.const.searches import MAX_PAGES_PER_SITE
 from app.const.sources import BROWSER_USER_AGENT
@@ -101,7 +103,10 @@ class HttpSiteLoader:
             title=candidate.title,
             fragments=fragments,
             phones=sorted(phones),
-            emails=sorted(emails),
+            emails=sorted(
+                emails,
+                key=lambda address: (re.split("[^a-z]", address, maxsplit=1)[0] not in ROLE_EMAIL_NAMES, address),
+            ),
             inn=inn,
         )
 

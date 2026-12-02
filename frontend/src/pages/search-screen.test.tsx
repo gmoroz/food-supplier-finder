@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { useLocation } from "react-router";
-import type { Search } from "../services/search";
+import type { Region, Search } from "../services/search";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderScreen } from "../test/render-screen";
@@ -24,6 +24,7 @@ const completed: Search = {
     failed_sites: 2,
   },
   suppliers: [],
+  unavailable_sources: [],
   previous_search_id: null,
 };
 function jsonResponse(body: unknown, status = 200) {
@@ -32,21 +33,218 @@ function jsonResponse(body: unknown, status = 200) {
     headers: { "Content-Type": "application/json" },
   });
 }
+const directory: Region[] = [
+  { name: "Новоекатериновка", region: "Приморский край" },
+  { name: "Екатеринбург", region: "Свердловская область" },
+  { name: "Казань", region: "Республика Татарстан" },
+  { name: "Москва", region: null },
+  { name: "Орёл", region: "Орловская область" },
+  { name: "Республика Татарстан", region: null },
+];
+
+function mockFetch(
+  searchFetch: (request: Request) => Promise<Response>,
+  regionsFetch = () => Promise.resolve(jsonResponse(directory)),
+) {
+  vi.stubGlobal("fetch", (request: Request) =>
+    new URL(request.url).pathname === "/api/v1/regions" ? regionsFetch() : searchFetch(request),
+  );
+}
+
+async function renderRegionPicker() {
+  localStorage.setItem("access-key", "key");
+  const fetchMock = vi.fn();
+  mockFetch(fetchMock);
+  const user = userEvent.setup();
+  renderScreen(<App />);
+  const region = screen.getByRole("combobox", { name: "Город или регион" });
+  await waitFor(() => {
+    expect(region).toBeEnabled();
+  });
+  return { user, region, fetchMock };
+}
+
 function Location() {
   const location = useLocation();
   return <span data-testid="location">{location.search}</span>;
 }
 
 describe("поиск поставщиков", () => {
+  it("не отправляет произвольный регион", async () => {
+    const { user, region, fetchMock } = await renderRegionPicker();
+    fireEvent.change(screen.getByLabelText("Категория"), { target: { value: "мясо" } });
+    await user.type(region, "мдаоуаолдца");
+    expect(screen.getByRole("listbox")).toHaveTextContent(
+      "Ничего не нашли — выберите город или регион из списка",
+    );
+    await user.click(screen.getByRole("button", { name: "Найти поставщиков" }));
+    expect(await screen.findByText("Выберите город или регион из списка")).toBeInTheDocument();
+    expect(region).toHaveAccessibleDescription("Выберите город или регион из списка");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+  it.each([
+    ["екат", "Екатеринбург Свердловская область"],
+    ["орел", "Орёл Орловская область"],
+    ["татарстан", "Республика Татарстан"],
+  ])("ставит подходящий регион первым для ввода %s", async (query, expected) => {
+    localStorage.setItem("access-key", "key");
+    mockFetch(vi.fn());
+    const user = userEvent.setup();
+    renderScreen(<App />);
+    const region = screen.getByRole("combobox");
+    await waitFor(() => {
+      expect(region).toBeEnabled();
+    });
+    await user.type(region, query);
+    expect(screen.getAllByRole("option")[0]).toHaveAccessibleName(expected);
+  });
+
+  it("выбирает регион нажатием и не запускает поиск до отправки формы", async () => {
+    const { user, region, fetchMock } = await renderRegionPicker();
+    await user.type(region, "казан");
+    await user.click(screen.getByRole("option", { name: "Казань Республика Татарстан" }));
+    expect(region).toHaveValue("Казань");
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("выбирает регион стрелками и Enter, а Esc закрывает список", async () => {
+    const { user, region, fetchMock } = await renderRegionPicker();
+    await user.type(region, "екат");
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    await user.keyboard("{ArrowDown}{ArrowDown}{ArrowUp}");
+    expect(screen.getByRole("option", { selected: true })).toHaveTextContent("Екатеринбург");
+    await user.keyboard("{Enter}");
+    expect(region).toHaveValue("Екатеринбург");
+    expect(region).toHaveAttribute("aria-expanded", "false");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["екатеринбург ", "Екатеринбург"],
+    ["орел", "Орёл"],
+  ])("канонизирует %s и показывает серверный 422 под полем", async (query, canonical) => {
+    localStorage.setItem("access-key", "key");
+    const rejected = "Выберите город или регион из списка";
+    const fetchMock = vi.fn((_request: Request) =>
+      Promise.resolve(jsonResponse({ error_code: "validation_error", message: rejected }, 422)),
+    );
+    mockFetch(fetchMock);
+    renderScreen(<App />);
+    const region = screen.getByRole("combobox");
+    await waitFor(() => {
+      expect(region).toBeEnabled();
+    });
+    fireEvent.change(screen.getByLabelText("Категория"), { target: { value: "мясо" } });
+    fireEvent.change(region, { target: { value: query } });
+    fireEvent.click(screen.getByRole("button", { name: "Найти поставщиков" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(rejected);
+    expect(region).toHaveAccessibleDescription(rejected);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const request = fetchMock.mock.calls[0]?.[0] as Request;
+    expect(request.method).toBe("POST");
+    expect(await request.clone().json()).toEqual({
+      category: "мясо",
+      region: canonical,
+      refresh: false,
+    });
+    fireEvent.change(region, { target: { value: "каз" } });
+    await waitFor(() => {
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
+  });
+
+  it("объясняет недоступность справочника и загружает его при повторе", async () => {
+    localStorage.setItem("access-key", "key");
+    const regionsFetch = vi
+      .fn<() => Promise<Response>>()
+      .mockResolvedValueOnce(jsonResponse({}, 500))
+      .mockResolvedValueOnce(jsonResponse(directory));
+    mockFetch(vi.fn(), regionsFetch);
+    renderScreen(<App />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Не удалось загрузить список регионов",
+    );
+    expect(screen.getByRole("combobox")).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Повторить" }));
+    await waitFor(() => {
+      expect(screen.getByRole("combobox")).toBeEnabled();
+    });
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(regionsFetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("не показывает плашку, если все источники ответили", async () => {
+    localStorage.setItem("access-key", "key");
+    mockFetch(vi.fn().mockResolvedValue(jsonResponse(completed)));
+    renderScreen(<App />, "/?search=search-1");
+    expect(await screen.findByText(/Найдено 0 поставщиков/)).toBeInTheDocument();
+    expect(screen.queryByText(/Результат неполный/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Повторить поиск" })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    [["yandex"], "не ответил источник Яндекс Поиск"],
+    [["yandex", "productcenter"], "не ответили источники Яндекс Поиск, ProductCenter"],
+  ] as const)("указывает не ответившие источники %j", async (sources, caption) => {
+    localStorage.setItem("access-key", "key");
+    mockFetch(
+      vi.fn().mockResolvedValue(jsonResponse({ ...completed, unavailable_sources: sources })),
+    );
+    renderScreen(<App />, "/?search=search-1");
+    expect(await screen.findByRole("alert")).toHaveTextContent(`Результат неполный: ${caption}`);
+    expect(screen.getByRole("button", { name: "Повторить поиск" })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: "Обновить" })).not.toBeInTheDocument();
+  });
+
+  it("повторяет неполный поиск с теми же полями после Retry-After", async () => {
+    localStorage.setItem("access-key", "key");
+    const limited = new Response(
+      JSON.stringify({
+        error_code: "retry_too_early",
+        message: "Повтор пока недоступен. Попробуйте позже.",
+      }),
+      { status: 429, headers: { "Content-Type": "application/json", "Retry-After": "2" } },
+    );
+    const post = vi
+      .fn<(_request: Request) => Promise<Response>>()
+      .mockResolvedValueOnce(limited)
+      .mockImplementation(() => Promise.resolve(jsonResponse(completed)));
+    mockFetch((request) =>
+      request.method === "POST"
+        ? post(request)
+        : Promise.resolve(jsonResponse({ ...completed, unavailable_sources: ["productcenter"] })),
+    );
+    renderScreen(<App />, "/?search=search-1");
+    fireEvent.click(await screen.findByRole("button", { name: "Повторить поиск" }));
+    expect(await screen.findByRole("button", { name: "Повторить через 2 с" })).toBeDisabled();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Повторить поиск" }, { timeout: 10000 }),
+    );
+    expect(await screen.findByRole("button", { name: "Обновить" })).toBeInTheDocument();
+    expect(post).toHaveBeenCalledTimes(2);
+    const expected = { category: completed.category, region: completed.region, refresh: false };
+    const requests = await Promise.all(post.mock.calls.map(([request]) => request.clone().json()));
+    expect(requests).toEqual([expected, expected]);
+  });
+
   afterEach(() => {
     localStorage.clear();
     vi.unstubAllGlobals();
     vi.useRealTimers();
   });
+  it("не закрывает обязательный вход клавишей Esc", async () => {
+    const user = userEvent.setup();
+    renderScreen(<App />);
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("dialog", { name: "Введите ключ доступа" })).toBeInTheDocument();
+    expect(screen.queryByRole("main")).not.toBeInTheDocument();
+  });
+
   it("проверяет ключ и показывает ошибку при отказе", async () => {
     const user = userEvent.setup();
-    vi.stubGlobal(
-      "fetch",
+    mockFetch(
       vi.fn().mockResolvedValue(
         new Response(JSON.stringify({ error_code: "unauthorized", message: "Нет доступа" }), {
           status: 401,
@@ -62,7 +260,7 @@ describe("поиск поставщиков", () => {
   });
   it("сохраняет подтверждённый ключ и позволяет выйти", async () => {
     const user = userEvent.setup();
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 204 })));
+    mockFetch(vi.fn().mockResolvedValue(new Response(null, { status: 204 })));
     renderScreen(<App />);
     await user.type(screen.getByLabelText("Ключ доступа"), "valid");
     await user.click(screen.getByRole("button", { name: "Войти" }));
@@ -72,21 +270,26 @@ describe("поиск поставщиков", () => {
     expect(screen.getByLabelText("Ключ доступа")).toBeInTheDocument();
     expect(localStorage.getItem("access-key")).toBeNull();
   });
-  it("отклоняет короткие и длинные поля", () => {
+  it("отклоняет короткие и длинные поля", async () => {
     localStorage.setItem("access-key", "key");
     const fetchMock = vi.fn();
-    vi.stubGlobal("fetch", fetchMock);
+    mockFetch(fetchMock);
     renderScreen(<App />);
     const category = screen.getByLabelText("Категория");
-    const region = screen.getByLabelText("Город или регион");
+    const region = screen.getByRole("combobox", { name: "Город или регион" });
+    await waitFor(() => {
+      expect(region).toBeEnabled();
+    });
     fireEvent.change(category, { target: { value: "а" } });
     fireEvent.change(region, { target: { value: "б" } });
     fireEvent.click(screen.getByRole("button", { name: "Найти поставщиков" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("Категория: от 2 до 120");
+    expect(screen.getByText("Категория: от 2 до 120 символов")).toBeInTheDocument();
     fireEvent.change(category, { target: { value: "а".repeat(121) } });
     fireEvent.change(region, { target: { value: "б".repeat(81) } });
     fireEvent.click(screen.getByRole("button", { name: "Найти поставщиков" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("Регион: от 2 до 80");
+    expect(region).toHaveAccessibleDescription(
+      "Выберите город или регион из списка. Регион: от 2 до 80 символов",
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
   it.each([
@@ -96,9 +299,13 @@ describe("поиск поставщиков", () => {
   ])("пример %s / %s заполняет и отправляет форму", async (category, region) => {
     localStorage.setItem("access-key", "key");
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(completed));
-    vi.stubGlobal("fetch", fetchMock);
+    mockFetch(fetchMock);
     renderScreen(<App />);
-    fireEvent.click(screen.getByRole("button", { name: `${category} / ${region}` }));
+    const example = screen.getByRole("button", { name: `${category} / ${region}` });
+    await waitFor(() => {
+      expect(example).toBeEnabled();
+    });
+    fireEvent.click(example);
     expect(screen.getByLabelText("Категория")).toHaveValue(category);
     expect(screen.getByLabelText("Город или регион")).toHaveValue(region);
     await waitFor(() => {
@@ -110,14 +317,18 @@ describe("поиск поставщиков", () => {
   it("пример запускает поиск, открывает адрес и обновляет результат", async () => {
     localStorage.setItem("access-key", "key");
     const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(jsonResponse(completed)));
-    vi.stubGlobal("fetch", fetchMock);
+    mockFetch(fetchMock);
     renderScreen(
       <>
         <App />
         <Location />
       </>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "говядина охлаждённая / Екатеринбург" }));
+    const example = screen.getByRole("button", { name: "говядина охлаждённая / Екатеринбург" });
+    await waitFor(() => {
+      expect(example).toBeEnabled();
+    });
+    fireEvent.click(example);
     expect(await screen.findByText(/Найдено 0 поставщиков из 4 сайтов/)).toBeInTheDocument();
     expect(screen.getByText(/Измените формулировку или регион/)).toBeInTheDocument();
     expect(screen.getByText(/Дата результата/)).toBeInTheDocument();
@@ -144,7 +355,7 @@ describe("поиск поставщиков", () => {
           429,
         ),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    mockFetch(fetchMock);
     renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByText(/Найдено 0 поставщиков/)).toBeInTheDocument();
     const request = fetchMock.mock.calls[0]?.[0] as Request;
@@ -154,8 +365,7 @@ describe("поиск поставщиков", () => {
   });
   it("сбрасывает ключ после 401 при загрузке поиска", async () => {
     localStorage.setItem("access-key", "key");
-    vi.stubGlobal(
-      "fetch",
+    mockFetch(
       vi
         .fn()
         .mockResolvedValue(
@@ -176,8 +386,7 @@ describe("поиск поставщиков", () => {
       failure: { reason: "stalled", retryable: true, retry_after_seconds: 30 },
       previous_search_id: "search-1",
     };
-    vi.stubGlobal(
-      "fetch",
+    mockFetch(
       vi
         .fn()
         .mockImplementation((request: Request) =>
@@ -189,6 +398,31 @@ describe("поиск поставщиков", () => {
     expect(screen.getByRole("button", { name: /Повторить через/ })).toBeDisabled();
     expect(screen.getAllByText(/Дата результата/)).toHaveLength(2);
   });
+  it("предупреждает, если показанный после сбоя прошлый результат тоже неполный", async () => {
+    localStorage.setItem("access-key", "key");
+    const failed: Search = {
+      ...completed,
+      id: "failed",
+      status: "failed",
+      can_refresh: false,
+      previous_search_id: completed.id,
+      failure: { reason: "stalled", retryable: true, retry_after_seconds: 30 },
+    };
+    mockFetch((request) =>
+      Promise.resolve(
+        jsonResponse(
+          request.url.endsWith("/failed")
+            ? failed
+            : { ...completed, unavailable_sources: ["yandex"] },
+        ),
+      ),
+    );
+    renderScreen(<App />, "/?search=failed");
+    expect(
+      await screen.findByText("Результат неполный: не ответил источник Яндекс Поиск"),
+    ).toBeInTheDocument();
+  });
+
   it("обновляет и прекращает опрос после завершения", async () => {
     localStorage.setItem("access-key", "key");
     const running: Search = {
@@ -203,7 +437,7 @@ describe("поиск поставщиков", () => {
       .fn()
       .mockResolvedValueOnce(jsonResponse(running))
       .mockResolvedValue(jsonResponse(completed));
-    vi.stubGlobal("fetch", fetchMock);
+    mockFetch(fetchMock);
     renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByText("Обработано 1 из 4 сайтов")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Поставщик" })).toBeInTheDocument();
@@ -225,7 +459,7 @@ describe("поиск поставщиков", () => {
       .fn()
       .mockResolvedValueOnce(jsonResponse(failed))
       .mockResolvedValueOnce(jsonResponse(completed));
-    vi.stubGlobal("fetch", fetchMock);
+    mockFetch(fetchMock);
     renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByRole("button", { name: /Повторить через/ })).toBeDisabled();
     const retry = await screen.findByRole("button", { name: "Повторить" }, { timeout: 10000 });
@@ -253,8 +487,7 @@ describe("поиск поставщиков", () => {
       name: "Другой поставщик",
       region_match: "other_region" as const,
     };
-    vi.stubGlobal(
-      "fetch",
+    mockFetch(
       vi.fn().mockResolvedValue(jsonResponse({ ...completed, suppliers: [withPrice, other] })),
     );
     renderScreen(<App />, "/?search=search-1");
@@ -275,18 +508,19 @@ describe("поиск поставщиков", () => {
       ...supplier,
       price: { value: "100", source_url: "https://supplier.example/price", evidence_text: "100" },
     };
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue(jsonResponse({ ...completed, suppliers: [withPrice] })),
-    );
+    mockFetch(vi.fn().mockResolvedValue(jsonResponse({ ...completed, suppliers: [withPrice] })));
     renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByRole("heading", { name: "Поставщик" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: "Таблица" }));
-    expect(screen.getByRole("link", { name: "100" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Источник: Цена — Поставщик" })).toHaveAttribute(
       "href",
       "https://supplier.example/price",
     );
-    expect(screen.getByText("100")).toHaveAttribute("target", "_blank");
+    expect(screen.getByRole("link", { name: "Источник: Цена — Поставщик" })).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+    expect(screen.getByText("100")).toHaveProperty("tagName", "SPAN");
     expect(screen.getAllByText("не нашли на сайте — уточните у поставщика")).toHaveLength(3);
     fireEvent.click(screen.getByRole("switch", { name: "Есть цена" }));
     expect(screen.getByRole("table")).toBeInTheDocument();
@@ -301,7 +535,7 @@ describe("поиск поставщиков", () => {
       .mockResolvedValueOnce(
         jsonResponse({ error_code: "bad", message: "Не удалось удалить" }, 500),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    mockFetch(fetchMock);
     renderScreen(<App />, "/?search=search-1");
     const toggle = await screen.findByRole("switch", { name: /В шорт-лист: Поставщик/ });
     fireEvent.click(toggle);
@@ -336,8 +570,7 @@ describe("поиск поставщиков", () => {
         name: "Другой поставщик",
         region_match: "other_region" as const,
       };
-      vi.stubGlobal(
-        "fetch",
+      mockFetch(
         vi
           .fn()
           .mockResolvedValue(jsonResponse({ ...completed, suppliers: [suitable, unsuitable] })),
@@ -358,8 +591,7 @@ describe("поиск поставщиков", () => {
       finished_at: null,
     };
     const updated: Search = { ...completed, suppliers: [supplier] };
-    vi.stubGlobal(
-      "fetch",
+    mockFetch(
       vi.fn().mockResolvedValueOnce(jsonResponse(running)).mockResolvedValue(jsonResponse(updated)),
     );
     renderScreen(<App />, "/?search=search-1");
@@ -369,7 +601,7 @@ describe("поиск поставщиков", () => {
       await screen.findByRole("button", { name: "Обновить" }, { timeout: 10000 }),
     ).toBeInTheDocument();
     expect(screen.getByRole("table")).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: "Таблица" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: "Таблица" })).toBeChecked();
   });
   it("не предлагает повтор при постоянном сбое", async () => {
     localStorage.setItem("access-key", "key");
@@ -379,7 +611,7 @@ describe("поиск поставщиков", () => {
       can_refresh: false,
       failure: { reason: "source_rejected", retryable: false, retry_after_seconds: 0 },
     };
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(failed)));
+    mockFetch(vi.fn().mockResolvedValue(jsonResponse(failed)));
     renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByText("Сервис временно недоступен.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Повторить/ })).not.toBeInTheDocument();

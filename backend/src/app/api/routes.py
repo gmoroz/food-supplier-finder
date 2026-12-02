@@ -6,6 +6,7 @@ from fastapi import APIRouter, BackgroundTasks, Response
 
 from app.api.dependencies import AccessKeyDep, CollectorDep, SearchServiceDep, access_key_dependency
 from app.const.scoring import SCORE_WEIGHTS
+from app.schemas.regions import RegionOption, region_options
 from app.schemas.searches import NoteWrite, ScoringRead, SearchCreate, SearchRead, SupplierRead
 from app.services.searches.collection import start_collection
 
@@ -22,6 +23,12 @@ async def access() -> Response:
 async def scoring() -> ScoringRead:
     """Вернуть веса компонентов рейтинга."""
     return ScoringRead(weights=SCORE_WEIGHTS)
+
+
+@router.get("/regions")
+async def regions() -> list[RegionOption]:
+    """Вернуть допустимые города и регионы."""
+    return region_options()
 
 
 @router.post("/searches")

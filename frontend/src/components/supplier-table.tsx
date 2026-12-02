@@ -1,4 +1,4 @@
-import { Glass } from "glisse";
+import { Card } from "./ui/card";
 import type { Supplier } from "../services/search";
 import { ShortlistToggle, SupplierNote } from "./supplier-actions";
 import { FactValue, SupplierRegionLabel, SupplierTypeLabel } from "./supplier-display";
@@ -6,15 +6,20 @@ import { Table } from "./ui/table";
 
 function SupplierRow({ supplier, notes }: { supplier: Supplier; notes: boolean }) {
   const facts = [
-    ["min_order", supplier.min_order],
-    ["price", supplier.price],
-    ["delivery", supplier.delivery],
-    ["documents", supplier.documents],
+    ["Минимальный заказ", supplier.min_order],
+    ["Цена", supplier.price],
+    ["Доставка", supplier.delivery],
+    ["Документы", supplier.documents],
   ] as const;
   return (
     <tr>
       <td className="p-2">
-        <a className="underline" href={supplier.site_url} target="_blank" rel="noreferrer">
+        <a
+          className="block text-primary underline underline-offset-2"
+          href={supplier.site_url}
+          target="_blank"
+          rel="noreferrer"
+        >
           {supplier.name}
         </a>
       </td>
@@ -27,19 +32,27 @@ function SupplierRow({ supplier, notes }: { supplier: Supplier; notes: boolean }
       </td>
       {facts.map(([key, fact]) => (
         <td className="p-2" key={key}>
-          <FactValue fact={fact} />
+          <FactValue fact={fact} label={key} supplierName={supplier.name} />
         </td>
       ))}
       <td className="p-2">
         {supplier.phones.map((phone) => (
-          <a className="block underline" key={phone} href={`tel:${phone}`}>
+          <a
+            className="block text-primary underline underline-offset-2"
+            key={phone}
+            href={`tel:${phone}`}
+          >
             {phone}
           </a>
         ))}
       </td>
       <td className="p-2">
         {supplier.emails.map((email) => (
-          <a className="block underline" key={email} href={`mailto:${email}`}>
+          <a
+            className="block text-primary underline underline-offset-2"
+            key={email}
+            href={`mailto:${email}`}
+          >
             {email}
           </a>
         ))}
@@ -65,7 +78,7 @@ export function SupplierTable({
   notes?: boolean;
 }) {
   return (
-    <Glass variant="regular" className="min-w-0 rounded-2xl p-4">
+    <Card className="p-4">
       <div className="max-w-full overflow-x-auto">
         <Table>
           <thead>
@@ -97,6 +110,6 @@ export function SupplierTable({
           </tbody>
         </Table>
       </div>
-    </Glass>
+    </Card>
   );
 }

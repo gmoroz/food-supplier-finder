@@ -64,7 +64,12 @@ export interface Search {
     failed_sites: number;
   };
   suppliers: Supplier[];
+  unavailable_sources: ("yandex" | "productcenter")[];
   previous_search_id: string | null;
+}
+export interface Region {
+  name: string;
+  region: string | null;
 }
 export interface SearchCreate {
   category: string;
@@ -74,6 +79,7 @@ export interface SearchCreate {
 type Json<T> = { content: { "application/json": T } };
 type Paths = {
   "/api/v1/access": { get: { responses: { 204: never } } };
+  "/api/v1/regions": { get: { responses: { 200: Json<Region[]> } } };
   "/api/v1/shortlist": { get: { responses: { 200: Json<Supplier[]> } } };
   "/api/v1/shortlist/{domain}": {
     put: { parameters: { path: { domain: string } }; responses: { 204: never } };
@@ -105,6 +111,14 @@ client.use({
   },
 });
 const headers = (key = localStorage.getItem("access-key") ?? "") => ({ "X-Access-Key": key });
+
+/** Загружает справочник регионов. */
+export function getRegions(signal?: AbortSignal): Promise<Region[]> {
+  return apiResult(
+    (requestSignal) => client.GET("/api/v1/regions", { headers: headers(), signal: requestSignal }),
+    signal,
+  );
+}
 
 /** Загружает сохранённых поставщиков. */
 export function getShortlist(signal?: AbortSignal): Promise<Supplier[]> {

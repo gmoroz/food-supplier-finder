@@ -1,17 +1,30 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { searchSchema } from "../lib/schemas";
-import { createSearch, getSearch } from "../services/search";
-import type { SearchCreate } from "../services/search";
+import { ApiError } from "../services/http";
+import { REGION_SELECTION_ERROR } from "../lib/regions";
+import { createSearch, getRegions, getSearch } from "../services/search";
+import type { Search, SearchCreate } from "../services/search";
+
+function sameQuery(search: Search | undefined, submitted: SearchCreate) {
+  return search?.category === submitted.category && search.region === submitted.region;
+}
 
 /** Управляет загрузкой, обновлением и повтором поиска. */
 export function useSearch(key: string) {
   const [params, setParams] = useSearchParams();
   const id = params.get("search");
   const cache = useQueryClient();
-  const [validation, setValidation] = useState("");
+  const [retry, setRetry] = useState<{ searchId: string | null; deadline: number }>();
   const [now, setNow] = useState(() => Date.now());
+  const regions = useQuery({
+    queryKey: ["regions", key],
+    queryFn: ({ signal }) => getRegions(signal),
+    enabled: Boolean(key),
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+  });
   const search = useQuery({
     queryKey: ["search", id, key],
     queryFn: ({ signal }) => getSearch(id ?? "", signal),
@@ -29,36 +42,50 @@ export function useSearch(key: string) {
     mutationFn: createSearch,
     onSuccess: (next) => {
       cache.setQueryData(["search", next.id, key], next);
+      setRetry(undefined);
       setParams({ search: next.id });
     },
+    onError: (error, submitted) => {
+      if (
+        error instanceof ApiError &&
+        error.status === 429 &&
+        error.errorCode === "retry_too_early" &&
+        error.retryAfterSeconds !== undefined &&
+        (sameQuery(search.data, submitted) || sameQuery(previous.data, submitted))
+      ) {
+        const receivedAt = Date.now();
+        setNow(receivedAt);
+        setRetry({ searchId: id, deadline: receivedAt + error.retryAfterSeconds * 1000 });
+      }
+    },
   });
+  const failureSeconds = search.data?.failure?.retry_after_seconds ?? 0;
+  const serverDeadline = retry?.searchId === id ? retry.deadline : 0;
+  const failureRemaining = Math.min(
+    failureSeconds,
+    Math.ceil((search.dataUpdatedAt + failureSeconds * 1000 - now) / 1000),
+  );
+  const remaining = Math.max(0, failureRemaining, Math.ceil((serverDeadline - now) / 1000));
+  const waiting = remaining > 0;
   useEffect(() => {
-    if (search.data?.status !== "failed" || !search.data.failure?.retryable) return;
+    if (!waiting) return;
     const timer = window.setInterval(() => {
       setNow(Date.now());
     }, 1000);
     return () => {
       window.clearInterval(timer);
     };
-  }, [search.data]);
-  const remaining = Math.max(
-    0,
-    Math.min(
-      search.data?.failure?.retry_after_seconds ?? 0,
-      Math.ceil(
-        (search.dataUpdatedAt + (search.data?.failure?.retry_after_seconds ?? 0) * 1000 - now) /
-          1000,
-      ),
-    ),
-  );
-  function start(values: SearchCreate) {
-    const parsed = searchSchema.safeParse(values);
-    if (!parsed.success) {
-      setValidation(parsed.error.issues.map((issue) => issue.message).join(". "));
-      return;
-    }
-    setValidation("");
-    create.mutate({ ...parsed.data, refresh: values.refresh });
-  }
-  return { id, search, previous, create, validation, remaining, start };
+  }, [waiting]);
+  const error = create.error;
+  const regionRejection =
+    error instanceof ApiError &&
+    error.status === 422 &&
+    error.errorCode === "validation_error" &&
+    error.message === REGION_SELECTION_ERROR
+      ? error.message
+      : "";
+  const retryLimited =
+    serverDeadline > 0 && error instanceof ApiError && error.errorCode === "retry_too_early";
+  const start: (values: SearchCreate) => void = create.mutate;
+  return { id, search, previous, create, regionRejection, retryLimited, remaining, start, regions };
 }

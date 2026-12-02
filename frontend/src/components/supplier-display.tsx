@@ -8,7 +8,7 @@ const supplierTypes: Record<Supplier["supplier_type"], string> = {
 };
 
 const supplierRegions: Record<Supplier["region_match"], string> = {
-  in_region: "В регионе",
+  in_region: "В вашем регионе",
   delivers: "Доставляет в регион",
   other_region: "Другой регион",
   unknown: "Регион не указан",
@@ -53,12 +53,40 @@ export function ScoreWeights({ weights }: { weights: Record<string, number> }) {
 }
 
 /** Показывает значение факта со ссылкой на источник или пояснением об отсутствии. */
-export function FactValue({ fact }: { fact: Fact | null }) {
+export function FactValue({
+  fact,
+  label,
+  supplierName,
+}: {
+  fact: Fact | null;
+  label: string;
+  supplierName: string;
+}) {
   return fact ? (
-    <a className="underline" href={fact.source_url} target="_blank" rel="noreferrer">
-      {fact.value}
-    </a>
+    <>
+      <span>{fact.value}</span>{" "}
+      <a
+        className="inline-flex min-h-6 items-center gap-0.5 text-sm font-medium text-primary underline underline-offset-2"
+        href={fact.source_url}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Источник: ${label} — ${supplierName}`}
+      >
+        Источник
+        {/* Значок рисуется SVG: символ ↗ шрифт с эмодзи выводит светлым квадратом на тёмной карточке. */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 12 12"
+          className="size-3"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        >
+          <path d="M4 2h6v6M10 2 2 10" />
+        </svg>
+      </a>
+    </>
   ) : (
-    "не нашли на сайте — уточните у поставщика"
+    <span className="text-muted-foreground">не нашли на сайте — уточните у поставщика</span>
   );
 }
