@@ -52,7 +52,7 @@ def test_allocate_ports_with_existing_env_returns_requested_distinct_ports(
 
 async def test_init_env_appends_missing_keys_without_changing_existing_values(tmp_path: Path) -> None:
     root = Path(__file__).resolve().parents[2]
-    original = "DEBUG=false\nPORT=21001\nPOSTGRES_PORT=21002\nDB_URL=postgresql://existing/db\nSECRET_KEY=keep\n"
+    original = "DEBUG=false\nPORT=21001\nPOSTGRES_PORT=21002\nDB_URL=postgresql://existing/db\n"
     env_file = tmp_path / ".env"
     env_file.write_text(original, encoding="utf-8")
     (tmp_path / ".env.example").write_text((root.parent / ".env.example").read_text(encoding="utf-8"), encoding="utf-8")

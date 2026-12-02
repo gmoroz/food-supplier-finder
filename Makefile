@@ -40,7 +40,7 @@ PROJECT_TREE_ID := $(shell printf '%s' '$(CURDIR)' | sha256sum | cut -c1-12)
 
 -include mk/*.mk
 
-.PHONY: install format lint test full-check pre-commit-check pre-push-check push help e2e-test-complete copy-main-env \
+.PHONY: install format lint test full-check pre-commit-check pre-push-check push help copy-main-env \
 	$(INSTALL_TARGETS) $(FORMAT_TARGETS) $(LINT_TARGETS) $(TEST_TARGETS) $(PRE_PUSH_TARGETS) $(POST_PUSH_TARGETS)
 
 copy-main-env:
@@ -88,9 +88,6 @@ else
 test: ## Выполнить тесты
 	@$(TEST_WRAPPER) $(MAKE) --no-print-directory TEST_WRAPPER= test
 endif
-
-# Барьер для завершения e2e перед deploy-smoke.
-e2e-test-complete:
 
 pre-commit-check: format ## Отформатировать и проверить все цели без тестов
 	@$(MAKE) --no-print-directory FULL_CHECK_FORMATTED=1 $(LINT_TARGETS)

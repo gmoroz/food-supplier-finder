@@ -1,6 +1,5 @@
 """Иерархия ошибок. Внешние исключения заворачивать в подкласс ServiceError."""
 
-from app.const.http import CONFLICT_MESSAGE
 from app.enums import ErrorCode
 
 
@@ -22,17 +21,3 @@ class NotFoundError(ServiceError):
 
     def __init__(self, message: str = "Not found") -> None:
         super().__init__(404, ErrorCode.NOT_FOUND, message)
-
-
-class ConflictError(ServiceError):
-    """Ошибка конфликта сохраняемых данных."""
-
-    def __init__(self, message: str = CONFLICT_MESSAGE) -> None:
-        super().__init__(409, ErrorCode.CONFLICT, message)
-
-
-class ValidationServiceError(ServiceError):
-    """Ошибка доменной валидации."""
-
-    def __init__(self, message: str) -> None:
-        super().__init__(422, ErrorCode.VALIDATION_ERROR, message)

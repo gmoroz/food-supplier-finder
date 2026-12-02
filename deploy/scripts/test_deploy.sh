@@ -106,20 +106,20 @@ init_env() {
 
 smoke() {
     PATH="$work/bin:$PATH" DEPLOY_TEST_REQUIRE_TIMEOUT=0 make --no-print-directory deploy-smoke \
-        -o "$backend-test" -o e2e-test-complete "MAKE=$work/bin/deploy-test-build" \
+        -o "$backend-test" "MAKE=$work/bin/deploy-test-build" \
         DEPLOY_IMAGE=manual-app:local DEPLOY_BACKEND_IMAGE=manual-backend:local
 }
 
 case "${3:-all}" in
     compose_config)
         env_file="$work/compose.env"
-        printf 'POSTGRES_USER=app\nPOSTGRES_PASSWORD=testpass\nPOSTGRES_DB=app\nAPP_HOST_PORT=20000\nPOSTGRES_HOST_PORT=20001\nSECRET_KEY=testsecret\nDB_URL=postgresql://dev@localhost/dev\nDEPLOY_DB_URL=postgresql://app:testpass@postgres:5432/app\nDEBUG=true\nPORT=23456\n' > "$env_file"
+        printf 'POSTGRES_USER=app\nPOSTGRES_PASSWORD=testpass\nPOSTGRES_DB=app\nAPP_HOST_PORT=20000\nPOSTGRES_HOST_PORT=20001\nDB_URL=postgresql://dev@localhost/dev\nDEPLOY_DB_URL=postgresql://app:testpass@postgres:5432/app\nDEBUG=true\nPORT=23456\n' > "$env_file"
         COMPOSE_ENV_FILE="$env_file" docker compose -f "$deploy_dir/compose.yml" --env-file "$env_file" config --format json > "$work/config.json"
         jq -e '.services.app.environment.DEBUG == "false" and .services.app.environment.DB_URL == "postgresql://app:testpass@postgres:5432/app" and .services.app.environment.PORT == "8000" and .services.app.ports[0].target == 8000' "$work/config.json" > /dev/null || fail 'compose не изолирует настройки контейнера от dev'
         ;;
     compose_encoded_password)
         env_file="$work/compose.env"
-        printf 'POSTGRES_USER=app\nPOSTGRES_PASSWORD=foo@bar\nPOSTGRES_DB=app\nAPP_HOST_PORT=20000\nPOSTGRES_HOST_PORT=20001\nSECRET_KEY=testsecret\nDEPLOY_DB_URL=postgresql://app:foo%%40bar@postgres:5432/app\n' > "$env_file"
+        printf 'POSTGRES_USER=app\nPOSTGRES_PASSWORD=foo@bar\nPOSTGRES_DB=app\nAPP_HOST_PORT=20000\nPOSTGRES_HOST_PORT=20001\nDEPLOY_DB_URL=postgresql://app:foo%%40bar@postgres:5432/app\n' > "$env_file"
         COMPOSE_ENV_FILE="$env_file" docker compose -f "$deploy_dir/compose.yml" --env-file "$env_file" config --format json > "$work/config.json"
         jq -e '.services.app.environment.DB_URL == "postgresql://app:foo%40bar@postgres:5432/app"' "$work/config.json" > /dev/null || fail 'compose не кодирует пароль в DB_URL'
         ;;
@@ -137,7 +137,7 @@ case "${3:-all}" in
     missing_keys)
         init_env
         cp "$work/.env" "$work/original.env"
-        sed -i '/^POSTGRES_HOST_PORT=/d; /^POSTGRES_PASSWORD=/d; /^SECRET_KEY=/d' "$work/.env"
+        sed -i '/^POSTGRES_HOST_PORT=/d; /^POSTGRES_PASSWORD=/d' "$work/.env"
         checksum="$(sha256sum "$work/.env")"
         init_env
         [ "$(sha256sum "$work/.env")" != "$checksum" ] || fail 'init не дописал отсутствующие ключи'
@@ -147,14 +147,11 @@ case "${3:-all}" in
                 ''|'#'*) continue ;;
                 *) grep -Fxq "$assignment" "$work/.env" || fail "init изменил существующее значение: ${assignment%%=*}" ;;
             esac
-        done < <(sed '/^POSTGRES_HOST_PORT=/d; /^POSTGRES_PASSWORD=/d; /^SECRET_KEY=/d' "$work/original.env")
+        done < <(sed '/^POSTGRES_HOST_PORT=/d; /^POSTGRES_PASSWORD=/d' "$work/original.env")
         grep -Eq '^POSTGRES_PASSWORD=[a-f0-9]{32}$' "$work/.env" || fail 'новый пароль не сгенерирован'
         port="$(sed -n 's/^POSTGRES_HOST_PORT=//p' "$work/.env")"
         [ "$port" -ge 20000 ] && [ "$port" -le 32767 ] || fail 'новый порт вне диапазона'
         [ "$port" != "$(sed -n 's/^APP_HOST_PORT=//p' "$work/.env")" ] || fail 'порты совпали'
-        if [ "$backend" = python-api ]; then
-            grep -Eq '^SECRET_KEY=[a-f0-9]{64}$' "$work/.env" || fail 'новый SECRET_KEY не сгенерирован'
-        fi
         init_env
         [ "$(grep -c '^POSTGRES_HOST_PORT=' "$work/.env")" = 1 ] || fail 'init продублировал ключ'
         ;;

@@ -7,11 +7,10 @@ from pydantic import PostgresDsn, SecretStr, TypeAdapter, ValidationError
 
 from app.config import Settings
 
-# Локальный запуск: DEBUG, dev-секрет и пустые ключи внешних сервисов.
+# В локальном режиме сервисы необязательны, а в production их отсутствие блокирует запуск.
 DEBUG_SETTINGS_VALUES: dict[str, object] = {
     "debug": True,
     "db_url": "postgresql://app:localdev@127.0.0.1:45432/app",
-    "secret_key": "dev-secret-change-me-not-for-prod!!",
     "yandex_search_api_key": "",
     "llm_base_url": "",
     "llm_api_key": "",
@@ -24,7 +23,6 @@ DEBUG_SETTINGS_VALUES: dict[str, object] = {
 PRODUCTION_SETTINGS_VALUES: dict[str, object] = {
     "debug": False,
     "db_url": "postgresql://app:localdev@127.0.0.1:45432/app",
-    "secret_key": "production-secret-key-that-is-long-enough",
     "yandex_search_api_key": "search-key",
     "llm_base_url": "https://example.test",
     "llm_api_key": "llm-key",
@@ -34,24 +32,12 @@ PRODUCTION_SETTINGS_VALUES: dict[str, object] = {
 }
 
 
-def test_settings_accepts_dev_secret_when_debug() -> None:
-    """В DEBUG разрешён короткий dev-секрет."""
+def test_settings_accepts_settings_when_debug() -> None:
+    """DEBUG разрешает пустые значения внешних сервисов."""
     settings = Settings.model_validate(DEBUG_SETTINGS_VALUES)
 
     assert settings.debug is True
     assert settings.async_db_url.startswith("postgresql+asyncpg://")
-
-
-def test_settings_rejects_dev_secret_when_not_debug() -> None:
-    """В production запрещён тестовый SECRET_KEY."""
-    with pytest.raises(ValidationError, match="SECRET_KEY"):
-        Settings.model_validate({**DEBUG_SETTINGS_VALUES, "debug": False})
-
-
-def test_settings_rejects_short_secret_when_not_debug() -> None:
-    """В production SECRET_KEY должен быть достаточно длинным."""
-    with pytest.raises(ValidationError, match="SECRET_KEY"):
-        Settings.model_validate({**PRODUCTION_SETTINGS_VALUES, "secret_key": "short-but-unique-not-in-dev-set"})
 
 
 def test_settings_empty_static_dir_is_unset(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -131,7 +117,6 @@ def test_settings_parses_access_keys_as_json_environment_value(monkeypatch: pyte
         _env_file=None,
         debug=True,
         db_url=TypeAdapter(PostgresDsn).validate_python("postgresql://app:localdev@127.0.0.1:45432/app"),
-        secret_key=SecretStr("dev-secret-change-me-not-for-prod!!"),
         yandex_search_api_key=SecretStr(""),
         llm_base_url="",
         llm_api_key=SecretStr(""),

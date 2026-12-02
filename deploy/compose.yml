@@ -13,9 +13,6 @@ services:
     env_file:
       - ${COMPOSE_ENV_FILE:-.env}
     environment:
-      # Обязательные секреты: пустой .env/example не поднимает production.
-
-      SECRET_KEY: ${SECRET_KEY:?задайте SECRET_KEY в .env через make deploy-init-env}
       DEBUG: "false"
       PORT: "8000"
       DB_URL: ${DEPLOY_DB_URL:?задайте DEPLOY_DB_URL в .env через make deploy-init-env}

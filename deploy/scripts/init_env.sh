@@ -3,7 +3,7 @@
 set -euo pipefail
 
 deploy_dir="${1:?каталог deploy}"
-backend="${2:?кубик бэкенда}"
+backend="${2:?префикс make-целей бэкенда}"
 umask 077
 # Блокировка каталога не оставляет lock-файл с секретами рядом с .env.
 exec 9< "$deploy_dir"
@@ -23,7 +23,7 @@ if [ -e "$deploy_dir/.env" ]; then
     cp "$deploy_dir/.env" "$original"
     missing=0
     while IFS='=' read -r key _; do
-        [[ "$key" =~ ^(SECRET_KEY|POSTGRES_USER|POSTGRES_PASSWORD|POSTGRES_DB|APP_HOST_PORT|POSTGRES_HOST_PORT|DEPLOY_DB_URL)$ ]] || continue
+        [[ "$key" =~ ^(POSTGRES_USER|POSTGRES_PASSWORD|POSTGRES_DB|APP_HOST_PORT|POSTGRES_HOST_PORT|DEPLOY_DB_URL)$ ]] || continue
         if ! grep -q "^$key=" "$original"; then
             missing=1
             break
@@ -66,11 +66,9 @@ database_uri="$(urlencode "${credentials[POSTGRES_DB]}")"
 ports="$(MAKEFLAGS='' MAKELEVEL=0 make --no-print-directory -s "$backend-free-ports" COUNT=2 "ENV_ROOT=$deploy_dir")"
 app_port="$(printf '%s\n' "$ports" | sed -n '1p')"
 pg_port="$(printf '%s\n' "$ports" | sed -n '2p')"
-secret="$(openssl rand -hex 32)"
-POSTGRES_PASSWORD="$password" SECRET_KEY="$secret" \
-    DEPLOY_DB_URL="postgresql://$user_uri:$password_uri@postgres:5432/$database_uri" \
+POSTGRES_PASSWORD="$password" DEPLOY_DB_URL="postgresql://$user_uri:$password_uri@postgres:5432/$database_uri" \
     APP_HOST_PORT="$app_port" POSTGRES_HOST_PORT="$pg_port" awk '
-        /^(POSTGRES_PASSWORD|SECRET_KEY|APP_HOST_PORT|POSTGRES_HOST_PORT|DEPLOY_DB_URL)=/ {
+        /^(POSTGRES_PASSWORD|APP_HOST_PORT|POSTGRES_HOST_PORT|DEPLOY_DB_URL)=/ {
             key = $0; sub(/=.*/, "", key)
             print key "=" ENVIRON[key]
             next

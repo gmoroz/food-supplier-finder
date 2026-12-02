@@ -5,11 +5,11 @@ from pathlib import Path
 from pydantic import PostgresDsn, SecretStr, computed_field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from app.const.auth import DEVELOPMENT_SECRET_KEYS, MIN_SECRET_KEY_LENGTH
+from app.const.auth import MIN_ACCESS_KEY_LENGTH
 
 
 class Settings(BaseSettings):
-    """Настройки backend с production-проверкой секрета."""
+    """Настройки backend с production-проверками."""
 
     model_config = SettingsConfigDict(
         env_file=(Path(__file__).resolve().parents[3] / ".env.example", Path(__file__).resolve().parents[3] / ".env"),
@@ -19,7 +19,6 @@ class Settings(BaseSettings):
 
     debug: bool
     db_url: PostgresDsn
-    secret_key: SecretStr
     yandex_search_api_key: SecretStr
     llm_base_url: str
     llm_api_key: SecretStr
@@ -42,13 +41,8 @@ class Settings(BaseSettings):
         return str(self.db_url).replace("postgresql://", "postgresql+asyncpg://", 1)
 
     @model_validator(mode="after")
-    def _guard_production_secret(self) -> "Settings":
-        secret = self.secret_key.get_secret_value()
+    def _guard_production_settings(self) -> "Settings":
         if not self.debug:
-            if secret in DEVELOPMENT_SECRET_KEYS:
-                raise ValueError("При DEBUG=false SECRET_KEY не может содержать тестовое значение.")
-            if len(secret) < MIN_SECRET_KEY_LENGTH:
-                raise ValueError(f"При DEBUG=false SECRET_KEY должен быть не короче {MIN_SECRET_KEY_LENGTH} символов.")
             required_values = {
                 "YANDEX_SEARCH_API_KEY": self.yandex_search_api_key.get_secret_value(),
                 "LLM_BASE_URL": self.llm_base_url,
@@ -60,9 +54,9 @@ class Settings(BaseSettings):
                     raise ValueError(f"При DEBUG=false {variable_name} не может быть пустой.")
             if not self.access_keys:
                 raise ValueError("При DEBUG=false ACCESS_KEYS не может быть пустым.")
-            if any(len(access_key) < MIN_SECRET_KEY_LENGTH for access_key in self.access_keys):
+            if any(len(access_key) < MIN_ACCESS_KEY_LENGTH for access_key in self.access_keys):
                 raise ValueError(
-                    f"При DEBUG=false каждый ключ ACCESS_KEYS должен быть не короче {MIN_SECRET_KEY_LENGTH} символов."
+                    f"При DEBUG=false каждый ключ ACCESS_KEYS должен быть не короче {MIN_ACCESS_KEY_LENGTH} символов."
                 )
             if self.max_searches_per_day < 1:
                 raise ValueError("При DEBUG=false MAX_SEARCHES_PER_DAY должен быть не меньше 1.")

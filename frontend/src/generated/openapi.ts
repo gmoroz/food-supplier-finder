@@ -257,7 +257,7 @@ export interface components {
          * @description Машинный код ошибки API.
          * @enum {string}
          */
-        ErrorCode: "not_found" | "validation_error" | "method_not_allowed" | "conflict" | "internal_error" | "unauthorized" | "daily_limit_exceeded" | "retry_too_early" | "refresh_too_early" | "llm_unavailable";
+        ErrorCode: "not_found" | "validation_error" | "method_not_allowed" | "internal_error" | "unauthorized" | "daily_limit_exceeded" | "retry_too_early" | "refresh_too_early" | "llm_unavailable";
         /**
          * ErrorRead
          * @description Единый формат ошибки API.

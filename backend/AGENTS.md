@@ -6,7 +6,6 @@ FastAPI-бэкенд проекта: HTTP API на Postgres с OpenAPI-конт�
 
 - Цели слоя — `mk/python-api.mk`; агрегатные цели и порядок работы — в `docs/development.md`, инварианты проекта — в `docs/invariants.md`.
 - Единственный OpenAPI-контракт проекта — `contract/openapi.json`; клиентские слои и e2e читают только его, слой его экспортирует.
-- e2e-слой готовит и стартует сервер через python-api-prepare-test / python-api-start-test / python-api-run-test (webServer Playwright).
 - Postgres поднимается через `backend/compose.yml`: dev-сервис db с постоянным томом и тестовый postgres-test на tmpfs и отдельном порту.
 - Радиус разлёта: смена схемы или маршрутов устаревает `contract/openapi.json` — иначе python-api-check-openapi в lint падает; смена ORM-модели требует миграции в `backend/migrations/`; смена пина — `backend/uv.lock`.
 
@@ -44,7 +43,5 @@ FastAPI-бэкенд проекта: HTTP API на Postgres с OpenAPI-конт�
 - make python-api-test-db-up / make python-api-test-db-down — отдельный postgres-test, данные в tmpfs
 - make python-api-test — миграции и coverage на тестовой БД, удаление postgres-test при любом исходе; dev-БД не затрагивается
 - make python-api-test-one TEST=tests/integration/test_transactions.py — выбранный файл или pytest node-id без coverage-порога; тестовая БД остаётся для повторного запуска
-- make python-api-run-test — подготовка и сервер на тестовой БД; PORT и STATIC_DIR берутся из окружения
-- make python-api-prepare-test — БД и миграции до Playwright; make python-api-start-test — готовое .venv без uv sync внутри webServer
 
 Хост-порты только из корневого `.env` (шаблон — корневой `.env.example` без реальных портов). Compose и make python-api-run без .env падают с подсказкой вызвать init-env. Имя compose-проекта — <project_name>-python-api-<hash пути корня>: у каждого git worktree свой контейнер и том Postgres.

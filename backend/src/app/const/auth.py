@@ -1,7 +1,3 @@
-"""Константы секретов и prod-guard."""
+"""Константы доступа по ключу."""
 
-DEVELOPMENT_SECRET_KEYS = {
-    "dev-secret-change-me-not-for-prod!!",
-    "change-me",
-}
-MIN_SECRET_KEY_LENGTH = 32
+MIN_ACCESS_KEY_LENGTH = 32

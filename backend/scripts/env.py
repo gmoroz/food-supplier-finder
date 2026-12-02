@@ -8,7 +8,6 @@ import socket
 from collections.abc import Iterator
 from pathlib import Path
 from random import SystemRandom
-from secrets import token_hex
 
 PORT_MIN = 20_000
 PORT_MAX = 32_767
@@ -112,7 +111,7 @@ def update_env(project_root: Path, directory: Path) -> None:
         if (match := _ENV_LINE.match(line)) is not None
     }
     missing_ports = [key for key in ("POSTGRES_PORT", "POSTGRES_TEST_PORT", "PORT") if key not in values]
-    defaults: dict[str, str] = {"SECRET_KEY": token_hex(32)}
+    defaults: dict[str, str] = {}
     if missing_ports:
         assigned = map(str, allocate_ports(project_root, len(missing_ports)))
         defaults.update(zip(missing_ports, assigned, strict=True))

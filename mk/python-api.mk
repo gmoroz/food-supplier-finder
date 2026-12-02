@@ -17,8 +17,7 @@ ROOT_ALLOWED += backend contract
 .PHONY: python-api-install python-api-init-env python-api-free-ports python-api-format python-api-lint python-api-test \
 	python-api-test-unit python-api-db-up python-api-db-down python-api-export-openapi \
 	python-api-check-openapi python-api-migrate python-api-run python-api-dockerfile-lint \
-	python-api-test-db-up python-api-test-db-down python-api-test-one python-api-run-test python-api-test-db-ensure \
-	python-api-prepare-test python-api-start-test
+	python-api-test-db-up python-api-test-db-down python-api-test-one python-api-test-db-ensure
 
 ifneq ($(FULL_CHECK_FORMATTED),1)
 python-api-lint: python-api-format
@@ -103,14 +102,6 @@ python-api-test-one: ## Выбранные тесты без coverage; TEST=пу
 	@test -n "$(TEST)" || { printf 'задайте TEST=tests/...\n' >&2; exit 1; }
 	@$(MAKE) --no-print-directory python-api-test-db-ensure
 	$(PYTHON_API_TEST) -m pytest --no-cov $(TEST)
-
-python-api-prepare-test: python-api-test-db-up ## Подготовить тестовую БД до таймера webServer
-
-python-api-start-test: ## Запустить готовое окружение на тестовой БД, без uv sync
-	@cd "$(PYTHON_API_ROOT)" && .venv/bin/python scripts/test.py scripts/run.py
-
-python-api-run-test: python-api-prepare-test ## Сервер на тестовой БД; PORT и STATIC_DIR из окружения
-	@$(MAKE) --no-print-directory python-api-start-test
 
 python-api-migrate: ## Применить Alembic-миграции
 	$(PYTHON_API_UV) alembic upgrade head

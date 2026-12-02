@@ -9,7 +9,6 @@ class ErrorCode(StrEnum):
     NOT_FOUND = "not_found"
     VALIDATION_ERROR = "validation_error"
     METHOD_NOT_ALLOWED = "method_not_allowed"
-    CONFLICT = "conflict"
     INTERNAL_ERROR = "internal_error"
     UNAUTHORIZED = "unauthorized"
     DAILY_LIMIT_EXCEEDED = "daily_limit_exceeded"

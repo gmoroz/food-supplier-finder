@@ -18,7 +18,7 @@ Smoke проверяет `GET /health`, отдачу SPA и JSON-ответ 404 
 
 - `mk/deploy.mk` задаёт каталоги бэкенда и SPA, а корневой `Makefile` — имя проекта.
 - `make deploy-build` собирает образ по Dockerfile бэкенда и кладёт поверх собранный SPA.
-- `make deploy-smoke` зависит от `make python-api-test` и `make e2e-test-complete`.
+- `make deploy-smoke` зависит от `make python-api-test`.
 
 ## Правила
 
