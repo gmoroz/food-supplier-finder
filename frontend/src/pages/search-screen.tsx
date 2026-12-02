@@ -1,7 +1,6 @@
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 import { Input } from "../components/ui/input";
-import { Progress } from "../components/ui/progress";
 import { Switch } from "../components/ui/switch";
 import { Alert } from "../components/ui/alert";
 import { SupplierTable } from "../components/supplier-table";
@@ -16,7 +15,7 @@ import { z } from "zod";
 import { useSearch } from "./use-search";
 import { SearchHistory } from "./search-history";
 import { SearchFailureAlert } from "../components/search-failure-alert";
-import { formatRussianCount } from "../lib/supplier-format";
+import { SearchProgress } from "../components/search-progress";
 
 const examples = [
   ["говядина охлаждённая", "Екатеринбург"],
@@ -287,7 +286,6 @@ function isIncomplete(search: Search) {
 }
 
 function SearchResult({ search, state }: { search: Search; state: ReturnType<typeof useSearch> }) {
-  const progress = search.progress;
   return (
     <section className="min-w-0 space-y-4" aria-label="Результаты поиска">
       {isIncomplete(search) ? (
@@ -302,28 +300,7 @@ function SearchResult({ search, state }: { search: Search; state: ReturnType<typ
           <RetrySearch search={search} state={state} label="Повторить поиск" />
         </Alert>
       ) : null}
-      {search.status === "running" ? (
-        <div>
-          <p>
-            Обработано {progress.sites_processed} из{" "}
-            {formatRussianCount(progress.sites_total, "сайта", "сайтов", "сайтов")}
-          </p>
-          <Progress
-            aria-label="Прогресс поиска"
-            value={progress.sites_processed}
-            max={Math.max(progress.sites_total, 1)}
-          />
-        </div>
-      ) : null}
-      {search.finished_at ? (
-        <p>Дата результата: {new Date(search.finished_at).toLocaleString("ru-RU")}</p>
-      ) : null}
-      <p>
-        Найдено{" "}
-        {formatRussianCount(progress.suppliers_found, "поставщик", "поставщика", "поставщиков")} из{" "}
-        {formatRussianCount(progress.sites_total, "сайта", "сайтов", "сайтов")},{" "}
-        {progress.not_suppliers} отсеяно, {progress.failed_sites} не удалось обработать
-      </p>
+      <SearchProgress search={search} />
       {search.status === "done" && search.suppliers.length === 0 ? (
         <p>Поставщики не найдены. Измените формулировку или регион.</p>
       ) : null}
