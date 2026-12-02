@@ -3,12 +3,13 @@
 import json
 
 from app.const.extraction import FACT_FIELDS, UNCONFIRMABLE_VERDICTS
-from app.enums import CategoryMatch, RegionMatch, SupplierType
+from app.enums import CategoryMatch, DeliveryToRegion, SupplierType
 from app.schemas.collection import Fact, SiteContent, SupplierFacts
 from app.services.collection.errors import SiteFailedError, SourceRejectedError
 from app.services.collection.extraction.evidence import check_answer, fact_from_answer
 from app.services.collection.extraction.models import Answer, ExtractionReply
 from app.services.collection.extraction.prompt import EXTRACTION_RULES
+from app.services.collection.extraction.region import region_match
 from app.services.llm import LlmClient, LlmConfigError, LlmRequestError
 
 
@@ -40,7 +41,7 @@ class LlmFactExtractor:
             + "\n</fragments>"
         )
         accepted: dict[str, Answer[str]] = {}
-        pending = {"category_match", "region_match", "supplier_type", *FACT_FIELDS}
+        pending = {"category_match", "delivery_to_region", "supplier_type", *FACT_FIELDS}
         rejected_count = 0
         for _ in range(2):
             reply = await self._request(prompt)
@@ -75,12 +76,17 @@ class LlmFactExtractor:
             card[field] = (
                 fact_from_answer(card_answer, fragments) if card_answer and card_answer.value is not None else None
             )
-        region_answer = accepted.get("region_match")
+        delivery_answer = accepted.get("delivery_to_region")
         type_answer = accepted.get("supplier_type")
         return SupplierFacts(
             category_match=CategoryMatch(category_answer.value),
-            region_match=(
-                RegionMatch(region_answer.value) if region_answer and region_answer.value else RegionMatch.UNKNOWN
+            region_match=region_match(
+                card["city"].value if card["city"] else None,
+                card["address"].value if card["address"] else None,
+                region,
+                DeliveryToRegion(delivery_answer.value)
+                if delivery_answer and delivery_answer.value
+                else DeliveryToRegion.UNKNOWN,
             ),
             supplier_type=(
                 SupplierType(type_answer.value) if type_answer and type_answer.value else SupplierType.UNKNOWN

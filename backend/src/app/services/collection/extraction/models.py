@@ -2,7 +2,7 @@
 
 from pydantic import BaseModel, ConfigDict
 
-from app.enums import CategoryMatch, RegionMatch, SupplierType
+from app.enums import CategoryMatch, DeliveryToRegion, SupplierType
 
 
 class Answer[Value](BaseModel):
@@ -25,7 +25,7 @@ class ExtractionReply(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     category_match: Verdict[CategoryMatch]
-    region_match: Verdict[RegionMatch]
+    delivery_to_region: Verdict[DeliveryToRegion]
     supplier_type: Verdict[SupplierType]
     name: Answer[str]
     offering: Answer[str]

@@ -41,6 +41,12 @@ class CategoryMatch(StrEnum):
     NO = "no"
 
 
+class DeliveryToRegion(StrEnum):
+    YES = "yes"
+    NO = "no"
+    UNKNOWN = "unknown"
+
+
 class RegionMatch(StrEnum):
     IN_REGION = "in_region"
     DELIVERS = "delivers"

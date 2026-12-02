@@ -732,7 +732,7 @@
   },
   "kofesko.ru": {
     "category_match": "yes",
-    "region_match": "delivers",
+    "region_match": "in_region",
     "supplier_type": "manufacturer",
     "name": {
       "value": "КОФЕСКО",

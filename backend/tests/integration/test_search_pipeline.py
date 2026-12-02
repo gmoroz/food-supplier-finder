@@ -30,7 +30,7 @@ def llm_response(request: httpx.Request) -> httpx.Response:
     answer.update(
         {
             "category_match": {"value": "yes" if supplier else "no", "fragments": [1] if supplier else []},
-            "region_match": {"value": "unknown", "fragments": []},
+            "delivery_to_region": {"value": "unknown", "fragments": []},
             "supplier_type": {"value": "unknown", "fragments": []},
         }
     )

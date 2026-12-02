@@ -13,6 +13,7 @@ from app.services.collection.extraction import LlmFactExtractor
 from app.services.collection.extraction.evidence import check_answer, fact_from_answer
 from app.services.collection.extraction.models import Answer, ExtractionReply
 from app.services.collection.extraction.prompt import EXTRACTION_RULES
+from app.services.collection.extraction.region import supplier_region
 from app.services.llm import LlmClient, LlmConfigError, LlmRequestError
 
 
@@ -47,7 +48,7 @@ def answers() -> dict[str, object]:
     fields.update(
         {
             "category_match": {"value": "yes", "fragments": [1]},
-            "region_match": {"value": "in_region", "fragments": [1]},
+            "delivery_to_region": {"value": "yes", "fragments": [1]},
             "supplier_type": {"value": "manufacturer", "fragments": [1]},
         }
     )
@@ -135,7 +136,7 @@ async def test_extract_negative_classifications_without_fragments_accepted() -> 
     payload.update(
         {
             "category_match": {"value": "no", "fragments": []},
-            "region_match": {"value": "unknown", "fragments": []},
+            "delivery_to_region": {"value": "unknown", "fragments": []},
             "supplier_type": {"value": "unknown", "fragments": []},
         }
     )
@@ -168,7 +169,7 @@ async def test_extract_rejects_category_without_evidence() -> None:
 
 async def test_extract_rejected_classifications_become_unknown() -> None:
     payload = answers()
-    payload["region_match"] = {"value": "in_region", "fragments": []}
+    payload["delivery_to_region"] = {"value": "yes", "fragments": []}
     payload["supplier_type"] = {"value": "manufacturer", "fragments": [44]}
     async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request: response(payload))) as client:
         facts = await LlmFactExtractor(LlmClient(client, "https://llm.example/v1", SecretStr("key"), "model")).extract(
@@ -230,7 +231,7 @@ async def test_extract_invalid_json_is_site_failure() -> None:
             )
 
 
-@pytest.mark.parametrize("verdict", ["category_match", "region_match", "supplier_type"])
+@pytest.mark.parametrize("verdict", ["category_match", "delivery_to_region", "supplier_type"])
 def test_reply_verdict_null_rejected(verdict: str) -> None:
     payload = answers()
     payload[verdict] = {"value": None, "fragments": []}
@@ -283,3 +284,46 @@ async def test_extract_rejected_answer_corrected_on_retry() -> None:
     assert facts.min_order is not None
     assert facts.min_order.value == "50 кг"
     assert facts.rejected_answers == 1
+
+
+@pytest.mark.parametrize(
+    ("city", "address", "expected"),
+    [
+        ("Барнаул", None, "Алтайский край"),
+        (None, "Алтайский край, Барнаул", "Алтайский край"),
+        ("г. Подольск", None, "Московская область"),
+        (None, "Московская обл., г. Подольск", "Московская область"),
+        (None, "Респ. Татарстан, Казань", "Республика Татарстан"),
+        (None, "край Алтайский, Барнаул", "Алтайский край"),
+        ("Несуществующий город", None, None),
+        ("", None, None),
+        (None, "ул. Новосибирская, 1", None),
+    ],
+)
+def test_supplier_region_location_resolves_directory(
+    city: str | None, address: str | None, expected: str | None
+) -> None:
+    assert supplier_region(city, address) == expected
+
+
+@pytest.mark.parametrize(
+    ("city", "region", "delivery", "expected"),
+    [
+        ("Барнаул", "Новосибирск", "yes", RegionMatch.DELIVERS),
+        ("Барнаул", "Новосибирск", "no", RegionMatch.OTHER_REGION),
+        ("Новосибирск", "Новосибирск", "unknown", RegionMatch.IN_REGION),
+        ("Подольск", "Москва", "unknown", RegionMatch.IN_REGION),
+        (None, "Новосибирск", "unknown", RegionMatch.UNKNOWN),
+    ],
+)
+async def test_extract_region_from_location_and_delivery(
+    city: str | None, region: str, delivery: str, expected: RegionMatch
+) -> None:
+    payload = answers()
+    payload["delivery_to_region"] = {"value": delivery, "fragments": [1] if delivery != "unknown" else []}
+    payload["city"] = {"value": city, "fragments": [1] if city else []}
+    async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request: response(payload))) as client:
+        facts = await LlmFactExtractor(LlmClient(client, "https://llm.example/v1", SecretStr("key"), "model")).extract(
+            site(), "мясо", region
+        )
+    assert facts.region_match == expected

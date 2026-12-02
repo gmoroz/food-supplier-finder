@@ -90,7 +90,7 @@ async def test_prediction_from_product_extractor_keeps_confirmed_fragment_number
     site = make_site("Ферма поставляет мясо", "Цены по запросу")
     payload = {
         "category_match": {"value": "yes", "fragments": [1]},
-        "region_match": {"value": "unknown", "fragments": []},
+        "delivery_to_region": {"value": "unknown", "fragments": []},
         "supplier_type": {"value": "unknown", "fragments": []},
         **{field: {"value": None, "fragments": []} for field in FACT_FIELDS},
         "name": {"value": "Ферма", "fragments": [1]},
