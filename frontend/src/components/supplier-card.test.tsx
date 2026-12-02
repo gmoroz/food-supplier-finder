@@ -6,6 +6,90 @@ import { SupplierCard } from "./supplier-card";
 import { formatLegalName, formatPhone } from "../lib/supplier-format";
 
 describe("карточка поставщика", () => {
+  it("показывает действующие декларации со ссылками и сроками", () => {
+    const latest = [
+      {
+        number: "Декларация 1",
+        product: "Молоко",
+        valid_until: "2027-01-02",
+        url: "https://pub.fsa.gov.ru/1",
+      },
+      {
+        number: "Декларация 2",
+        product: "Сыр",
+        valid_until: null,
+        url: "https://pub.fsa.gov.ru/2",
+      },
+      {
+        number: "Декларация 3",
+        product: "Длинное описание продукта",
+        valid_until: "2028-12-31",
+        url: "https://pub.fsa.gov.ru/3",
+      },
+    ];
+    renderScreen(
+      <SupplierCard
+        supplier={{
+          ...supplier,
+          declarations: { status: "found", active_count: 3, checked_count: 5, latest },
+        }}
+      />,
+    );
+    expect(screen.getByText("Действующих: 3 из 5 проверенных")).toBeInTheDocument();
+    for (const declaration of latest) {
+      const link = screen.getByRole("link", { name: declaration.number });
+      expect(link).toHaveAttribute("href", declaration.url);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      expect(screen.getByTitle(declaration.product)).toHaveTextContent(declaration.product);
+    }
+    expect(screen.getByText("до 02.01.2027")).toBeInTheDocument();
+    expect(screen.getByText("до 31.12.2028")).toBeInTheDocument();
+    expect(screen.getByText("бессрочно")).toBeInTheDocument();
+  });
+  it("показывает отсутствие действующих деклараций", () => {
+    renderScreen(
+      <SupplierCard
+        supplier={{
+          ...supplier,
+          declarations: { status: "found", active_count: 0, checked_count: 4, latest: [] },
+        }}
+      />,
+    );
+    expect(screen.getByText("Действующих нет, проверено 4")).toBeInTheDocument();
+  });
+  it("показывает отсутствие деклараций в реестре", () => {
+    renderScreen(
+      <SupplierCard
+        supplier={{
+          ...supplier,
+          declarations: { status: "not_found", active_count: 0, checked_count: 0, latest: [] },
+        }}
+      />,
+    );
+    expect(
+      screen.getByText("В реестре Росаккредитации деклараций на этот ИНН не нашли"),
+    ).toBeInTheDocument();
+  });
+  it("предлагает ручную проверку при ошибке реестра", () => {
+    renderScreen(
+      <SupplierCard
+        supplier={{
+          ...supplier,
+          declarations: { status: "check_failed", active_count: 0, checked_count: 0, latest: [] },
+        }}
+      />,
+    );
+    expect(screen.getByText(/Реестр Росаккредитации не ответил/)).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: "проверьте вручную" });
+    expect(link).toHaveAttribute("href", "https://pub.fsa.gov.ru/rds/declaration");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+  it("не показывает блок при отсутствии проверки деклараций", () => {
+    renderScreen(<SupplierCard supplier={{ ...supplier, declarations: null }} />);
+    expect(screen.queryByRole("heading", { name: "Декларации ЕАЭС" })).not.toBeInTheDocument();
+  });
   it("показывает восемь значений отдельно от их источников", () => {
     const fields = [
       ["price", "Цена"],

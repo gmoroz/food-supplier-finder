@@ -3,10 +3,11 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import func, inspect, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database.models.searches import Search, SearchCard, SupplierPreference
+from app.database.models.searches import Search, SearchCard, SearchRequest, SupplierPreference
 
 
 class SearchRepository:
@@ -27,6 +28,33 @@ class SearchRepository:
             .order_by(Search.created_at.desc(), Search.id.desc())
         )
         return list((await self.session.scalars(statement)).all())
+
+    async def record_request(self, request: SearchRequest) -> None:
+        """Сохранить последнее обращение к запросу."""
+        statement = insert(SearchRequest).values(
+            {column.key: getattr(request, column.key) for column in inspect(SearchRequest).column_attrs}
+        )
+        statement = statement.on_conflict_do_update(
+            index_elements=[SearchRequest.key_hash, SearchRequest.normalized_category, SearchRequest.normalized_region],
+            set_={
+                "search_id": statement.excluded.search_id,
+                "category": statement.excluded.category,
+                "region": statement.excluded.region,
+                "requested_at": statement.excluded.requested_at,
+            },
+        )
+        await self.session.execute(statement)
+
+    async def history(self, key_hash: str, limit: int) -> list[tuple[SearchRequest, Search]]:
+        """Вернуть последние обращения ключа с актуальным состоянием поисков."""
+        statement = (
+            select(SearchRequest, Search)
+            .join(Search, Search.id == SearchRequest.search_id)
+            .where(SearchRequest.key_hash == key_hash)
+            .order_by(SearchRequest.requested_at.desc(), SearchRequest.search_id.desc())
+            .limit(limit)
+        )
+        return [(request, search) for request, search in (await self.session.execute(statement)).all()]
 
     async def count_since(self, since: datetime, until: datetime) -> int:
         """Посчитать поиски в полуоткрытом интервале since, until."""

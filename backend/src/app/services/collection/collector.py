@@ -13,7 +13,13 @@ from app.services.collection.errors import (
     SourceRejectedError,
     SourceUnavailableError,
 )
-from app.services.collection.protocols import CandidateSource, FactExtractor, LegalRegistry, SiteLoader
+from app.services.collection.protocols import (
+    CandidateSource,
+    DeclarationRegistry,
+    FactExtractor,
+    LegalRegistry,
+    SiteLoader,
+)
 from app.services.collection.scoring import score_supplier
 from app.services.collection.sources.selection import select_candidates
 
@@ -24,12 +30,18 @@ class CollectionPipeline:
     """Оркестрировать источники и обработку сайтов."""
 
     def __init__(
-        self, sources: list[CandidateSource], loader: SiteLoader, extractor: FactExtractor, registry: LegalRegistry
+        self,
+        sources: list[CandidateSource],
+        loader: SiteLoader,
+        extractor: FactExtractor,
+        registry: LegalRegistry,
+        declarations_registry: DeclarationRegistry,
     ) -> None:
         self.sources = sources
         self.loader = loader
         self.extractor = extractor
         self.registry = registry
+        self.declarations_registry = declarations_registry
 
     async def collect(self, category: str, region: str) -> AsyncIterator[CollectionEvent]:
         """Вернуть число кандидатов и события по мере обработки сайтов."""
@@ -93,6 +105,11 @@ class CollectionPipeline:
                     logger.info("Сайт %s не поставляет категорию «%s»", candidate.domain, category)
                     return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.NOT_SUPPLIER, card=None)
                 legal = await self.registry.check(site.inn) if site.inn else None
+                declarations = (
+                    await self.declarations_registry.check(site.inn, legal.legal_name)
+                    if site.inn and legal and legal.legal_name
+                    else None
+                )
                 card = SupplierCard(
                     **facts.model_dump(exclude={"name", "rejected_answers"}),
                     domain=site.domain,
@@ -102,6 +119,7 @@ class CollectionPipeline:
                     phones=site.phones,
                     emails=site.emails,
                     legal=legal,
+                    declarations=declarations,
                     score=score_supplier(site, facts, legal),
                 )
                 return SiteProcessed(domain=candidate.domain, outcome=SiteOutcome.SUPPLIER, card=card)

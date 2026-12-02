@@ -28,6 +28,7 @@ export class ApiError extends Error {
 export async function apiResult<T>(
   request: (signal: AbortSignal) => Promise<{ data?: T; error?: unknown; response: Response }>,
   signal?: AbortSignal,
+  timeoutMs = 10_000,
 ): Promise<T> {
   const controller = new AbortController();
   const cancel = () => {
@@ -39,7 +40,7 @@ export async function apiResult<T>(
     controller.abort(
       new DOMException("Сервер не ответил вовремя. Попробуй ещё раз.", "TimeoutError"),
     );
-  }, 10_000);
+  }, timeoutMs);
   try {
     const response = await request(controller.signal);
     if (!response.response.ok) {

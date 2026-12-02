@@ -45,6 +45,20 @@ class Search(Base):
     failed_sites: Mapped[int] = mapped_column(Integer, default=0)
 
 
+class SearchRequest(Base):
+    """Последнее обращение ключа к нормализованному запросу."""
+
+    __tablename__ = "search_requests"
+
+    key_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    normalized_category: Mapped[str] = mapped_column(Text, primary_key=True)
+    normalized_region: Mapped[str] = mapped_column(Text, primary_key=True)
+    search_id: Mapped[UUID] = mapped_column(ForeignKey("searches.id", ondelete="CASCADE"))
+    category: Mapped[str] = mapped_column(String(120))
+    region: Mapped[str] = mapped_column(String(80))
+    requested_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class SearchCard(Base):
     """Карточка поставщика в результате поиска."""
 

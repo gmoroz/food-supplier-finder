@@ -2,14 +2,24 @@ import asyncio
 
 import pytest
 
-from app.enums import CandidateOrigin, CategoryMatch, LegalStatus, RegionMatch, SiteOutcome, SupplierType
+from app.enums import (
+    CandidateOrigin,
+    CategoryMatch,
+    DeclarationStatus,
+    LegalStatus,
+    RegionMatch,
+    SiteOutcome,
+    SupplierType,
+)
 from app.schemas.collection import (
     Candidate,
     CandidatesFound,
+    Declarations,
     Fact,
     LegalEntity,
     SiteContent,
     SiteProcessed,
+    SupplierCard,
     SupplierFacts,
 )
 from app.services.collection.collector import CollectionPipeline
@@ -63,6 +73,11 @@ class Registry:
         raise AssertionError("Запрос реестра без ИНН")
 
 
+class NoDeclarations:
+    async def check(self, inn: str, legal_name: str) -> Declarations:
+        raise AssertionError("Запрос деклараций без названия юрлица")
+
+
 class RejectedSource:
     origin = CandidateOrigin.YANDEX
 
@@ -78,26 +93,30 @@ class EmptySource:
 
 
 async def test_collect_one_rejected_source_uses_other() -> None:
-    pipeline = CollectionPipeline([RejectedSource(), Source()], Loader(), Extractor(), Registry())
+    pipeline = CollectionPipeline([RejectedSource(), Source()], Loader(), Extractor(), Registry(), NoDeclarations())
     events = [event async for event in pipeline.collect("мясо", "Москва")]
     assert events[0] == CandidatesFound(total=1, unavailable_sources=[CandidateOrigin.YANDEX])
     assert len(events) == 2
 
 
 async def test_collect_all_rejected_sources_raises() -> None:
-    pipeline = CollectionPipeline([RejectedSource(), RejectedSource()], Loader(), Extractor(), Registry())
+    pipeline = CollectionPipeline(
+        [RejectedSource(), RejectedSource()], Loader(), Extractor(), Registry(), NoDeclarations()
+    )
     with pytest.raises(SourceRejectedError):
         _ = [event async for event in pipeline.collect("мясо", "Москва")]
 
 
 async def test_collect_empty_source_raises_no_candidates() -> None:
-    pipeline = CollectionPipeline([RejectedSource(), EmptySource()], Loader(), Extractor(), Registry())
+    pipeline = CollectionPipeline(
+        [RejectedSource(), EmptySource()], Loader(), Extractor(), Registry(), NoDeclarations()
+    )
     with pytest.raises(NoCandidatesError):
         _ = [event async for event in pipeline.collect("мясо", "Москва")]
 
 
 async def test_collect_supplier_emits_count_and_card() -> None:
-    pipeline = CollectionPipeline([Source()], Loader(), Extractor(), Registry())
+    pipeline = CollectionPipeline([Source()], Loader(), Extractor(), Registry(), NoDeclarations())
     events = [event async for event in pipeline.collect("мясо", "Москва")]
     assert events[0] == CandidatesFound(total=1)
     assert isinstance(events[1], SiteProcessed)
@@ -190,7 +209,7 @@ async def test_collect_name_and_inn_choose_values(name: str | None, title: str, 
     fact = Fact(value=name, evidence_text="текст", source_url="https://site0.example") if name else None
     registry = RecordingRegistry()
     pipeline = CollectionPipeline(
-        [ManySources(1)], SiteLoaderFake(inn=inn, title=title), FactsFake(name=fact), registry
+        [ManySources(1)], SiteLoaderFake(inn=inn, title=title), FactsFake(name=fact), registry, NoDeclarations()
     )
     events = [event async for event in pipeline.collect("мясо", "Москва")]
     event = events[1]
@@ -204,7 +223,11 @@ async def test_collect_name_and_inn_choose_values(name: str | None, title: str, 
 async def test_collect_not_supplier_does_not_query_registry() -> None:
     registry = RecordingRegistry()
     pipeline = CollectionPipeline(
-        [ManySources(1)], SiteLoaderFake(inn="1234567890"), FactsFake(match=CategoryMatch.NO), registry
+        [ManySources(1)],
+        SiteLoaderFake(inn="1234567890"),
+        FactsFake(match=CategoryMatch.NO),
+        registry,
+        NoDeclarations(),
     )
     events = [event async for event in pipeline.collect("мясо", "Москва")]
     assert events[1] == SiteProcessed(domain="site0.example", outcome=SiteOutcome.NOT_SUPPLIER, card=None)
@@ -213,7 +236,9 @@ async def test_collect_not_supplier_does_not_query_registry() -> None:
 
 @pytest.mark.parametrize("failure", ["expected", "unexpected"])
 async def test_collect_site_failure_emits_failed(failure: str, caplog: pytest.LogCaptureFixture) -> None:
-    pipeline = CollectionPipeline([ManySources(1)], SiteLoaderFake(failure=failure), FactsFake(), Registry())
+    pipeline = CollectionPipeline(
+        [ManySources(1)], SiteLoaderFake(failure=failure), FactsFake(), Registry(), NoDeclarations()
+    )
     events = [event async for event in pipeline.collect("мясо", "Москва")]
     assert events[1] == SiteProcessed(domain="site0.example", outcome=SiteOutcome.FAILED, card=None)
     assert "site0.example" in caplog.text
@@ -227,13 +252,13 @@ class RejectingExtractor:
 
 async def test_collect_rejected_answers_are_logged(caplog: pytest.LogCaptureFixture) -> None:
     caplog.set_level("INFO", logger="app.services.collection.collector")
-    pipeline = CollectionPipeline([Source()], Loader(), RejectingExtractor(), Registry())
+    pipeline = CollectionPipeline([Source()], Loader(), RejectingExtractor(), Registry(), NoDeclarations())
     [event async for event in pipeline.collect("мясо", "Москва")]
     assert any("example.com" in record.message and "2" in record.message for record in caplog.records)
 
 
 async def test_collect_extraction_failure_emits_failed() -> None:
-    pipeline = CollectionPipeline([ManySources(1)], Loader(), FactsFake(failure="failed"), Registry())
+    pipeline = CollectionPipeline([ManySources(1)], Loader(), FactsFake(failure="failed"), Registry(), NoDeclarations())
     events = [event async for event in pipeline.collect("мясо", "Москва")]
     assert events[1] == SiteProcessed(domain="site0.example", outcome=SiteOutcome.FAILED, card=None)
 
@@ -250,7 +275,7 @@ class DelayedLoader:
 
 async def test_collect_fast_site_emitted_before_slow_site() -> None:
     loader = DelayedLoader()
-    pipeline = CollectionPipeline([ManySources(2)], loader, FactsFake(), Registry())
+    pipeline = CollectionPipeline([ManySources(2)], loader, FactsFake(), Registry(), NoDeclarations())
     async with asyncio.timeout(5):
         events = pipeline.collect("мясо", "Москва")
         assert await anext(events) == CandidatesFound(total=2)
@@ -264,7 +289,7 @@ async def test_collect_fast_site_emitted_before_slow_site() -> None:
 
 async def test_collect_slow_site_times_out(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("app.services.collection.collector.SITE_TIMEOUT_SECONDS", 0.01)
-    pipeline = CollectionPipeline([ManySources(2)], DelayedLoader(), FactsFake(), Registry())
+    pipeline = CollectionPipeline([ManySources(2)], DelayedLoader(), FactsFake(), Registry(), NoDeclarations())
     events = [event async for event in pipeline.collect("мясо", "Москва")]
     assert SiteProcessed(domain="site0.example", outcome=SiteOutcome.FAILED, card=None) in events
     assert any(
@@ -282,7 +307,35 @@ async def test_collect_rejected_llm_stops_queued_sites(monkeypatch: pytest.Monke
             calls.append(site.domain)
             raise SourceRejectedError("ключ")
 
-    pipeline = CollectionPipeline([ManySources(3)], Loader(), RejectedExtractor(), Registry())
+    pipeline = CollectionPipeline([ManySources(3)], Loader(), RejectedExtractor(), Registry(), NoDeclarations())
     with pytest.raises(SourceRejectedError):
         _ = [event async for event in pipeline.collect("мясо", "Москва")]
     assert calls == ["site0.example"]
+
+
+@pytest.mark.parametrize(
+    ("inn", "expected"),
+    [
+        (None, None),
+        ("1234567890", Declarations(status=DeclarationStatus.FOUND, active_count=1, checked_count=1, latest=[])),
+    ],
+)
+async def test_collect_declarations_follow_legal_entity(inn: str | None, expected: Declarations | None) -> None:
+    class NamedRegistry:
+        async def check(self, inn: str) -> LegalEntity:
+            return LegalEntity(inn=inn, status=LegalStatus.ACTIVE, legal_name="ООО «ТЕСТ»", registered_on=None)
+
+    class DeclarationsFake:
+        async def check(self, inn: str, legal_name: str) -> Declarations:
+            assert inn == "1234567890"
+            assert legal_name == "ООО «ТЕСТ»"
+            return Declarations(status=DeclarationStatus.FOUND, active_count=1, checked_count=1, latest=[])
+
+    pipeline = CollectionPipeline([Source()], SiteLoaderFake(inn=inn), Extractor(), NamedRegistry(), DeclarationsFake())
+    events = [event async for event in pipeline.collect("мясо", "Москва")]
+    event = events[1]
+    assert isinstance(event, SiteProcessed)
+    assert event.card is not None
+    assert event.card.declarations == expected
+    saved = event.card.model_dump(exclude={"declarations"})
+    assert SupplierCard.model_validate(saved).declarations is None

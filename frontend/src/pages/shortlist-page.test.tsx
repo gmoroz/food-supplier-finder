@@ -4,7 +4,11 @@ import { App } from "../app";
 import { renderScreen } from "../test/render-screen";
 import { supplier } from "../test/supplier-fixture";
 
+const download = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+vi.mock("write-excel-file/browser", () => ({ default: () => ({ toFile: download }) }));
+
 afterEach(() => {
+  download.mockClear();
   localStorage.clear();
   vi.unstubAllGlobals();
 });
@@ -25,6 +29,12 @@ it("открывает шорт-лист и снимает отметку", asyn
   );
   renderScreen(<App />, "/shortlist");
   expect(await screen.findByRole("heading", { name: "Поставщик" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Скачать Excel" }));
+  await waitFor(() => {
+    expect(download).toHaveBeenCalledWith(
+      expect.stringMatching(/^shortlist-\d{4}-\d{2}-\d{2}\.xlsx$/),
+    );
+  });
   expect(screen.getByRole("link", { name: "Сайт" })).toHaveAttribute("href", supplier.site_url);
   fireEvent.click(screen.getByRole("radio", { name: "Таблица" }));
   expect(screen.getByRole("table")).toBeInTheDocument();
@@ -47,6 +57,7 @@ it("пустой шорт-лист ведёт на поиск", async () => {
   renderScreen(<App />, "/shortlist");
   expect(await screen.findByText(/шорт-лист пуст/i)).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "поиске" })).toHaveAttribute("href", "/");
+  expect(screen.getByRole("button", { name: "Скачать Excel" })).toBeDisabled();
 });
 
 it("401 при загрузке открывает вход", async () => {
@@ -66,7 +77,7 @@ it("показывает действующие веса из ответа", asy
       Promise.resolve(
         new Response(
           JSON.stringify(
-            request.url.endsWith("/regions")
+            request.url.endsWith("/regions") || request.url.endsWith("/searches")
               ? []
               : {
                   weights: {

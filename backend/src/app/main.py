@@ -31,9 +31,11 @@ from app.services.collection.collector import CollectionPipeline
 from app.services.collection.extraction import LlmFactExtractor
 from app.services.collection.pages.loader import HttpSiteLoader
 from app.services.collection.registry import EgrulRegistry
+from app.services.collection.registry.declarations import DeclarationsRegistry
 from app.services.collection.sources.productcenter import ProductCenterSource
 from app.services.collection.sources.yandex import YandexSource
 from app.services.exceptions import ServiceError
+from app.services.llm import LlmClient
 from app.services.searches.collection import stop_collections
 
 
@@ -116,14 +118,17 @@ def create_app() -> FastAPI:
         if static_dir is not None and not await run_in_threadpool((static_dir / "index.html").is_file):
             raise RuntimeError(f"STATIC_DIR '{static_dir}' не содержит index.html")
         async with httpx.AsyncClient() as client:
+            llm = LlmClient(client, settings.llm_base_url, settings.llm_api_key, settings.llm_model)
+            _application.state.inquiry_llm = llm
             _application.state.supplier_collector = CollectionPipeline(
                 [
                     YandexSource(client, settings.yandex_search_api_key.get_secret_value()),
                     ProductCenterSource(client),
                 ],
                 HttpSiteLoader(client),
-                LlmFactExtractor(client, settings.llm_base_url, settings.llm_api_key, settings.llm_model),
+                LlmFactExtractor(llm),
                 EgrulRegistry(client),
+                DeclarationsRegistry(client),
             )
             try:
                 yield

@@ -318,6 +318,85 @@
             "description": "Internal Server Error"
           }
         }
+      },
+      "get": {
+        "summary": "Read Search History",
+        "description": "Вернуть историю поисков ключа.",
+        "operationId": "read_search_history_api_v1_searches_get",
+        "parameters": [
+          {
+            "name": "x-access-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Access-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SearchHistoryEntry"
+                  },
+                  "title": "Response Read Search History Api V1 Searches Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
       }
     },
     "/api/v1/searches/{search_id}": {
@@ -733,6 +812,112 @@
         }
       }
     },
+    "/api/v1/suppliers/{domain}/inquiry": {
+      "post": {
+        "summary": "Create Inquiry",
+        "description": "Создать черновик письма поставщику по домену и параметрам закупки.",
+        "operationId": "create_inquiry_api_v1_suppliers__domain__inquiry_post",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Domain"
+            }
+          },
+          {
+            "name": "x-access-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Access-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InquiryCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InquiryRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRead"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -776,6 +961,81 @@
         ],
         "title": "CategoryMatch"
       },
+      "Declaration": {
+        "properties": {
+          "number": {
+            "type": "string",
+            "title": "Number"
+          },
+          "product": {
+            "type": "string",
+            "title": "Product"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "product",
+          "valid_until",
+          "url"
+        ],
+        "title": "Declaration"
+      },
+      "DeclarationStatus": {
+        "type": "string",
+        "enum": [
+          "found",
+          "not_found",
+          "check_failed"
+        ],
+        "title": "DeclarationStatus"
+      },
+      "Declarations": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/DeclarationStatus"
+          },
+          "active_count": {
+            "type": "integer",
+            "title": "Active Count"
+          },
+          "checked_count": {
+            "type": "integer",
+            "title": "Checked Count"
+          },
+          "latest": {
+            "items": {
+              "$ref": "#/components/schemas/Declaration"
+            },
+            "type": "array",
+            "title": "Latest"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "active_count",
+          "checked_count",
+          "latest"
+        ],
+        "title": "Declarations"
+      },
       "ErrorCode": {
         "type": "string",
         "enum": [
@@ -787,7 +1047,8 @@
           "unauthorized",
           "daily_limit_exceeded",
           "retry_too_early",
-          "refresh_too_early"
+          "refresh_too_early",
+          "llm_unavailable"
         ],
         "title": "ErrorCode",
         "description": "Машинный код ошибки API."
@@ -842,6 +1103,74 @@
           "internal_error"
         ],
         "title": "FailureReason"
+      },
+      "InquiryCreate": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "volume": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Volume"
+          }
+        },
+        "type": "object",
+        "title": "InquiryCreate",
+        "description": "Параметры запроса коммерческого предложения."
+      },
+      "InquiryRead": {
+        "properties": {
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Body"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "subject",
+          "body"
+        ],
+        "title": "InquiryRead",
+        "description": "Тема и текст черновика."
       },
       "LegalEntity": {
         "properties": {
@@ -1060,6 +1389,46 @@
         ],
         "title": "SearchFailure",
         "description": "Причина отказа и доступность повтора."
+      },
+      "SearchHistoryEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SearchStatus"
+          },
+          "suppliers_found": {
+            "type": "integer",
+            "title": "Suppliers Found"
+          },
+          "requested_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Requested At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "region",
+          "status",
+          "suppliers_found",
+          "requested_at"
+        ],
+        "title": "SearchHistoryEntry",
+        "description": "Последний запрос и актуальное состояние поиска."
       },
       "SearchProgress": {
         "properties": {
@@ -1326,6 +1695,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/LegalEntity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "declarations": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Declarations"
               },
               {
                 "type": "null"

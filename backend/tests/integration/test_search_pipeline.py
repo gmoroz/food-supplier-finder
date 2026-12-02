@@ -2,6 +2,8 @@ import asyncio
 import base64
 import json
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 import httpx
 import pytest
@@ -35,6 +37,16 @@ def llm_response(request: httpx.Request) -> httpx.Response:
     if supplier:
         answer["offering"] = {"value": "мясо оптом", "fragments": [1]}
     return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(answer)}}]})
+
+
+def fsa_response(request: httpx.Request) -> httpx.Response:
+    if request.url.path == "/login":
+        expiry = (datetime.now(UTC) + timedelta(hours=8)).timestamp()
+        payload = base64.urlsafe_b64encode(json.dumps({"exp": expiry}).encode()).decode().rstrip("=")
+        return httpx.Response(200, headers={"authorization": f"Bearer header.{payload}.signature"})
+    fixture = json.loads((Path(__file__).parents[1] / "fixtures/fsa-declarations-sample.json").read_text())
+    fixture["items"][1]["applicantInn"] = "7707083893"
+    return httpx.Response(200, json=fixture)
 
 
 @pytest_asyncio.fixture
@@ -74,8 +86,8 @@ async def pipeline_client(
             )
         if host == "shop.example":
             return httpx.Response(200, text="<p>Розничный магазин.</p>", headers={"content-type": "text/html"})
-        if host == "llm.example":
-            return llm_response(request)
+        if host in {"llm.example", "pub.fsa.gov.ru"}:
+            return {"llm.example": llm_response, "pub.fsa.gov.ru": fsa_response}[host](request)
         if host == "egrul.nalog.ru":
             if request.method == "POST":
                 return httpx.Response(200, json={"t": "token"})
@@ -123,6 +135,9 @@ async def test_search_pipeline_returns_partial_results(pipeline_client: tuple[As
     assert search["suppliers"][0]["offering"]["value"] == "мясо оптом"
     assert search["suppliers"][0]["score"]["total"] > 0
     assert search["suppliers"][0]["legal"]["inn"] == "7707083893"
+    assert search["suppliers"][0]["declarations"]["status"] == "found"
+    assert search["suppliers"][0]["declarations"]["checked_count"] == 1
+    assert search["suppliers"][0]["declarations"]["active_count"] == 1
     assert any("productcenter.ru" in url for url in calls)
     assert any("searchapi.api.cloud.yandex.net" in url for url in calls)
 

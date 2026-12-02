@@ -15,6 +15,7 @@ class ErrorCode(StrEnum):
     DAILY_LIMIT_EXCEEDED = "daily_limit_exceeded"
     RETRY_TOO_EARLY = "retry_too_early"
     REFRESH_TOO_EARLY = "refresh_too_early"
+    LLM_UNAVAILABLE = "llm_unavailable"
 
 
 class SearchStatus(StrEnum):
@@ -58,6 +59,12 @@ class SupplierType(StrEnum):
 class LegalStatus(StrEnum):
     ACTIVE = "active"
     INACTIVE = "inactive"
+    CHECK_FAILED = "check_failed"
+
+
+class DeclarationStatus(StrEnum):
+    FOUND = "found"
+    NOT_FOUND = "not_found"
     CHECK_FAILED = "check_failed"
 
 

@@ -64,6 +64,17 @@ class SupplierRead(SupplierCard):
     note: str | None
 
 
+class SearchHistoryEntry(BaseModel):
+    """Последний запрос и актуальное состояние поиска."""
+
+    id: UUID
+    category: str
+    region: str
+    status: SearchStatus
+    suppliers_found: int
+    requested_at: datetime
+
+
 class SearchRead(BaseModel):
     """Состояние и результат поиска."""
 

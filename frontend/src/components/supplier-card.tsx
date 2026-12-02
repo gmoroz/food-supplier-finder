@@ -1,7 +1,14 @@
 import { useState } from "react";
 import type { Fact, Supplier } from "../services/search";
-import { formatLegalName, formatPhone } from "../lib/supplier-format";
+import {
+  formatDeclarationsCount,
+  formatDeclarationValidity,
+  formatLegalName,
+  formatPhone,
+  legalStatuses,
+} from "../lib/supplier-format";
 import { ShortlistToggle, SupplierNote } from "./supplier-actions";
+import { InquiryDialog } from "./inquiry-dialog";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import {
@@ -124,12 +131,7 @@ function LegalDetails({ supplier }: { supplier: Supplier }) {
     <p>
       {legal ? (
         <>
-          ИНН {legal.inn} ·{" "}
-          {legal.status === "check_failed"
-            ? "не удалось проверить"
-            : legal.status === "active"
-              ? "действует"
-              : "не действует"}
+          ИНН {legal.inn} · {legalStatuses[legal.status]}
           {legal.legal_name ? (
             <span title={legal.legal_name}> · {formatLegalName(legal.legal_name)}</span>
           ) : null}
@@ -142,8 +144,68 @@ function LegalDetails({ supplier }: { supplier: Supplier }) {
   );
 }
 
+function SupplierDeclarations({
+  declarations,
+}: {
+  declarations: NonNullable<Supplier["declarations"]>;
+}) {
+  return (
+    <section
+      aria-label="Декларации ЕАЭС"
+      className="grid min-w-0 gap-2 border-t border-border pt-4"
+    >
+      <h4 className="font-semibold">Декларации ЕАЭС</h4>
+      {declarations.status === "not_found" ? (
+        <p>В реестре Росаккредитации деклараций на этот ИНН не нашли</p>
+      ) : declarations.status === "check_failed" ? (
+        <p>
+          Реестр Росаккредитации не ответил,{" "}
+          <a
+            className="text-primary underline underline-offset-2"
+            href="https://pub.fsa.gov.ru/rds/declaration"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            проверьте вручную
+          </a>
+        </p>
+      ) : (
+        <>
+          <p>{formatDeclarationsCount(declarations)}</p>
+          <ul className="grid min-w-0 gap-2">
+            {declarations.latest.slice(0, 3).map((declaration) => (
+              <li key={declaration.url} className="min-w-0">
+                <a
+                  className="wrap-anywhere text-primary underline underline-offset-2"
+                  href={declaration.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {declaration.number}
+                </a>
+                <p className="line-clamp-2 wrap-anywhere" title={declaration.product}>
+                  {declaration.product}
+                </p>
+                <p>{formatDeclarationValidity(declaration.valid_until)}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}
+
 /** Показывает сведения поставщика и ссылки на подтверждения. */
-export function SupplierCard({ supplier }: { supplier: Supplier }) {
+export function SupplierCard({
+  supplier,
+  category,
+  region,
+}: {
+  supplier: Supplier;
+  category?: string;
+  region?: string;
+}) {
   const terms: [string, Fact | null][] = [
     ["Цена", supplier.price],
     ["Минимальный заказ", supplier.min_order],
@@ -195,10 +257,12 @@ export function SupplierCard({ supplier }: { supplier: Supplier }) {
         </section>
       ))}
       <SupplierContacts supplier={supplier} />
+      <InquiryDialog supplier={supplier} category={category} region={region} />
       <section aria-label="Юрлицо" className="grid gap-2 border-t border-border pt-4">
         <h4 className="font-semibold">Юрлицо</h4>
         <LegalDetails supplier={supplier} />
       </section>
+      {supplier.declarations ? <SupplierDeclarations declarations={supplier.declarations} /> : null}
       <div className="grid gap-2 border-t border-border pt-4">
         <SupplierNote supplier={supplier} compact />
       </div>

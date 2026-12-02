@@ -4,13 +4,15 @@ import { ShortlistToggle, SupplierNote } from "./supplier-actions";
 import { FactValue, SupplierRegionLabel, SupplierTypeLabel } from "./supplier-display";
 import { Table } from "./ui/table";
 
+// Одна запись задаёт и заголовок, и ячейку: колонки условий не разъедутся.
+const factColumns = [
+  ["Минимальный заказ", "min_order"],
+  ["Цена", "price"],
+  ["Доставка", "delivery"],
+  ["Документы", "documents"],
+] as const;
+
 function SupplierRow({ supplier, notes }: { supplier: Supplier; notes: boolean }) {
-  const facts = [
-    ["Минимальный заказ", supplier.min_order],
-    ["Цена", supplier.price],
-    ["Доставка", supplier.delivery],
-    ["Документы", supplier.documents],
-  ] as const;
   return (
     <tr>
       <td className="p-2">
@@ -30,9 +32,9 @@ function SupplierRow({ supplier, notes }: { supplier: Supplier; notes: boolean }
       <td className="p-2">
         <SupplierRegionLabel regionMatch={supplier.region_match} />
       </td>
-      {facts.map(([key, fact]) => (
-        <td className="p-2" key={key}>
-          <FactValue fact={fact} label={key} supplierName={supplier.name} />
+      {factColumns.map(([label, field]) => (
+        <td className="p-2" key={field}>
+          <FactValue fact={supplier[field]} label={label} supplierName={supplier.name} />
         </td>
       ))}
       <td className="p-2">
@@ -88,10 +90,7 @@ export function SupplierTable({
                 "Рейтинг",
                 "Тип",
                 "Регион",
-                "Минимальный заказ",
-                "Цена",
-                "Доставка",
-                "Документы",
+                ...factColumns.map(([label]) => label),
                 "Телефон",
                 "Почта",
                 "Шорт-лист",

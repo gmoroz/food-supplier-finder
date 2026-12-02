@@ -9,7 +9,7 @@ interface LoadAwareTimeoutRuntime {
 
 const timeoutRuntime = Reflect.get(
   globalThis,
-  Symbol.for("scaffold-cubes.load-aware-timeouts"),
+  Symbol.for("food-supplier-finder.load-aware-timeouts"),
 ) as unknown;
 if (!isLoadAwareTimeoutRuntime(timeoutRuntime)) {
   throw new Error("Тесты требуют preload таймаутов. Проверь execArgv в vitest.config.ts.");

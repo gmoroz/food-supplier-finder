@@ -7,6 +7,7 @@ from app.enums import CandidateOrigin
 from app.schemas.collection import (
     Candidate,
     CollectionEvent,
+    Declarations,
     LegalEntity,
     SiteContent,
     SupplierFacts,
@@ -36,6 +37,12 @@ class FactExtractor(Protocol):
 class LegalRegistry(Protocol):
     async def check(self, inn: str) -> LegalEntity:
         """Проверить юридическое лицо по ИНН."""
+        ...
+
+
+class DeclarationRegistry(Protocol):
+    async def check(self, inn: str, legal_name: str) -> Declarations:
+        """Проверить декларации организации по ИНН и названию."""
         ...
 
 

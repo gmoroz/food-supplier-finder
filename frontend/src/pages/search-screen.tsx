@@ -14,6 +14,7 @@ import { searchSchema } from "../lib/schemas";
 import type { Search } from "../services/search";
 import { z } from "zod";
 import { useSearch } from "./use-search";
+import { SearchHistory } from "./search-history";
 
 const examples = [
   ["говядина охлаждённая", "Екатеринбург"],
@@ -238,7 +239,12 @@ function SupplierList({ search }: { search: Search }) {
       ) : (
         <div className="grid gap-4">
           {visible.map((supplier) => (
-            <SupplierCard key={supplier.domain} supplier={supplier} />
+            <SupplierCard
+              key={supplier.domain}
+              supplier={supplier}
+              category={search.category}
+              region={search.region}
+            />
           ))}
         </div>
       )}
@@ -401,6 +407,7 @@ export function SearchScreen({ accessKey }: { accessKey: string }) {
           <p className="mt-2">Категория и регион помогут найти подходящие компании.</p>
         </div>
         <SearchForm state={state} />
+        <SearchHistory accessKey={accessKey} />
         <SearchOutput state={state} authorized={Boolean(accessKey)} />
       </main>
     </>

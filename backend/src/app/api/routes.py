@@ -4,10 +4,12 @@ from uuid import UUID
 
 from fastapi import APIRouter, BackgroundTasks, Response
 
-from app.api.dependencies import AccessKeyDep, CollectorDep, SearchServiceDep, access_key_dependency
+from app.api.dependencies import AccessKeyDep, CollectorDep, InquiryServiceDep, SearchServiceDep, access_key_dependency
 from app.const.scoring import SCORE_WEIGHTS
+from app.schemas.common import ErrorRead
+from app.schemas.inquiry import InquiryCreate, InquiryRead
 from app.schemas.regions import RegionOption, region_options
-from app.schemas.searches import NoteWrite, ScoringRead, SearchCreate, SearchRead, SupplierRead
+from app.schemas.searches import NoteWrite, ScoringRead, SearchCreate, SearchHistoryEntry, SearchRead, SupplierRead
 from app.services.searches.collection import start_collection
 
 router = APIRouter(dependencies=[access_key_dependency])
@@ -46,6 +48,12 @@ async def create_search(
     return search
 
 
+@router.get("/searches")
+async def read_search_history(key: AccessKeyDep, service: SearchServiceDep) -> list[SearchHistoryEntry]:
+    """Вернуть историю поисков ключа."""
+    return await service.history(key)
+
+
 @router.get("/searches/{search_id}")
 async def read_search(search_id: UUID, key: AccessKeyDep, service: SearchServiceDep) -> SearchRead:
     """Вернуть состояние поиска по search_id и ключу."""
@@ -77,3 +85,9 @@ async def write_note(domain: str, payload: NoteWrite, key: AccessKeyDep, service
     """Сохранить заметку payload для domain и ключа."""
     await service.update_preference(key, domain, note=payload.text)
     return Response(status_code=204)
+
+
+@router.post("/suppliers/{domain}/inquiry", responses={503: {"model": ErrorRead}})
+async def create_inquiry(domain: str, payload: InquiryCreate, service: InquiryServiceDep) -> InquiryRead:
+    """Создать черновик письма поставщику по домену и параметрам закупки."""
+    return await service.create(domain, payload)

@@ -13,6 +13,7 @@ from app.const.extraction import FACT_FIELDS
 from app.schemas.collection import SiteContent, SupplierFacts
 from app.services.collection.errors import SiteFailedError
 from app.services.collection.extraction import LlmFactExtractor
+from app.services.llm import LlmClient
 from eval.labels import Labels, SiteLabel
 from eval.metrics import Report, score
 
@@ -64,7 +65,8 @@ async def extract_site(site: SiteContent, category: str, region: str, output: Pa
 
     try:
         async with httpx.AsyncClient(event_hooks={"response": [record]}) as client:
-            extractor = LlmFactExtractor(client, settings.llm_base_url, settings.llm_api_key, settings.llm_model)
+            llm = LlmClient(client, settings.llm_base_url, settings.llm_api_key, settings.llm_model)
+            extractor = LlmFactExtractor(llm)
             return prediction(site, await extractor.extract(site, category, region))
     finally:
         output.write_text(json.dumps(responses, ensure_ascii=False, indent=2) + "\n")

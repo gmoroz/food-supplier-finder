@@ -12,6 +12,7 @@ from app.const.extraction import FACT_FIELDS
 from app.enums import CategoryMatch, RegionMatch, SupplierType
 from app.schemas.collection import Fact, Fragment, SiteContent, SupplierFacts
 from app.services.collection.extraction import LlmFactExtractor
+from app.services.llm import LlmClient
 
 PAGE = "https://example.ru"
 
@@ -99,7 +100,7 @@ async def test_prediction_from_product_extractor_keeps_confirmed_fragment_number
         return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(payload)}}]})
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
-        extractor = LlmFactExtractor(client, "https://llm.example/v1", SecretStr("key"), "model")
+        extractor = LlmFactExtractor(LlmClient(client, "https://llm.example/v1", SecretStr("key"), "model"))
         predicted = prediction(site, await extractor.extract(site, "мясо", "Москва"))
 
     assert predicted.model_dump()["name"] == {"value": "Ферма", "fragments": [1]}

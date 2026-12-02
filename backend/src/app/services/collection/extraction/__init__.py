@@ -1,90 +1,30 @@
 """Извлечение и проверка фактов по страницам сайта."""
 
-import asyncio
 import json
 
-import httpx
-from pydantic import BaseModel, SecretStr, ValidationError
-
-from app.const.extraction import (
-    FACT_FIELDS,
-    LLM_ATTEMPTS,
-    LLM_RETRY_DELAY_SECONDS,
-    LLM_TIMEOUT_SECONDS,
-    UNCONFIRMABLE_VERDICTS,
-)
+from app.const.extraction import FACT_FIELDS, UNCONFIRMABLE_VERDICTS
 from app.enums import CategoryMatch, RegionMatch, SupplierType
 from app.schemas.collection import Fact, SiteContent, SupplierFacts
 from app.services.collection.errors import SiteFailedError, SourceRejectedError
 from app.services.collection.extraction.evidence import check_answer, fact_from_answer
 from app.services.collection.extraction.models import Answer, ExtractionReply
 from app.services.collection.extraction.prompt import EXTRACTION_RULES
-
-
-class Message(BaseModel):
-    content: str
-
-
-class Choice(BaseModel):
-    message: Message
-
-
-class Completion(BaseModel):
-    choices: list[Choice]
+from app.services.llm import LlmClient, LlmConfigError, LlmRequestError
 
 
 class LlmFactExtractor:
-    """Клиент извлечения фактов через OpenAI-совместимый HTTP API."""
+    """Извлечение фактов с помощью клиента LLM."""
 
-    def __init__(self, client: httpx.AsyncClient, base_url: str, api_key: SecretStr, model: str) -> None:
+    def __init__(self, client: LlmClient) -> None:
         self.client = client
-        self.base_url = base_url.rstrip("/")
-        self.api_key = api_key
-        self.model = model
 
     async def _request(self, prompt: str) -> ExtractionReply:
-        if not self.api_key.get_secret_value().strip() or not self.model.strip():
-            raise SourceRejectedError("Не настроены параметры LLM")
-        for attempt in range(LLM_ATTEMPTS):
-            try:
-                response = await self.client.post(
-                    f"{self.base_url}/chat/completions",
-                    headers={"Authorization": f"Bearer {self.api_key.get_secret_value()}"},
-                    json={
-                        "model": self.model,
-                        # Строгая схема не даёт модели вернуть, например, список вместо строки и уронить весь сайт.
-                        "response_format": {
-                            "type": "json_schema",
-                            "json_schema": {
-                                "name": "extraction_reply",
-                                "strict": True,
-                                "schema": ExtractionReply.model_json_schema(),
-                            },
-                        },
-                        "messages": [{"role": "user", "content": prompt}],
-                    },
-                    timeout=LLM_TIMEOUT_SECONDS,
-                )
-                if response.status_code in (401, 403):
-                    raise SourceRejectedError("LLM отклонила ключ")
-                response.raise_for_status()
-                completion = Completion.model_validate(response.json())
-                if not completion.choices:
-                    raise SiteFailedError("LLM вернула пустой ответ")
-                return ExtractionReply.model_validate_json(completion.choices[0].message.content)
-            except (httpx.HTTPStatusError, httpx.TimeoutException, httpx.NetworkError) as exc:
-                if (
-                    isinstance(exc, httpx.HTTPStatusError)
-                    and exc.response.status_code != 429
-                    and exc.response.status_code < 500
-                ):
-                    raise SiteFailedError("LLM отклонила запрос") from exc
-                if attempt + 1 == LLM_ATTEMPTS:
-                    raise SiteFailedError("LLM недоступна после повторов") from exc
-            except (ValueError, ValidationError) as exc:
-                raise SiteFailedError("LLM вернула неверный ответ") from exc
-            await asyncio.sleep(LLM_RETRY_DELAY_SECONDS * (attempt + 1))
-        raise SiteFailedError("LLM недоступна")
+        try:
+            return await self.client.request(prompt, ExtractionReply, "extraction_reply")
+        except LlmConfigError as exc:
+            raise SourceRejectedError(str(exc)) from exc
+        except LlmRequestError as exc:
+            raise SiteFailedError(str(exc)) from exc
 
     async def extract(self, site: SiteContent, category: str, region: str) -> SupplierFacts:
         """Извлечь факты сайта по категории и региону, проверив фрагменты."""

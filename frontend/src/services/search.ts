@@ -1,10 +1,25 @@
 import createClient from "openapi-fetch";
 import { apiResult } from "./http";
+import type { components, paths } from "../generated/openapi";
+
+export type SearchHistoryEntry = components["schemas"]["SearchHistoryEntry"];
 
 export interface Fact {
   value: string;
   evidence_text: string;
   source_url: string;
+}
+export interface Declaration {
+  number: string;
+  product: string;
+  valid_until: string | null;
+  url: string;
+}
+export interface Declarations {
+  status: "found" | "not_found" | "check_failed";
+  active_count: number;
+  checked_count: number;
+  latest: Declaration[];
 }
 export interface Supplier {
   domain: string;
@@ -30,6 +45,7 @@ export interface Supplier {
     legal_name: string | null;
     registered_on: string | null;
   } | null;
+  declarations: Declarations | null;
   score: {
     relevance: number;
     region: number;
@@ -94,13 +110,14 @@ type Paths = {
   };
   "/api/v1/scoring": { get: { responses: { 200: Json<{ weights: Record<string, number> }> } } };
   "/api/v1/searches": {
+    get: paths["/api/v1/searches"]["get"];
     post: { requestBody: Json<SearchCreate>; responses: { 200: Json<Search> } };
   };
   "/api/v1/searches/{search_id}": {
     get: { parameters: { path: { search_id: string } }; responses: { 200: Json<Search> } };
   };
 };
-const client = createClient<Paths>({
+const client = createClient<Paths & Pick<paths, "/api/v1/suppliers/{domain}/inquiry">>({
   baseUrl: window.location.origin,
   fetch: (request) => fetch(request),
 });
@@ -111,6 +128,24 @@ client.use({
   },
 });
 const headers = (key = localStorage.getItem("access-key") ?? "") => ({ "X-Access-Key": key });
+
+export type InquiryCreate = components["schemas"]["InquiryCreate"];
+export type InquiryRead = components["schemas"]["InquiryRead"];
+
+/** Создаёт черновик письма для указанного домена и параметров закупки. */
+export function createInquiry(domain: string, body: InquiryCreate): Promise<InquiryRead> {
+  return apiResult(
+    (signal) =>
+      client.POST("/api/v1/suppliers/{domain}/inquiry", {
+        params: { path: { domain } },
+        body,
+        headers: headers(),
+        signal,
+      }),
+    undefined,
+    120_000,
+  );
+}
 
 /** Загружает справочник регионов. */
 export function getRegions(signal?: AbortSignal): Promise<Region[]> {
@@ -167,6 +202,15 @@ export function getScoring(signal?: AbortSignal): Promise<{ weights: Record<stri
 export function checkAccess(key: string): Promise<undefined> {
   return apiResult((signal) => client.GET("/api/v1/access", { headers: headers(key), signal }));
 }
+/** Загружает историю поисков ключа. */
+export function getSearchHistory(signal?: AbortSignal): Promise<SearchHistoryEntry[]> {
+  return apiResult(
+    (requestSignal) =>
+      client.GET("/api/v1/searches", { headers: headers(), signal: requestSignal }),
+    signal,
+  );
+}
+
 /** Запускает поиск или возвращает существующий результат. */
 export function createSearch(body: SearchCreate): Promise<Search> {
   return apiResult((signal) =>

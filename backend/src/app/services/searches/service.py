@@ -6,11 +6,24 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 from app.config import settings
-from app.const.searches import CACHE_TTL_HOURS, REFRESH_MIN_AGE_MINUTES, RETRY_PAUSE_SECONDS, STALL_TIMEOUT_MINUTES
-from app.database.models.searches import Search, SupplierPreference
+from app.const.searches import (
+    CACHE_TTL_HOURS,
+    HISTORY_LIMIT,
+    REFRESH_MIN_AGE_MINUTES,
+    RETRY_PAUSE_SECONDS,
+    STALL_TIMEOUT_MINUTES,
+)
+from app.database.models.searches import Search, SearchRequest, SupplierPreference
 from app.database.repositories.searches import SearchRepository
 from app.enums import ErrorCode, FailureReason, SearchStatus
-from app.schemas.searches import SearchCreate, SearchFailure, SearchProgress, SearchRead, SupplierRead
+from app.schemas.searches import (
+    SearchCreate,
+    SearchFailure,
+    SearchHistoryEntry,
+    SearchProgress,
+    SearchRead,
+    SupplierRead,
+)
 from app.services.exceptions import NotFoundError, ServiceError
 
 
@@ -41,6 +54,7 @@ class SearchService:
         history = await self.repo.searches(_normalize(payload.category), _normalize(payload.region))
         running = next((search for search in history if search.status == SearchStatus.RUNNING), None)
         if running is not None:
+            await self._record_request(running, payload, key, now)
             return await self._read(running, key, now), False
         done = next((search for search in history if search.status == SearchStatus.DONE), None)
         if (
@@ -49,6 +63,7 @@ class SearchService:
             and not payload.refresh
             and now - done.created_at < timedelta(hours=CACHE_TTL_HOURS)
         ):
+            await self._record_request(done, payload, key, now)
             return await self._read(done, key, now), False
         if (
             done is not None
@@ -85,7 +100,35 @@ class SearchService:
             updated_at=now,
         )
         await self.repo.add(search)
+        await self._record_request(search, payload, key, now)
         return await self._read(search, key, now), True
+
+    async def _record_request(self, search: Search, payload: SearchCreate, key: str, now: datetime) -> None:
+        await self.repo.record_request(
+            SearchRequest(
+                key_hash=_key_hash(key),
+                normalized_category=search.normalized_category,
+                normalized_region=search.normalized_region,
+                search_id=search.id,
+                category=payload.category,
+                region=payload.region,
+                requested_at=now,
+            )
+        )
+
+    async def history(self, key: str) -> list[SearchHistoryEntry]:
+        """Вернуть последние поиски ключа с актуальным состоянием."""
+        return [
+            SearchHistoryEntry(
+                id=search.id,
+                category=request.category,
+                region=request.region,
+                status=SearchStatus(search.status),
+                suppliers_found=search.suppliers_found,
+                requested_at=request.requested_at,
+            )
+            for request, search in await self.repo.history(_key_hash(key), HISTORY_LIMIT)
+        ]
 
     async def get(self, search_id: UUID, key: str) -> SearchRead:
         """Вернуть состояние поиска и закрыть зависший поиск."""

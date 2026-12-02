@@ -23,6 +23,7 @@ export const supplier: Supplier = {
   phones: ["+79990000000"],
   emails: ["info@supplier.example"],
   legal: null,
+  declarations: null,
   score: {
     relevance: 20,
     region: 20,

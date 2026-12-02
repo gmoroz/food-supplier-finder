@@ -7,9 +7,9 @@ const { createLoadAwareTimers } = require("./load-aware-timers.cjs");
  * Фабрика runner Vitest: TestRunner и vi передаёт shim тестового проекта (там резолвится vitest).
  * Параметры preload URL: timeout (тест), hookTimeout (хук, по умолчанию = timeout).
  */
-const STATE_SYMBOL = Symbol.for("scaffold-cubes.load-aware-timeouts");
-const SCOPE_SYMBOL = Symbol.for("scaffold-cubes.load-aware-timeouts.scope");
-const MAIN_TIMERS_SYMBOL = Symbol.for("scaffold-cubes.load-aware-main-timers");
+const STATE_SYMBOL = Symbol.for("food-supplier-finder.load-aware-timeouts");
+const SCOPE_SYMBOL = Symbol.for("food-supplier-finder.load-aware-timeouts.scope");
+const MAIN_TIMERS_SYMBOL = Symbol.for("food-supplier-finder.load-aware-main-timers");
 const HOOK_NAMES = ["beforeAll", "afterAll", "aroundAll", "beforeEach", "afterEach", "aroundEach"];
 const TIMEOUT_QUERY_PARAMETER = "timeout";
 const HOOK_TIMEOUT_QUERY_PARAMETER = "hookTimeout";

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { ApiError } from "../services/http";
 import { REGION_SELECTION_ERROR } from "../lib/regions";
@@ -8,6 +8,19 @@ import type { Search, SearchCreate } from "../services/search";
 
 function sameQuery(search: Search | undefined, submitted: SearchCreate) {
   return search?.category === submitted.category && search.region === submitted.region;
+}
+
+/** Перечитывает историю поисков, когда открытый поиск завершился. */
+function useHistoryRefreshOnFinish(status: Search["status"] | undefined, key: string) {
+  const cache = useQueryClient();
+  const previousStatus = useRef(status);
+  useEffect(() => {
+    // Запись истории загружена, пока поиск шёл: после завершения её статус и число поставщиков устарели.
+    if (previousStatus.current === "running" && status !== "running") {
+      void cache.invalidateQueries({ queryKey: ["search-history", key] });
+    }
+    previousStatus.current = status;
+  }, [cache, key, status]);
 }
 
 /** Управляет загрузкой, обновлением и повтором поиска. */
@@ -32,6 +45,7 @@ export function useSearch(key: string) {
     refetchInterval: (query) => (query.state.data?.status === "running" ? 2000 : false),
     retry: false,
   });
+  useHistoryRefreshOnFinish(search.data?.status, key);
   const previous = useQuery({
     queryKey: ["search", search.data?.previous_search_id, key],
     queryFn: ({ signal }) => getSearch(search.data?.previous_search_id ?? "", signal),
@@ -41,6 +55,7 @@ export function useSearch(key: string) {
   const create = useMutation({
     mutationFn: createSearch,
     onSuccess: (next) => {
+      void cache.invalidateQueries({ queryKey: ["search-history", key] });
       cache.setQueryData(["search", next.id, key], next);
       setRetry(undefined);
       setParams({ search: next.id });

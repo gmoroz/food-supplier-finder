@@ -1,3 +1,18 @@
+import type { Declarations, Supplier } from "../services/search";
+
+export const supplierTypes: Record<Supplier["supplier_type"], string> = {
+  manufacturer: "Производитель",
+  distributor: "Дистрибьютор",
+  wholesaler: "Оптовая компания",
+  unknown: "Тип не указан",
+};
+
+export const legalStatuses: Record<NonNullable<Supplier["legal"]>["status"], string> = {
+  check_failed: "не удалось проверить",
+  active: "действует",
+  inactive: "не действует",
+};
+
 const legalFormAbbreviations = [
   ["ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ", "ООО"],
   ["АКЦИОНЕРНОЕ ОБЩЕСТВО", "АО"],
@@ -14,6 +29,18 @@ export function formatLegalName(legalName: string): string {
   );
   if (!matchedForm) return legalName;
   return `${matchedForm[1]}${legalName.slice(matchedForm[0].length)}`;
+}
+
+/** Форматирует срок действия декларации из даты реестра. */
+export function formatDeclarationValidity(validUntil: string | null): string {
+  return validUntil ? `до ${validUntil.split("-").reverse().join(".")}` : "бессрочно";
+}
+
+/** Сводка по найденным декларациям: сколько действующих среди проверенных. */
+export function formatDeclarationsCount(declarations: Declarations): string {
+  return declarations.active_count
+    ? `Действующих: ${String(declarations.active_count)} из ${String(declarations.checked_count)} проверенных`
+    : `Действующих нет, проверено ${String(declarations.checked_count)}`;
 }
 
 /** Форматирует российский номер телефона из одиннадцати цифр. */

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const inquiryVolumeSchema = z.string().trim().max(120, "Объём: не более 120 символов");
+
 export const searchSchema = z.object({
   category: z
     .string()

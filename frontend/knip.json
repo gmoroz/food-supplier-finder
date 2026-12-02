@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/knip/schema.json",
   "project": ["src/**/*.{ts,tsx,css}!", "!src/**/*.test.{ts,tsx}!", "!src/test/**!"],
+  "ignore": ["src/generated/**"],
   "ignoreDependencies": ["openapi-typescript"],
   "ignoreExportsUsedInFile": true
 }

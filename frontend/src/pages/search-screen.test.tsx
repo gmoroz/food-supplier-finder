@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { useLocation } from "react-router";
 import type { Region, Search } from "../services/search";
 import userEvent from "@testing-library/user-event";
@@ -45,10 +45,14 @@ const directory: Region[] = [
 function mockFetch(
   searchFetch: (request: Request) => Promise<Response>,
   regionsFetch = () => Promise.resolve(jsonResponse(directory)),
+  historyFetch = () => Promise.resolve(jsonResponse([])),
 ) {
-  vi.stubGlobal("fetch", (request: Request) =>
-    new URL(request.url).pathname === "/api/v1/regions" ? regionsFetch() : searchFetch(request),
-  );
+  vi.stubGlobal("fetch", (request: Request) => {
+    const path = new URL(request.url).pathname;
+    if (path === "/api/v1/regions") return regionsFetch();
+    if (path === "/api/v1/searches" && request.method === "GET") return historyFetch();
+    return searchFetch(request);
+  });
 }
 
 async function renderRegionPicker() {
@@ -68,6 +72,138 @@ function Location() {
   const location = useLocation();
   return <span data-testid="location">{location.search}</span>;
 }
+
+describe("история поисков", () => {
+  afterEach(() => {
+    localStorage.clear();
+    vi.unstubAllGlobals();
+  });
+
+  it.each([200, 500])("скрывает пустую историю или ошибку загрузки (%s)", async (status) => {
+    localStorage.setItem("access-key", "key");
+    const history = vi.fn().mockResolvedValue(jsonResponse([], status));
+    mockFetch(vi.fn().mockResolvedValue(jsonResponse(completed)), undefined, history);
+    renderScreen(<App />, "/?search=search-1");
+    expect(await screen.findByText(/Найдено 0 поставщиков из 4 сайтов/)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(history).toHaveBeenCalled();
+    });
+    expect(screen.queryByRole("region", { name: "Недавние поиски" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Найти поставщиков" })).toBeInTheDocument();
+  });
+
+  it("показывает порядок и статусы, открывает запись без POST", async () => {
+    localStorage.setItem("access-key", "key");
+    const history = [
+      {
+        id: "search-1",
+        category: "мясо",
+        region: "Казань",
+        status: "done",
+        suppliers_found: 5,
+        requested_at: "2026-01-01T10:00:00Z",
+      },
+      {
+        id: "search-2",
+        category: "рыба",
+        region: "Москва",
+        status: "running",
+        suppliers_found: 2,
+        requested_at: "2026-01-02T10:00:00Z",
+      },
+      {
+        id: "search-3",
+        category: "овощи",
+        region: "Орёл",
+        status: "failed",
+        suppliers_found: 0,
+        requested_at: "2026-01-03T10:00:00Z",
+      },
+    ];
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(completed));
+    mockFetch(fetchMock, undefined, () => Promise.resolve(jsonResponse(history)));
+    renderScreen(
+      <>
+        <App />
+        <Location />
+      </>,
+    );
+    const section = await screen.findByRole("region", { name: "Недавние поиски" });
+    const buttons = within(section).getAllByRole("button");
+    expect(buttons).toHaveLength(3);
+    expect(buttons[0]).toHaveTextContent("мясо");
+    expect(buttons[0]).toHaveTextContent("5 поставщиков");
+    expect(buttons[1]).toHaveTextContent("рыба");
+    expect(buttons[1]).toHaveTextContent("идёт поиск");
+    expect(buttons[2]).toHaveTextContent("овощи");
+    expect(buttons[2]).toHaveTextContent("не удался");
+    fireEvent.click(within(section).getByRole("button", { name: /мясо/ }));
+    expect(await screen.findByText(/Найдено 0 поставщиков из 4 сайтов/)).toBeInTheDocument();
+    expect(screen.getByTestId("location")).toHaveTextContent("?search=search-1");
+    expect(fetchMock.mock.calls.map(([request]) => (request as Request).method)).toEqual(["GET"]);
+  });
+
+  it("перезапрашивает историю после запуска поиска", async () => {
+    localStorage.setItem("access-key", "key");
+    const history = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse([]))
+      .mockResolvedValue(
+        jsonResponse([
+          {
+            id: "search-1",
+            category: "мясо",
+            region: "Казань",
+            status: "done",
+            suppliers_found: 0,
+            requested_at: "2026-01-01T10:00:00Z",
+          },
+        ]),
+      );
+    mockFetch(vi.fn().mockResolvedValue(jsonResponse(completed)), undefined, history);
+    renderScreen(<App />);
+    const example = screen.getByRole("button", { name: "говядина охлаждённая / Екатеринбург" });
+    await waitFor(() => {
+      expect(example).toBeEnabled();
+      expect(history).toHaveBeenCalledTimes(1);
+    });
+    fireEvent.click(example);
+    expect(await screen.findByRole("region", { name: "Недавние поиски" })).toHaveTextContent(
+      "мясо",
+    );
+    expect(history).toHaveBeenCalledTimes(2);
+  });
+
+  it("обновляет статус в истории, когда открытый поиск завершился", async () => {
+    localStorage.setItem("access-key", "key");
+    const entry = {
+      id: "search-1",
+      category: "мясо",
+      region: "Казань",
+      status: "running",
+      suppliers_found: 0,
+      requested_at: "2026-01-01T10:00:00Z",
+    };
+    const history = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse([entry]))
+      .mockResolvedValue(jsonResponse([{ ...entry, status: "done", suppliers_found: 3 }]));
+    const searchFetch = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse({ ...completed, status: "running", finished_at: null }))
+      .mockResolvedValue(jsonResponse(completed));
+    mockFetch(searchFetch, undefined, history);
+    renderScreen(<App />, "/?search=search-1");
+    const section = await screen.findByRole("region", { name: "Недавние поиски" });
+    expect(section).toHaveTextContent("идёт поиск");
+    await waitFor(
+      () => {
+        expect(section).toHaveTextContent("3 поставщиков");
+      },
+      { timeout: 10000 },
+    );
+  });
+});
 
 describe("поиск поставщиков", () => {
   it("не отправляет произвольный регион", async () => {

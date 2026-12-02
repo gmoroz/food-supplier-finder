@@ -1,11 +1,5 @@
 import type { Fact, Supplier } from "../services/search";
-
-const supplierTypes: Record<Supplier["supplier_type"], string> = {
-  manufacturer: "Производитель",
-  distributor: "Дистрибьютор",
-  wholesaler: "Оптовая компания",
-  unknown: "Тип не указан",
-};
+import { supplierTypes } from "../lib/supplier-format";
 
 const supplierRegions: Record<Supplier["region_match"], string> = {
   in_region: "В вашем регионе",

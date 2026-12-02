@@ -4,7 +4,15 @@ from datetime import date
 
 from pydantic import BaseModel, model_validator
 
-from app.enums import CandidateOrigin, CategoryMatch, LegalStatus, RegionMatch, SiteOutcome, SupplierType
+from app.enums import (
+    CandidateOrigin,
+    CategoryMatch,
+    DeclarationStatus,
+    LegalStatus,
+    RegionMatch,
+    SiteOutcome,
+    SupplierType,
+)
 
 
 class Candidate(BaseModel):
@@ -60,6 +68,20 @@ class LegalEntity(BaseModel):
     registered_on: date | None
 
 
+class Declaration(BaseModel):
+    number: str
+    product: str
+    valid_until: date | None
+    url: str
+
+
+class Declarations(BaseModel):
+    status: DeclarationStatus
+    active_count: int
+    checked_count: int
+    latest: list[Declaration]
+
+
 class Score(BaseModel):
     relevance: int
     region: int
@@ -98,6 +120,7 @@ class SupplierCard(BaseModel):
     phones: list[str]
     emails: list[str]
     legal: LegalEntity | None
+    declarations: Declarations | None = None
     score: Score
 
 
