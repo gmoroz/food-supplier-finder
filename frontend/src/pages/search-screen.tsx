@@ -15,6 +15,8 @@ import type { Search } from "../services/search";
 import { z } from "zod";
 import { useSearch } from "./use-search";
 import { SearchHistory } from "./search-history";
+import { SearchFailureAlert } from "../components/search-failure-alert";
+import { formatRussianCount } from "../lib/supplier-format";
 
 const examples = [
   ["говядина охлаждённая", "Екатеринбург"],
@@ -303,7 +305,8 @@ function SearchResult({ search, state }: { search: Search; state: ReturnType<typ
       {search.status === "running" ? (
         <div>
           <p>
-            Обработано {progress.sites_processed} из {progress.sites_total} сайтов
+            Обработано {progress.sites_processed} из{" "}
+            {formatRussianCount(progress.sites_total, "сайта", "сайтов", "сайтов")}
           </p>
           <Progress
             aria-label="Прогресс поиска"
@@ -316,7 +319,9 @@ function SearchResult({ search, state }: { search: Search; state: ReturnType<typ
         <p>Дата результата: {new Date(search.finished_at).toLocaleString("ru-RU")}</p>
       ) : null}
       <p>
-        Найдено {progress.suppliers_found} поставщиков из {progress.sites_total} сайтов,{" "}
+        Найдено{" "}
+        {formatRussianCount(progress.suppliers_found, "поставщик", "поставщика", "поставщиков")} из{" "}
+        {formatRussianCount(progress.sites_total, "сайта", "сайтов", "сайтов")},{" "}
         {progress.not_suppliers} отсеяно, {progress.failed_sites} не удалось обработать
       </p>
       {search.status === "done" && search.suppliers.length === 0 ? (
@@ -337,16 +342,12 @@ function CurrentResult({
   return (
     <>
       {current.status === "failed" ? (
-        <Alert variant="destructive" className="gap-2">
-          <p>
-            {current.failure?.retryable
-              ? "Не удалось выполнить поиск."
-              : "Сервис временно недоступен."}
-          </p>
-          {current.failure?.retryable ? (
+        <SearchFailureAlert search={current}>
+          {current.failure?.retryable &&
+          (current.failure.reason !== "no_candidates" || current.unavailable_sources.length > 0) ? (
             <RetrySearch search={current} state={state} label="Повторить" />
           ) : null}
-        </Alert>
+        </SearchFailureAlert>
       ) : null}
       <SearchResult search={current} state={state} />
       {current.can_refresh && !isIncomplete(current) ? (

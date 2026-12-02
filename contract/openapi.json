@@ -1407,6 +1407,16 @@
           "status": {
             "$ref": "#/components/schemas/SearchStatus"
           },
+          "failure_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FailureReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "suppliers_found": {
             "type": "integer",
             "title": "Suppliers Found"

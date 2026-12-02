@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
 from app.database.models.searches import Search
-from app.enums import SearchStatus
+from app.enums import FailureReason, SearchStatus
 from tests.fixtures.searches import configure_search
 from tests.integration.test_search_api import Collector
 
@@ -38,6 +38,7 @@ async def test_history_new_and_running_search_is_recorded(history_client: AsyncC
     assert len(history) == 1
     assert history[0]["id"] == first.json()["id"]
     assert history[0]["status"] == "running"
+    assert history[0]["failure_reason"] is None
 
 
 async def test_history_new_search_for_same_query_replaces_previous(
@@ -130,6 +131,20 @@ async def test_history_rejected_refresh_is_not_recorded(history_client: AsyncCli
     )
     assert response.status_code == 429
     assert (await history_client.get("/api/v1/searches", headers=headers)).json() == []
+
+
+async def test_history_includes_failure_reason(history_client: AsyncClient, db_session: AsyncSession) -> None:
+    headers = {"X-Access-Key": "valid"}
+    response = await history_client.post(
+        "/api/v1/searches", headers=headers, json={"category": "Молоко", "region": "Москва"}
+    )
+    search = await db_session.get(Search, response.json()["id"])
+    assert search is not None
+    search.status = SearchStatus.FAILED
+    search.failure_reason = FailureReason.NO_CANDIDATES
+    await db_session.flush()
+    history = (await history_client.get("/api/v1/searches", headers=headers)).json()
+    assert history[0]["failure_reason"] == "no_candidates"
 
 
 async def test_history_more_than_eight_requests_returns_latest_eight(

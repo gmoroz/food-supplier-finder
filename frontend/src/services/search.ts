@@ -4,120 +4,13 @@ import type { components, paths } from "../generated/openapi";
 
 export type SearchHistoryEntry = components["schemas"]["SearchHistoryEntry"];
 
-export interface Fact {
-  value: string;
-  evidence_text: string;
-  source_url: string;
-}
-export interface Declaration {
-  number: string;
-  product: string;
-  valid_until: string | null;
-  url: string;
-}
-export interface Declarations {
-  status: "found" | "not_found" | "check_failed";
-  active_count: number;
-  checked_count: number;
-  latest: Declaration[];
-}
-export interface Supplier {
-  domain: string;
-  name: string;
-  site_url: string;
-  source_url: string;
-  supplier_type: "manufacturer" | "distributor" | "wholesaler" | "unknown";
-  category_match: "yes" | "partial" | "no";
-  region_match: "in_region" | "delivers" | "other_region" | "unknown";
-  offering: Fact | null;
-  city: Fact | null;
-  address: Fact | null;
-  work_region: Fact | null;
-  min_order: Fact | null;
-  price: Fact | null;
-  delivery: Fact | null;
-  documents: Fact | null;
-  phones: string[];
-  emails: string[];
-  legal: {
-    inn: string;
-    status: "active" | "inactive" | "check_failed";
-    legal_name: string | null;
-    registered_on: string | null;
-  } | null;
-  declarations: Declarations | null;
-  score: {
-    relevance: number;
-    region: number;
-    contacts: number;
-    terms: number;
-    legal: number;
-    documents: number;
-    total: number;
-    why: string;
-  };
-  in_shortlist: boolean;
-  note: string | null;
-}
-export interface Search {
-  id: string;
-  category: string;
-  region: string;
-  status: "running" | "done" | "failed";
-  failure: {
-    reason: "no_candidates" | "source_rejected" | "stalled";
-    retryable: boolean;
-    retry_after_seconds: number;
-  } | null;
-  created_at: string;
-  finished_at: string | null;
-  can_refresh: boolean;
-  progress: {
-    sites_total: number;
-    sites_processed: number;
-    suppliers_found: number;
-    not_suppliers: number;
-    failed_sites: number;
-  };
-  suppliers: Supplier[];
-  unavailable_sources: ("yandex" | "productcenter")[];
-  previous_search_id: string | null;
-}
-export interface Region {
-  name: string;
-  region: string | null;
-}
-export interface SearchCreate {
-  category: string;
-  region: string;
-  refresh: boolean;
-}
-type Json<T> = { content: { "application/json": T } };
-type Paths = {
-  "/api/v1/access": { get: { responses: { 204: never } } };
-  "/api/v1/regions": { get: { responses: { 200: Json<Region[]> } } };
-  "/api/v1/shortlist": { get: { responses: { 200: Json<Supplier[]> } } };
-  "/api/v1/shortlist/{domain}": {
-    put: { parameters: { path: { domain: string } }; responses: { 204: never } };
-    delete: { parameters: { path: { domain: string } }; responses: { 204: never } };
-  };
-  "/api/v1/notes/{domain}": {
-    put: {
-      parameters: { path: { domain: string } };
-      requestBody: Json<{ text: string }>;
-      responses: { 204: never };
-    };
-  };
-  "/api/v1/scoring": { get: { responses: { 200: Json<{ weights: Record<string, number> }> } } };
-  "/api/v1/searches": {
-    get: paths["/api/v1/searches"]["get"];
-    post: { requestBody: Json<SearchCreate>; responses: { 200: Json<Search> } };
-  };
-  "/api/v1/searches/{search_id}": {
-    get: { parameters: { path: { search_id: string } }; responses: { 200: Json<Search> } };
-  };
-};
-const client = createClient<Paths & Pick<paths, "/api/v1/suppliers/{domain}/inquiry">>({
+export type Fact = components["schemas"]["Fact"];
+export type Declarations = components["schemas"]["Declarations"];
+export type Supplier = components["schemas"]["SupplierRead"];
+export type Search = components["schemas"]["SearchRead"];
+export type Region = components["schemas"]["RegionOption"];
+export type SearchCreate = components["schemas"]["SearchCreate"];
+const client = createClient<paths>({
   baseUrl: window.location.origin,
   fetch: (request) => fetch(request),
 });
@@ -191,7 +84,7 @@ export function saveNote(domain: string, text: string): Promise<undefined> {
   );
 }
 /** Загружает действующие веса рейтинга. */
-export function getScoring(signal?: AbortSignal): Promise<{ weights: Record<string, number> }> {
+export function getScoring(signal?: AbortSignal): Promise<components["schemas"]["ScoringRead"]> {
   return apiResult(
     (requestSignal) => client.GET("/api/v1/scoring", { headers: headers(), signal: requestSignal }),
     signal,

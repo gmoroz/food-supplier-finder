@@ -106,7 +106,12 @@ class SearchRepository:
             .limit(1)
         )
 
-    async def add_preference(self, preference: SupplierPreference) -> None:
-        """Добавить пользовательскую отметку."""
-        self.session.add(preference)
-        await self.session.flush()
+    async def upsert_preference(self, key_hash: str, domain: str, updates: dict[str, bool | str | None]) -> None:
+        """Сохранить отметку пользователя с атомарным обновлением существующей строки."""
+        insert_statement = insert(SupplierPreference).values(key_hash=key_hash, domain=domain, **updates)
+        upsert = insert_statement.on_conflict_do_update(
+            index_elements=[SupplierPreference.key_hash, SupplierPreference.domain],
+            set_=updates,
+        ).returning(SupplierPreference)
+        # Отметка могла быть загружена раньше в этой сессии: RETURNING обновляет её в identity map.
+        await self.session.scalars(upsert, execution_options={"populate_existing": True})

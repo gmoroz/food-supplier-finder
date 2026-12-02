@@ -411,6 +411,7 @@ export interface components {
             /** Region */
             region: string;
             status: components["schemas"]["SearchStatus"];
+            failure_reason?: components["schemas"]["FailureReason"] | null;
             /** Suppliers Found */
             suppliers_found: number;
             /**

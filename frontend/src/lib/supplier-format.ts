@@ -13,6 +13,13 @@ export const legalStatuses: Record<NonNullable<Supplier["legal"]>["status"], str
   inactive: "не действует",
 };
 
+/** Форматирует число с существительным в форме, соответствующей числу. */
+export function formatRussianCount(count: number, one: string, few: string, many: string): string {
+  const category = new Intl.PluralRules("ru-RU").select(count);
+  const noun = category === "one" ? one : category === "few" ? few : many;
+  return `${String(count)} ${noun}`;
+}
+
 const legalFormAbbreviations = [
   ["ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ", "ООО"],
   ["АКЦИОНЕРНОЕ ОБЩЕСТВО", "АО"],

@@ -13,7 +13,7 @@ from app.const.searches import (
     RETRY_PAUSE_SECONDS,
     STALL_TIMEOUT_MINUTES,
 )
-from app.database.models.searches import Search, SearchRequest, SupplierPreference
+from app.database.models.searches import Search, SearchRequest
 from app.database.repositories.searches import SearchRepository
 from app.enums import ErrorCode, FailureReason, SearchStatus
 from app.schemas.searches import (
@@ -124,6 +124,7 @@ class SearchService:
                 category=request.category,
                 region=request.region,
                 status=SearchStatus(search.status),
+                failure_reason=FailureReason(search.failure_reason) if search.failure_reason is not None else None,
                 suppliers_found=search.suppliers_found,
                 requested_at=request.requested_at,
             )
@@ -220,14 +221,11 @@ class SearchService:
         if (shortlist is True or note is not None) and await self.repo.latest_card(domain) is None:
             raise NotFoundError("Поставщик не найден")
         key_hash = _key_hash(key)
-        preference = await self.repo.preference(key_hash, domain)
-        if preference is None:
-            if shortlist is False:
-                return
-            preference = SupplierPreference(key_hash=key_hash, domain=domain, in_shortlist=False, note=None)
-            await self.repo.add_preference(preference)
+        updates: dict[str, bool | str | None] = {}
         if shortlist is not None:
-            preference.in_shortlist = shortlist
+            updates["in_shortlist"] = shortlist
         if note is not None:
-            preference.note = note or None
-        await self.repo.save()
+            updates["note"] = note or None
+        if shortlist is False and await self.repo.preference(key_hash, domain) is None:
+            return
+        await self.repo.upsert_preference(key_hash, domain, updates)

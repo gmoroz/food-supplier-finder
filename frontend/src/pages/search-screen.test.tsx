@@ -84,7 +84,7 @@ describe("история поисков", () => {
     const history = vi.fn().mockResolvedValue(jsonResponse([], status));
     mockFetch(vi.fn().mockResolvedValue(jsonResponse(completed)), undefined, history);
     renderScreen(<App />, "/?search=search-1");
-    expect(await screen.findByText(/Найдено 0 поставщиков из 4 сайтов/)).toBeInTheDocument();
+    expect(await screen.findByText(/Найдено 0 поставщиков из 4 сайтов,/)).toBeInTheDocument();
     await waitFor(() => {
       expect(history).toHaveBeenCalled();
     });
@@ -116,8 +116,18 @@ describe("история поисков", () => {
         category: "овощи",
         region: "Орёл",
         status: "failed",
+        failure_reason: null,
         suppliers_found: 0,
         requested_at: "2026-01-03T10:00:00Z",
+      },
+      {
+        id: "search-4",
+        category: "фрукты",
+        region: "Москва",
+        status: "failed",
+        failure_reason: "no_candidates",
+        suppliers_found: 0,
+        requested_at: "2026-01-04T10:00:00Z",
       },
     ];
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(completed));
@@ -130,15 +140,16 @@ describe("история поисков", () => {
     );
     const section = await screen.findByRole("region", { name: "Недавние поиски" });
     const buttons = within(section).getAllByRole("button");
-    expect(buttons).toHaveLength(3);
+    expect(buttons).toHaveLength(4);
     expect(buttons[0]).toHaveTextContent("мясо");
     expect(buttons[0]).toHaveTextContent("5 поставщиков");
     expect(buttons[1]).toHaveTextContent("рыба");
     expect(buttons[1]).toHaveTextContent("идёт поиск");
     expect(buttons[2]).toHaveTextContent("овощи");
     expect(buttons[2]).toHaveTextContent("не удался");
+    expect(buttons[3]).toHaveTextContent("ничего не нашли");
     fireEvent.click(within(section).getByRole("button", { name: /мясо/ }));
-    expect(await screen.findByText(/Найдено 0 поставщиков из 4 сайтов/)).toBeInTheDocument();
+    expect(await screen.findByText(/Найдено 0 поставщиков из 4 сайтов,/)).toBeInTheDocument();
     expect(screen.getByTestId("location")).toHaveTextContent("?search=search-1");
     expect(fetchMock.mock.calls.map(([request]) => (request as Request).method)).toEqual(["GET"]);
   });
@@ -198,7 +209,7 @@ describe("история поисков", () => {
     expect(section).toHaveTextContent("идёт поиск");
     await waitFor(
       () => {
-        expect(section).toHaveTextContent("3 поставщиков");
+        expect(section).toHaveTextContent("3 поставщика");
       },
       { timeout: 10000 },
     );
@@ -465,7 +476,7 @@ describe("поиск поставщиков", () => {
       expect(example).toBeEnabled();
     });
     fireEvent.click(example);
-    expect(await screen.findByText(/Найдено 0 поставщиков из 4 сайтов/)).toBeInTheDocument();
+    expect(await screen.findByText(/Найдено 0 поставщиков из 4 сайтов,/)).toBeInTheDocument();
     expect(screen.getByText(/Измените формулировку или регион/)).toBeInTheDocument();
     expect(screen.getByText(/Дата результата/)).toBeInTheDocument();
     expect(screen.getByTestId("location")).toHaveTextContent("?search=search-1");
@@ -576,6 +587,7 @@ describe("поиск поставщиков", () => {
     mockFetch(fetchMock);
     renderScreen(<App />, "/?search=search-1");
     expect(await screen.findByText("Обработано 1 из 4 сайтов")).toBeInTheDocument();
+    expect(screen.getByText(/Найдено 1 поставщик из 4 сайтов,/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Поставщик" })).toBeInTheDocument();
     expect(
       await screen.findByText(/Измените формулировку или регион/, {}, { timeout: 10000 }),
@@ -739,6 +751,55 @@ describe("поиск поставщиков", () => {
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Таблица" })).toBeChecked();
   });
+  it("показывает нейтральное сообщение при пустом результате без отказавших источников", async () => {
+    localStorage.setItem("access-key", "key");
+    const failed: Search = {
+      ...completed,
+      status: "failed",
+      failure: { reason: "no_candidates", retryable: true, retry_after_seconds: 0 },
+    };
+    mockFetch(vi.fn().mockResolvedValue(jsonResponse(failed)));
+    renderScreen(<App />, "/?search=search-1");
+    expect(
+      await screen.findByText(
+        "По этому запросу поставщиков не нашли. Измените формулировку категории или выберите соседний регион.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Повторить/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("alert")).not.toHaveClass("destructive");
+  });
+
+  it("предлагает повтор пустого результата, если источник не ответил", async () => {
+    localStorage.setItem("access-key", "key");
+    const failed: Search = {
+      ...completed,
+      status: "failed",
+      unavailable_sources: ["yandex"],
+      failure: { reason: "no_candidates", retryable: true, retry_after_seconds: 0 },
+    };
+    mockFetch(vi.fn().mockResolvedValue(jsonResponse(failed)));
+    renderScreen(<App />, "/?search=search-1");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Поставщиков не нашли, потому что источник не ответил: Яндекс Поиск.",
+    );
+    expect(screen.getByRole("button", { name: "Повторить" })).toBeEnabled();
+  });
+
+  it("сохраняет множественное число, если не ответили два источника", async () => {
+    localStorage.setItem("access-key", "key");
+    const failed: Search = {
+      ...completed,
+      status: "failed",
+      unavailable_sources: ["yandex", "productcenter"],
+      failure: { reason: "no_candidates", retryable: true, retry_after_seconds: 0 },
+    };
+    mockFetch(vi.fn().mockResolvedValue(jsonResponse(failed)));
+    renderScreen(<App />, "/?search=search-1");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Поставщиков не нашли, потому что источники не ответили: Яндекс Поиск, ProductCenter.",
+    );
+  });
+
   it("не предлагает повтор при постоянном сбое", async () => {
     localStorage.setItem("access-key", "key");
     const failed: Search = {

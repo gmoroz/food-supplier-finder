@@ -15,6 +15,7 @@ from app.const.searches import (
 )
 from app.enums import CandidateOrigin, FailureReason, SearchStatus
 from app.schemas.collection import SupplierCard
+from app.schemas.common import NulFreeString
 from app.schemas.regions import normalize_region, region_names
 
 
@@ -23,8 +24,8 @@ class SearchCreate(BaseModel):
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    category: str = Field(min_length=CATEGORY_MIN_LENGTH, max_length=CATEGORY_MAX_LENGTH)
-    region: str = Field(min_length=REGION_MIN_LENGTH, max_length=REGION_MAX_LENGTH)
+    category: NulFreeString = Field(min_length=CATEGORY_MIN_LENGTH, max_length=CATEGORY_MAX_LENGTH)
+    region: NulFreeString = Field(min_length=REGION_MIN_LENGTH, max_length=REGION_MAX_LENGTH)
     refresh: bool = False
 
     @field_validator("region", mode="before")
@@ -71,6 +72,7 @@ class SearchHistoryEntry(BaseModel):
     category: str
     region: str
     status: SearchStatus
+    failure_reason: FailureReason | None = None
     suppliers_found: int
     requested_at: datetime
 
@@ -95,7 +97,7 @@ class SearchRead(BaseModel):
 class NoteWrite(BaseModel):
     """Текст заметки о поставщике."""
 
-    text: str = Field(max_length=NOTE_MAX_LENGTH)
+    text: NulFreeString = Field(max_length=NOTE_MAX_LENGTH)
 
 
 class ScoringRead(BaseModel):

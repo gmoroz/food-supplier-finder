@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 import { Button } from "../components/ui/button";
 import { getSearchHistory } from "../services/search";
+import { formatRussianCount } from "../lib/supplier-format";
 
 /** Показывает историю поисков текущего ключа. */
 export function SearchHistory({ accessKey }: { accessKey: string }) {
@@ -33,8 +34,15 @@ export function SearchHistory({ accessKey }: { accessKey: string }) {
               {entry.status === "running"
                 ? "идёт поиск"
                 : entry.status === "failed"
-                  ? "не удался"
-                  : `${String(entry.suppliers_found)} поставщиков`}{" "}
+                  ? entry.failure_reason === "no_candidates"
+                    ? "ничего не нашли"
+                    : "не удался"
+                  : formatRussianCount(
+                      entry.suppliers_found,
+                      "поставщик",
+                      "поставщика",
+                      "поставщиков",
+                    )}{" "}
               · {new Date(entry.requested_at).toLocaleDateString("ru-RU")}
             </span>
           </Button>

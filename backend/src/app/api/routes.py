@@ -6,7 +6,7 @@ from fastapi import APIRouter, BackgroundTasks, Response
 
 from app.api.dependencies import AccessKeyDep, CollectorDep, InquiryServiceDep, SearchServiceDep, access_key_dependency
 from app.const.scoring import SCORE_WEIGHTS
-from app.schemas.common import ErrorRead
+from app.schemas.common import ErrorRead, NulFreeString
 from app.schemas.inquiry import InquiryCreate, InquiryRead
 from app.schemas.regions import RegionOption, region_options
 from app.schemas.searches import NoteWrite, ScoringRead, SearchCreate, SearchHistoryEntry, SearchRead, SupplierRead
@@ -67,27 +67,29 @@ async def read_shortlist(key: AccessKeyDep, service: SearchServiceDep) -> list[S
 
 
 @router.put("/shortlist/{domain}", status_code=204)
-async def add_to_shortlist(domain: str, key: AccessKeyDep, service: SearchServiceDep) -> Response:
+async def add_to_shortlist(domain: NulFreeString, key: AccessKeyDep, service: SearchServiceDep) -> Response:
     """Отметить поставщика domain для ключа."""
     await service.update_preference(key, domain, shortlist=True)
     return Response(status_code=204)
 
 
 @router.delete("/shortlist/{domain}", status_code=204)
-async def remove_from_shortlist(domain: str, key: AccessKeyDep, service: SearchServiceDep) -> Response:
+async def remove_from_shortlist(domain: NulFreeString, key: AccessKeyDep, service: SearchServiceDep) -> Response:
     """Удалить отметку поставщика domain для ключа."""
     await service.update_preference(key, domain, shortlist=False)
     return Response(status_code=204)
 
 
 @router.put("/notes/{domain}", status_code=204)
-async def write_note(domain: str, payload: NoteWrite, key: AccessKeyDep, service: SearchServiceDep) -> Response:
+async def write_note(
+    domain: NulFreeString, payload: NoteWrite, key: AccessKeyDep, service: SearchServiceDep
+) -> Response:
     """Сохранить заметку payload для domain и ключа."""
     await service.update_preference(key, domain, note=payload.text)
     return Response(status_code=204)
 
 
 @router.post("/suppliers/{domain}/inquiry", responses={503: {"model": ErrorRead}})
-async def create_inquiry(domain: str, payload: InquiryCreate, service: InquiryServiceDep) -> InquiryRead:
+async def create_inquiry(domain: NulFreeString, payload: InquiryCreate, service: InquiryServiceDep) -> InquiryRead:
     """Создать черновик письма поставщику по домену и параметрам закупки."""
     return await service.create(domain, payload)
