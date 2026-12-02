@@ -87,6 +87,24 @@ def resplit_corpus() -> None:
     (ROOT / "split.json").write_text(json.dumps(split, ensure_ascii=False, indent=2) + "\n")
 
 
+async def collect_candidates(candidates: list[Candidate], category: str, region: str) -> None:
+    """Догрузить заданных кандидатов, сохранив существующие файлы корпуса."""
+    corpus = ROOT / "corpus"
+    corpus.mkdir(exist_ok=True)
+    for candidate in candidates:
+        path = corpus / f"{candidate.domain}.json"
+        if path.exists():
+            LOGGER.info("%s: уже сохранён", candidate.domain)
+            continue
+        site = await load_isolated(candidate)
+        if site is None:
+            continue
+        payload = {"category": category, "region": region, "site": site.model_dump(mode="json")}
+        with path.open("x") as output:
+            output.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+        LOGGER.info("%s: %d фрагментов", site.domain, len(site.fragments))
+
+
 async def collect() -> None:
     """Собрать корпус и стратифицированное разбиение."""
     corpus = ROOT / "corpus"
@@ -138,9 +156,14 @@ async def collect() -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--resplit", action="store_true")
+    parser.add_argument("--candidates", type=Path)
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    if arguments.resplit:
+    if arguments.candidates:
+        request = json.loads(arguments.candidates.read_text())
+        candidates = [Candidate.model_validate(candidate) for candidate in request["candidates"]]
+        asyncio.run(collect_candidates(candidates, request["category"], request["region"]))
+    elif arguments.resplit:
         resplit_corpus()
     else:
         asyncio.run(collect())

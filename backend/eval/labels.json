@@ -3065,6 +3065,62 @@
       ]
     }
   },
+  "postavshikov.net": {
+    "category_match": "no",
+    "region_match": "unknown",
+    "supplier_type": "unknown",
+    "name": {"value": "Поставщиков.нет", "fragments": [1, 151, 279, 340, 3509]},
+    "offering": null,
+    "city": null,
+    "address": null,
+    "work_region": null,
+    "min_order": null,
+    "price": null,
+    "delivery": null,
+    "documents": null
+  },
+  "kazan.regtorg.ru": {
+    "category_match": "no",
+    "region_match": "unknown",
+    "supplier_type": "unknown",
+    "name": {"value": "RegTorg.Ru", "fragments": [420, 423, 424]},
+    "offering": null,
+    "city": null,
+    "address": null,
+    "work_region": null,
+    "min_order": null,
+    "price": null,
+    "delivery": null,
+    "documents": null
+  },
+  "milknet.biz": {
+    "category_match": "no",
+    "region_match": "other_region",
+    "supplier_type": "unknown",
+    "name": {"value": "ООО «Инлайн»", "fragments": [772]},
+    "offering": null,
+    "city": {"value": "Санкт-Петербург", "fragments": [772]},
+    "address": {"value": "196066, г. Санкт-Петербург, Московский проспект, д. 212", "fragments": [772]},
+    "work_region": null,
+    "min_order": null,
+    "price": null,
+    "delivery": null,
+    "documents": null
+  },
+  "kzn.alligator.market": {
+    "category_match": "no",
+    "region_match": "unknown",
+    "supplier_type": "unknown",
+    "name": {"value": "ООО “Аллигатор Маркетплейс”", "fragments": [159]},
+    "offering": null,
+    "city": null,
+    "address": {"value": "Петровский бульвар д. 11, кв./оф. 302", "fragments": [324]},
+    "work_region": null,
+    "min_order": null,
+    "price": null,
+    "delivery": null,
+    "documents": null
+  },
   "rostov.zol.ru": {
     "category_match": "no",
     "region_match": "unknown",

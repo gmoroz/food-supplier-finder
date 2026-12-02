@@ -1,4 +1,44 @@
+import json
+from pathlib import Path
+
+import pytest
+from eval import collect
 from eval.collect import split_sites
+
+from app.enums import CandidateOrigin
+from app.schemas.collection import Candidate, Fragment, SiteContent
+
+
+@pytest.mark.asyncio
+async def test_collect_candidates_existing_site_preserves_corpus(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    (corpus / "saved.ru.json").write_text("existing")
+    monkeypatch.setattr(collect, "ROOT", tmp_path)
+    candidate = Candidate(url="https://new.ru/catalog", domain="new.ru", title="Каталог", origin=CandidateOrigin.YANDEX)
+    saved = Candidate(url="https://saved.ru/", domain="saved.ru", title="Сохранённый", origin=CandidateOrigin.YANDEX)
+    site = SiteContent(
+        domain="new.ru",
+        site_url="https://new.ru/",
+        source_url=candidate.url,
+        title=candidate.title,
+        fragments=[Fragment(id=1, text="Текст", page_url=candidate.url)],
+        phones=[],
+        emails=[],
+        inn=None,
+    )
+
+    async def load(candidate: Candidate) -> SiteContent | None:
+        assert candidate.domain == "new.ru"
+        return site
+
+    monkeypatch.setattr(collect, "load_isolated", load)
+    await collect.collect_candidates([candidate, saved], "молочная продукция", "Казань")
+
+    assert (corpus / "saved.ru.json").read_text() == "existing"
+    assert json.loads((corpus / "new.ru.json").read_text())["site"]["source_url"] == candidate.url
 
 
 def test_split_sites_stratifies_and_keeps_review_domains_in_dev() -> None:

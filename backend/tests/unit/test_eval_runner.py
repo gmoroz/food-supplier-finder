@@ -1,8 +1,10 @@
 import json
 from pathlib import Path
 
+import eval.runner as runner
 import httpx
 import pytest
+from eval.labels import SiteLabel
 from eval.runner import load_labels, prediction
 from pydantic import SecretStr
 
@@ -30,6 +32,36 @@ def make_site(*texts: str) -> SiteContent:
 def test_load_labels_missing_file_explains_how_to_proceed(tmp_path: Path) -> None:
     with pytest.raises(SystemExit, match=r"labels\.json"):
         load_labels(tmp_path / "labels.json")
+
+
+async def test_run_selected_domains_only_processes_requested_domains(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    labels = load_labels(runner.ROOT / "labels.json")
+    (tmp_path / "labels.json").write_text(labels.model_dump_json())
+    (tmp_path / "split.json").write_text(json.dumps({"dev": ["alatay.ru", "myasodom.ru"]}))
+    processed: list[str] = []
+
+    async def process(domain: str, repeat_dir: Path, semaphore: object) -> tuple[str, SiteContent, SiteLabel]:
+        processed.append(domain)
+        return domain, make_site("текст"), labels.root[domain]
+
+    monkeypatch.setattr(runner, "ROOT", tmp_path)
+    monkeypatch.setattr(runner, "process", process)
+
+    await runner.run("dev", 2, ["myasodom.ru"])
+
+    assert processed == ["myasodom.ru", "myasodom.ru"]
+
+
+async def test_run_domain_outside_split_reports_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    labels = load_labels(runner.ROOT / "labels.json")
+    (tmp_path / "labels.json").write_text(labels.model_dump_json())
+    (tmp_path / "split.json").write_text(json.dumps({"dev": ["alatay.ru"]}))
+    monkeypatch.setattr(runner, "ROOT", tmp_path)
+
+    with pytest.raises(SystemExit, match=r"myasodom\.ru"):
+        await runner.run("dev", 1, ["myasodom.ru"])
 
 
 def test_prediction_duplicate_fragment_text_gets_every_matching_number() -> None:

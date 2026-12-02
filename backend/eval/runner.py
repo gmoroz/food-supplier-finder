@@ -135,10 +135,15 @@ def display_spread(reports: list[Report]) -> None:
                 LOGGER.info("Разброс %s %s: %.2f - %.2f", field, metric, min(metric_values), max(metric_values))
 
 
-async def run(split: str, repeats: int) -> None:
+async def run(split: str, repeats: int, selected_domains: list[str] | None = None) -> None:
     """Прогнать выбранную часть корпуса и напечатать результаты повторов."""
     labels = load_labels(ROOT / "labels.json")
     domains: list[str] = json.loads((ROOT / "split.json").read_text())[split]
+    if selected_domains:
+        unknown = set(selected_domains) - set(domains)
+        if unknown:
+            raise SystemExit(f"Домены отсутствуют в split {split}: {', '.join(sorted(unknown))}")
+        domains = [domain for domain in domains if domain in selected_domains]
     missing = set(domains) - set(labels.root)
     if missing:
         raise SystemExit(f"Нет разметки доменов: {', '.join(sorted(missing))}")
@@ -171,13 +176,14 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--domain", action="append", dest="domains")
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("repeats должен быть больше нуля")
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     # Строка на каждый запрос к LLM заслоняет таблицу метрик.
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    asyncio.run(run(args.split, args.repeats))
+    asyncio.run(run(args.split, args.repeats, args.domains))
 
 
 if __name__ == "__main__":

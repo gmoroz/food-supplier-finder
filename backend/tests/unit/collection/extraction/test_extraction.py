@@ -18,7 +18,7 @@ def site() -> SiteContent:
     return SiteContent(
         domain="example.com",
         site_url="https://example.com",
-        source_url="https://example.com",
+        source_url="https://example.com/catalog",
         title="Пример",
         fragments=[Fragment(id=1, text="Мясо оптом от 50 кг, цена 1 000 руб.", page_url="https://example.com/a")],
         phones=[],
@@ -76,6 +76,10 @@ async def test_extract_valid_request_and_source() -> None:
     assert "Москва" in json.dumps(calls[0], ensure_ascii=False)
     prompt = calls[0]["messages"][0]["content"]  # type: ignore[index]
     assert prompt.startswith(EXTRACTION_RULES)
+    metadata = prompt.rsplit("\n<fragments>\n", 1)[0]
+    assert site().domain in metadata
+    assert site().source_url in metadata
+    assert site().title in metadata
     assert "<fragments>\n[1] Мясо оптом от 50 кг, цена 1 000 руб.\n</fragments>" in prompt
     assert calls[0]["response_format"] == {
         "type": "json_schema",
