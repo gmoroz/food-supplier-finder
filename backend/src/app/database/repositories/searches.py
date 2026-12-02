@@ -7,7 +7,8 @@ from sqlalchemy import func, inspect, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database.models.searches import Search, SearchCard, SearchRequest, SupplierPreference
+from app.database.models.searches import InquiryAttempt, Search, SearchCard, SearchRequest, SupplierPreference
+from app.enums import SearchStatus
 
 
 class SearchRepository:
@@ -19,6 +20,10 @@ class SearchRepository:
     async def lock_creation(self) -> None:
         """Сериализовать проверку лимита и создание поиска."""
         await self.session.execute(select(func.pg_advisory_xact_lock(4326501)))
+
+    async def lock_inquiry_reservation(self) -> None:
+        """Сериализовать проверку дневного лимита попыток писем."""
+        await self.session.execute(select(func.pg_advisory_xact_lock(4326502)))
 
     async def searches(self, category: str, region: str) -> list[Search]:
         """Вернуть историю нормализованного запроса."""
@@ -60,6 +65,29 @@ class SearchRepository:
         """Посчитать поиски в полуоткрытом интервале since, until."""
         statement = (
             select(func.count()).select_from(Search).where(Search.created_at >= since, Search.created_at < until)
+        )
+        return int(await self.session.scalar(statement) or 0)
+
+    async def count_inquiries_since(self, since: datetime, until: datetime) -> int:
+        """Посчитать попытки писем в полуоткрытом интервале since, until."""
+        statement = (
+            select(func.count())
+            .select_from(InquiryAttempt)
+            .where(InquiryAttempt.created_at >= since, InquiryAttempt.created_at < until)
+        )
+        return int(await self.session.scalar(statement) or 0)
+
+    async def add_inquiry_attempt(self, attempt: InquiryAttempt) -> None:
+        """Добавить зарезервированную попытку создания письма."""
+        self.session.add(attempt)
+        await self.session.flush()
+
+    async def count_running_since(self, updated_after: datetime) -> int:
+        """Посчитать незавершённые поиски с недавним прогрессом."""
+        statement = (
+            select(func.count())
+            .select_from(Search)
+            .where(Search.status == SearchStatus.RUNNING, Search.updated_at > updated_after)
         )
         return int(await self.session.scalar(statement) or 0)
 

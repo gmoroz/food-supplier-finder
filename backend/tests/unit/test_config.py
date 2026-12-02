@@ -17,6 +17,7 @@ DEBUG_SETTINGS_VALUES: dict[str, object] = {
     "llm_model": "",
     "access_keys": frozenset(),
     "max_searches_per_day": 50,
+    "max_inquiries_per_day": 100,
 }
 
 # Боевой запуск: все обязательные значения заданы и проходят проверки.
@@ -29,6 +30,7 @@ PRODUCTION_SETTINGS_VALUES: dict[str, object] = {
     "llm_model": "model",
     "access_keys": frozenset({"a" * 32}),
     "max_searches_per_day": 50,
+    "max_inquiries_per_day": 100,
 }
 
 
@@ -65,6 +67,7 @@ def test_settings_static_dir_keeps_nonempty_path(monkeypatch: pytest.MonkeyPatch
         "llm_model",
         "access_keys",
         "max_searches_per_day",
+        "max_inquiries_per_day",
     ],
 )
 def test_settings_new_fields_are_required(field_name: str, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -75,6 +78,7 @@ def test_settings_new_fields_are_required(field_name: str, monkeypatch: pytest.M
         "llm_model": "LLM_MODEL",
         "access_keys": "ACCESS_KEYS",
         "max_searches_per_day": "MAX_SEARCHES_PER_DAY",
+        "max_inquiries_per_day": "MAX_INQUIRIES_PER_DAY",
     }
     monkeypatch.setitem(Settings.model_config, "env_file", Path("/dev/null"))
     monkeypatch.delenv(environment_names[field_name], raising=False)
@@ -93,6 +97,7 @@ def test_settings_new_fields_are_required(field_name: str, monkeypatch: pytest.M
         ("access_keys", frozenset(), "ACCESS_KEYS"),
         ("access_keys", frozenset({"short"}), "ACCESS_KEYS"),
         ("max_searches_per_day", 0, "MAX_SEARCHES_PER_DAY"),
+        ("max_inquiries_per_day", 0, "MAX_INQUIRIES_PER_DAY"),
     ],
 )
 def test_settings_rejects_invalid_new_fields_without_debug(
@@ -105,10 +110,11 @@ def test_settings_rejects_invalid_new_fields_without_debug(
 
 
 def test_settings_accepts_empty_new_fields_when_debug() -> None:
-    settings = Settings.model_validate({**DEBUG_SETTINGS_VALUES, "max_searches_per_day": 0})
+    settings = Settings.model_validate({**DEBUG_SETTINGS_VALUES, "max_searches_per_day": 0, "max_inquiries_per_day": 0})
 
     assert settings.access_keys == frozenset()
     assert settings.max_searches_per_day == 0
+    assert settings.max_inquiries_per_day == 0
 
 
 def test_settings_parses_access_keys_as_json_environment_value(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -122,6 +128,7 @@ def test_settings_parses_access_keys_as_json_environment_value(monkeypatch: pyte
         llm_api_key=SecretStr(""),
         llm_model="",
         max_searches_per_day=50,
+        max_inquiries_per_day=100,
     )
 
     assert settings.access_keys == frozenset({"access-key-one", "access-key-two"})

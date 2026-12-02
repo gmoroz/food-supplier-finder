@@ -6,7 +6,8 @@ from uuid import uuid4
 
 import httpx
 import pytest
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from app.config import settings
 from app.database.models.searches import Search, SearchCard
@@ -14,12 +15,21 @@ from app.database.session import get_session
 from app.enums import SearchStatus
 from app.main import create_app
 from app.schemas.inquiry import InquiryRead
+from app.services.access import hash_access_key
 from app.services.llm import LlmRequestError
 from tests.fixtures.suppliers import supplier_card
 
 
-async def test_inquiry_route_success_and_errors(db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_inquiry_route_success_and_errors(
+    db_session: AsyncSession, transaction_engine: AsyncEngine, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(settings, "access_keys", frozenset({"first"}))
+    monkeypatch.setattr(settings, "max_inquiries_per_day", 2)
+    key_hash = hash_access_key("first")
+    async with transaction_engine.begin() as connection:
+        await connection.execute(
+            text("DELETE FROM inquiry_attempts WHERE key_hash = :key_hash"), {"key_hash": key_hash}
+        )
     now = datetime.now(UTC)
     search = Search(
         id=uuid4(),
@@ -61,3 +71,12 @@ async def test_inquiry_route_success_and_errors(db_session: AsyncSession, monkey
         response = await client.post("/api/v1/suppliers/one.example/inquiry", headers=headers, json={})
         assert response.status_code == 503
         assert response.json()["error_code"] == "llm_unavailable"
+        response = await client.post("/api/v1/suppliers/one.example/inquiry", headers=headers, json={})
+        assert response.status_code == 429
+        assert response.json()["error_code"] == "inquiry_limit_exceeded"
+        assert llm.request.await_count == 2
+    key_hash = hash_access_key("first")
+    async with transaction_engine.begin() as connection:
+        await connection.execute(
+            text("DELETE FROM inquiry_attempts WHERE key_hash = :key_hash"), {"key_hash": key_hash}
+        )

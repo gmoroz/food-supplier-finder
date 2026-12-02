@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     llm_model: str
     access_keys: frozenset[str]
     max_searches_per_day: int
+    max_inquiries_per_day: int
     static_dir: Path | None = None
 
     @field_validator("static_dir", mode="before")
@@ -60,6 +61,8 @@ class Settings(BaseSettings):
                 )
             if self.max_searches_per_day < 1:
                 raise ValueError("При DEBUG=false MAX_SEARCHES_PER_DAY должен быть не меньше 1.")
+            if self.max_inquiries_per_day < 1:
+                raise ValueError("При DEBUG=false MAX_INQUIRIES_PER_DAY должен быть не меньше 1.")
         return self
 
 

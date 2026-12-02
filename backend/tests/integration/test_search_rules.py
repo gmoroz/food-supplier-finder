@@ -232,6 +232,46 @@ async def test_daily_limit_prevents_collection(
     assert collector.calls == 0
 
 
+async def test_running_search_limit_prevents_collection(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    for index in range(3):
+        search = await _seed(db_session, SearchStatus.RUNNING, timedelta(minutes=1))
+        search.normalized_category = f"running-{index}"
+        await db_session.flush()
+    response = await client.post(
+        "/api/v1/searches", headers={"X-Access-Key": "valid"}, json={"category": "рыба", "region": "Москва"}
+    )
+    assert response.status_code == 429
+    assert response.json() == {
+        "error_code": "too_many_running_searches",
+        "message": "Сейчас идёт слишком много поисков. Попробуйте через пару минут.",
+    }
+    assert collector.calls == 0
+
+
+async def test_stalled_search_does_not_count_toward_running_limit(
+    client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    collector = WaitingCollector()
+    configure_search(client, monkeypatch, collector)
+    for index in range(3):
+        age = timedelta(minutes=6) if index == 2 else timedelta(minutes=index + 1)
+        search = await _seed(db_session, SearchStatus.RUNNING, age)
+        search.normalized_category = f"running-{index}"
+        await db_session.flush()
+    response = await client.post(
+        "/api/v1/searches", headers={"X-Access-Key": "valid"}, json={"category": "рыба", "region": "Москва"}
+    )
+    assert response.status_code == 200
+    await collector.started.wait()
+    collector.release.set()
+    await stop_collections()
+    assert collector.calls == 1
+
+
 async def test_daily_limit_ignores_searches_from_next_utc_day(
     client: AsyncClient, db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> None:

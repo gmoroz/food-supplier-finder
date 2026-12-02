@@ -1,6 +1,5 @@
 """Правила создания, чтения поисков и пользовательских отметок."""
 
-import hashlib
 import math
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
@@ -9,6 +8,7 @@ from app.config import settings
 from app.const.searches import (
     CACHE_TTL_HOURS,
     HISTORY_LIMIT,
+    MAX_RUNNING_SEARCHES,
     REFRESH_MIN_AGE_MINUTES,
     RETRY_PAUSE_SECONDS,
     STALL_TIMEOUT_MINUTES,
@@ -24,6 +24,7 @@ from app.schemas.searches import (
     SearchRead,
     SupplierRead,
 )
+from app.services.access import hash_access_key
 from app.services.exceptions import NotFoundError, ServiceError
 
 
@@ -32,7 +33,7 @@ def _normalize(value: str) -> str:
 
 
 def _key_hash(key: str) -> str:
-    return hashlib.sha256(key.encode()).hexdigest()
+    return hash_access_key(key)
 
 
 def _retry_seconds(search: Search, now: datetime) -> int:
@@ -88,6 +89,12 @@ class SearchService:
         if await self.repo.count_since(start, start + timedelta(days=1)) >= settings.max_searches_per_day:
             raise ServiceError(
                 429, ErrorCode.DAILY_LIMIT_EXCEEDED, "Дневной лимит поисков исчерпан. Попробуйте завтра."
+            )
+        if await self.repo.count_running_since(now - timedelta(minutes=STALL_TIMEOUT_MINUTES)) >= MAX_RUNNING_SEARCHES:
+            raise ServiceError(
+                429,
+                ErrorCode.TOO_MANY_RUNNING_SEARCHES,
+                "Сейчас идёт слишком много поисков. Попробуйте через пару минут.",
             )
         search = Search(
             id=uuid4(),

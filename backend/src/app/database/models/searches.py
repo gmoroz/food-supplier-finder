@@ -45,6 +45,18 @@ class Search(Base):
     failed_sites: Mapped[int] = mapped_column(Integer, default=0)
 
 
+class InquiryAttempt(Base):
+    """Зафиксированная попытка создания письма КП."""
+
+    __tablename__ = "inquiry_attempts"
+    __table_args__ = (Index("ix_inquiry_attempts_created_at", "created_at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    key_hash: Mapped[str] = mapped_column(String(64))
+    domain: Mapped[str] = mapped_column(String(253))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class SearchRequest(Base):
     """Последнее обращение ключа к нормализованному запросу."""
 

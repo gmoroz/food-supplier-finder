@@ -8,6 +8,11 @@ from app.enums import ErrorCode
 from app.services.exceptions import ServiceError
 
 
+def hash_access_key(access_key: str) -> str:
+    """Вернуть SHA-256-хеш ключа доступа."""
+    return hashlib.sha256(access_key.encode()).hexdigest()
+
+
 def verify_access_key(access_key: str | None) -> str:
     """Проверить ключ access_key и вернуть его либо отклонить запрос."""
     supplied = hashlib.sha256((access_key or "").encode()).digest()

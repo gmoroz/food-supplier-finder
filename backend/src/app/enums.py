@@ -12,6 +12,8 @@ class ErrorCode(StrEnum):
     INTERNAL_ERROR = "internal_error"
     UNAUTHORIZED = "unauthorized"
     DAILY_LIMIT_EXCEEDED = "daily_limit_exceeded"
+    INQUIRY_LIMIT_EXCEEDED = "inquiry_limit_exceeded"
+    TOO_MANY_RUNNING_SEARCHES = "too_many_running_searches"
     RETRY_TOO_EARLY = "retry_too_early"
     REFRESH_TOO_EARLY = "refresh_too_early"
     LLM_UNAVAILABLE = "llm_unavailable"

@@ -90,6 +90,8 @@ async def write_note(
 
 
 @router.post("/suppliers/{domain}/inquiry", responses={503: {"model": ErrorRead}})
-async def create_inquiry(domain: NulFreeString, payload: InquiryCreate, service: InquiryServiceDep) -> InquiryRead:
+async def create_inquiry(
+    domain: NulFreeString, payload: InquiryCreate, key: AccessKeyDep, service: InquiryServiceDep
+) -> InquiryRead:
     """Создать черновик письма поставщику по домену и параметрам закупки."""
-    return await service.create(domain, payload)
+    return await service.create(domain, payload, key)

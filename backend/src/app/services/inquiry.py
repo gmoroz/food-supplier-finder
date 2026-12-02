@@ -2,12 +2,17 @@
 
 import json
 import logging
+from datetime import UTC, datetime, timedelta
 
+from app.config import settings
 from app.const.inquiry import INQUIRY_FIELDS
+from app.database.models.searches import InquiryAttempt
 from app.database.repositories.searches import SearchRepository
+from app.database.session import get_session
 from app.enums import ErrorCode
 from app.schemas.collection import SupplierCard
 from app.schemas.inquiry import InquiryCreate, InquiryRead
+from app.services.access import hash_access_key
 from app.services.exceptions import NotFoundError, ServiceError
 from app.services.llm import LlmClient, LlmConfigError, LlmRequestError
 
@@ -43,11 +48,27 @@ class InquiryService:
         self.repo = repo
         self.llm = llm
 
-    async def create(self, domain: str, payload: InquiryCreate) -> InquiryRead:
+    async def create(self, domain: str, payload: InquiryCreate, key: str) -> InquiryRead:
         """Вернуть черновик для домена и параметров закупки."""
         card = await self.repo.latest_card(domain)
         if card is None:
             raise NotFoundError("Поставщик не найден")
+        now = datetime.now(UTC)
+        start = datetime.combine(now.date(), datetime.min.time(), tzinfo=UTC)
+        exceeded = False
+        async for session in get_session():
+            repo = SearchRepository(session)
+            await repo.lock_inquiry_reservation()
+            if await repo.count_inquiries_since(start, start + timedelta(days=1)) >= settings.max_inquiries_per_day:
+                exceeded = True
+            else:
+                await repo.add_inquiry_attempt(
+                    InquiryAttempt(key_hash=hash_access_key(key), domain=domain, created_at=now)
+                )
+        if exceeded:
+            raise ServiceError(
+                429, ErrorCode.INQUIRY_LIMIT_EXCEEDED, "Дневной лимит писем исчерпан. Попробуйте завтра."
+            )
         try:
             return await self.llm.request(
                 build_prompt(SupplierCard.model_validate(card.card), payload),

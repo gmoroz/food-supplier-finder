@@ -1045,6 +1045,8 @@
           "internal_error",
           "unauthorized",
           "daily_limit_exceeded",
+          "inquiry_limit_exceeded",
+          "too_many_running_searches",
           "retry_too_early",
           "refresh_too_early",
           "llm_unavailable"
